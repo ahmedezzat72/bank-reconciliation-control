@@ -1,0 +1,27 @@
+side,date,ref,desc,type,amount,match_id,method
+book,2026-12-19,TRF-101,تحصيل من عميل SAMPLE أ (دفتر),receipt,45000,M1,reference
+bank,2026-12-21,TRF-101,تحصيل من عميل SAMPLE أ (كشف),receipt,45000,M1,reference
+book,2026-12-16,CHQ-2041,دفع لمورّد SAMPLE ب (دفتر),payment,-28500,M2,reference
+bank,2026-12-20,CHQ-2041,دفع لمورّد SAMPLE ب (كشف),payment,-28500,M2,reference
+book,2026-12-22,TRF-118,تحصيل من عميل SAMPLE ج (دفتر),receipt,32750,M3,reference
+bank,2026-12-23,TRF-118,تحصيل من عميل SAMPLE ج (كشف),receipt,32750,M3,reference
+book,2026-12-11,TRF-RENT,إيجار شهري SAMPLE (دفتر),payment,-12000,M4,reference
+bank,2026-12-11,TRF-RENT,إيجار شهري SAMPLE (كشف),payment,-12000,M4,reference
+book,2026-12-24,CHQ-2055,دفع لمورّد SAMPLE د (دفتر),payment,-19400,M5,reference
+bank,2026-12-26,CHQ-2055,دفع لمورّد SAMPLE د (كشف),payment,-19400,M5,reference
+book,2026-12-25,DEP-330,إيداع مبيعات SAMPLE (دفتر),receipt,21600,M6,reference
+bank,2026-12-25,DEP-330,إيداع مبيعات SAMPLE (كشف),receipt,21600,M6,reference
+book,2026-12-17,DD-UTIL,مرافق SAMPLE (دفتر),payment,-3850,M7,reference
+bank,2026-12-18,DD-UTIL,مرافق SAMPLE (كشف),payment,-3850,M7,reference
+book,2026-12-28,TRF-142,تحصيل من عميل SAMPLE هـ (دفتر),receipt,15900,M8,reference
+bank,2026-12-29,TRF-142,تحصيل من عميل SAMPLE هـ (كشف),receipt,15900,M8,reference
+bank,2026-12-29,FEE-01,مصاريف بنكية شهرية SAMPLE,charges,-450,,
+bank,2026-12-30,INT-01,فوائد دائنة SAMPLE,interest,1275,,
+bank,2026-12-25,DD-INS,خصم مباشر تأمين غير مسجل SAMPLE,direct_debit,-6200,,
+bank,2026-12-19,ERR-01,إيداع بالخطأ من البنك SAMPLE — يُعكس,error,2000,,
+bank,2026-12-27,NSF-01,شيك عميل مرتد SAMPLE,nsf,-8500,,
+book,2026-12-30,DEP-401,إيداع بالطريق SAMPLE,receipt,18400,,
+book,2026-12-22,DEP-402,إيداع بالطريق SAMPLE — متابعة,receipt,9650,,
+book,2026-12-26,CHQ-2070,شيك معلّق لمورّد SAMPLE,payment,-14200,,
+book,2026-11-23,CHQ-2074,شيك معلّق SAMPLE — قيد المتابعة,payment,-7350,,
+book,2026-09-26,CHQ-1988,شيك قديم معلّق SAMPLE — خطر تقادم,payment,-4900,,
