@@ -94,7 +94,7 @@ python3 tests/run_tests.py
 - **Ahmed Ezzat Ahmed** — محاسب، Cairo & Remote
 - الملف الشخصي: https://ahmedezzat72.github.io/
 - GitHub: https://github.com/ahmedezzat72
-- المعاينة (placeholder — لم تُنشر بعد): https://ahmedezzat72.github.io/bank-reconciliation-control/
+- المعاينة الحية: https://ahmedezzat72.github.io/bank-reconciliation-control/
 
 ## الترخيص
 
