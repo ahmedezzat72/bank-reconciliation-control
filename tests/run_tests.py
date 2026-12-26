@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Tests for VaultRecon bank-reconciliation SAMPLE suite.
+
+- Extracts pure JS logic from index.html, runs assertions under node
+  (seed totals, matching rules, aging, filters, CSV round-trip, live entry).
+- Responsive/CSS + honest-positioning markers, forbidden-claims scan.
+- Workbook structure/formulas/fills/print via openpyxl.
+- LibreOffice headless recalculation: adjusted balances, KPIs, aging,
+  8 zero checks, formula-error scan.
+Prints PASS/FAIL counts; exits non-zero on any failure.
+"""
+import csv
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PASS = FAIL = 0
+FAILURES = []
+
+
+def check(name, cond, detail=""):
+    global PASS, FAIL
+    if cond:
+        PASS += 1
+        print(f"PASS  {name}")
+    else:
+        FAIL += 1
+        FAILURES.append(name)
+        print(f"FAIL  {name}  {detail}")
+
+
+def approx(a, b, tol=0.01):
+    return a is not None and abs(float(a) - b) <= tol
+
+
+html = (ROOT / "index.html").read_text(encoding="utf-8")
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+preview = (ROOT / "preview.svg").read_text(encoding="utf-8")
+m = re.search(r"/\*PURE_START\*/(.*?)/\*PURE_END\*/", html, re.S)
+check("pure JS block extractable", bool(m))
+head = html.split("<script>")[0]
+allowed = head.replace("https://ahmedezzat72.github.io/", "").replace(
+    "https://github.com/ahmedezzat72", "")
+check("no external CDN/deps", "http" not in allowed and "cdn" not in html.lower()
+      and "<link" not in html.lower() and "src=" not in head)
+check("SAMPLE marked in app", html.count("SAMPLE") >= 10)
+check("RTL Arabic app", 'lang="ar" dir="rtl"' in html)
+check("localStorage + restore + clear",
+      "localStorage" in html and "btnRestore" in html and "btnClear" in html)
+check("CSV export/import present",
+      "btnExport" in html and "fileImport" in html and "parseCsv" in html and "toCsv" in html)
+check("matching UI present", all(x in html for x in
+      ["btnAuto", "btnManual", "autoMatch", "manualMatch", "unmatch"]))
+check("print styles present", "@media print" in html and "btnPrint" in html)
+check("viewport-fit=cover + safe-area",
+      "viewport-fit=cover" in html and "safe-area-inset" in html)
+for w in ("1440", "1280", "1024", "820", "768", "390", "320"):
+    check(f"responsive breakpoint {w}px", f"max-width:{w}px" in html or w in html)
+check("touch targets >=44px", "min-height:44px" in html)
+check("inputs 16px (iOS zoom guard)", "font-size:16px" in html)
+check("tables scroll in containers, no page overflow",
+      "overflow-x:auto" in html and "overflow-x:hidden" in html)
+check("honest positioning in app",
+      "بمساعدة أدوات ذكاء اصطناعي" in html and "ليس نظامًا بنكيًا" in html)
+check("placeholder homepage labelled",
+      "https://ahmedezzat72.github.io/bank-reconciliation-control/" in html
+      and "placeholder" in html)
+check("preview is labelled illustration with seed values",
+      "ليس لقطة شاشة" in preview and "not a screenshot" in preview
+      and "186,600" in preview and "SAMPLE" in preview)
+check("README Arabic + English + placeholder + honest scope",
+      "English summary" in readme and "placeholder" in readme
+      and "SAMPLE" in readme and "بمساعدة أدوات ذكاء اصطناعي" in readme)
+
+forbidden = [r"\bPOS\b", r"\bOdoo\b", r"\bSAP\b", r"QuickBooks", r"\bXero\b",
+             r"Power\s*BI", r"\bIFRS\b"]
+for fname in ("index.html", "README.md", "preview.svg", "sample-data.csv",
+              "build_workbook.py"):
+    text = (ROOT / fname).read_text(encoding="utf-8")
+    hits = [p for p in forbidden if re.search(p, text, re.I)]
+    check(f"no forbidden claims in {fname}", not hits, str(hits))
+
+# ---------- sample-data.csv (python side) ----------
+with open(ROOT / "sample-data.csv", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+check("CSV 26 rows (13 bank + 13 book)", len(rows) == 26
+      and sum(r["side"] == "bank" for r in rows) == 13
+      and sum(r["side"] == "book" for r in rows) == 13)
+check("CSV matched 16 / unmatched 10",
+      sum(bool(r["match_id"]) for r in rows) == 16)
+check("CSV bank net 39,625 / book net 53,100",
+      approx(sum(float(r["amount"]) for r in rows if r["side"] == "bank"), 39625)
+      and approx(sum(float(r["amount"]) for r in rows if r["side"] == "book"), 53100))
+
+# ---------- JS logic under node ----------
+node_test = r"""
+const assert=(n,c)=>{if(!c){console.error("JSFAIL "+n);process.exitCode=1;}else console.log("JSPASS "+n);};
+const s=seedData("2026-12-31"), c=compute(s.entries,s.settings);
+assert("seed 26 entries", s.entries.length===26);
+assert("matched 16 unmatched 10", c.matched.length===16&&c.unmatched.length===10);
+assert("match rate 61.54", c.matchRate===61.54);
+assert("matched abs bank 179000", c.matchedAbsBank===179000);
+assert("unmatched abs 72925", c.unmatchedAbs===72925);
+assert("DIT 28050", c.dit===28050);
+assert("outstanding -26450", c.outstanding===-26450&&c.outstandingAbs===26450);
+assert("charges -450 interest 1275", c.byType.charges===-450&&c.byType.interest===1275);
+assert("direct -6200 nsf -8500 error 2000",
+  c.byType.direct_debit===-6200&&c.byType.nsf===-8500&&c.bankError===2000);
+assert("book adjustments -13875", c.bookAdj===-13875);
+assert("adjusted bank 186600", c.adjBank===186600);
+assert("adjusted book 186600", c.adjBook===186600);
+assert("diff zero", c.diff===0);
+assert("8 zero checks all zero", c.checks.length===8&&c.checks.every(x=>Math.abs(x.value)<0.005));
+assert("bank net 39625 book net 53100", c.bankNet===39625&&c.bookNet===53100);
+assert("aging counts 6/2/1/0/1",
+  JSON.stringify(c.aging.map(a=>a.count))==="[6,2,1,0,1]");
+assert("aging abs 49025/11650/7350/0/4900",
+  JSON.stringify(c.aging.map(a=>a.abs))==="[49025,11650,7350,0,4900]");
+assert("stale >30: 2 items 12250", c.staleCount===2&&c.staleAbs===12250);
+assert("bucket boundaries", bucketOf(7).key==="0-7"&&bucketOf(8).key==="8-30"
+  &&bucketOf(90).key==="61-90"&&bucketOf(91).key==="90+");
+assert("normRef ignores dash/case", normRef("trf-101")===normRef("TRF 101"));
+// matching rules
+const un1=unmatch(s.entries,"M1");
+const re1=autoMatch(un1,5);
+assert("unmatch+auto by reference", re1.total===1&&re1.byRef===1
+  &&compute(re1.entries,s.settings).diff===0);
+let unAll=s.entries; for(let i=1;i<=8;i++) unAll=unmatch(unAll,"M"+i);
+const reAll=autoMatch(unAll,5);
+assert("auto-match all 8 by reference", reAll.total===8&&reAll.byRef===8);
+assert("auto-match seed finds nothing new", autoMatch(s.entries,5).total===0);
+const win=[{id:"E1",side:"bank",date:"2026-12-20",ref:"X1",desc:"a",type:"receipt",amount:5000,matchId:"",method:""},
+           {id:"E2",side:"book",date:"2026-12-24",ref:"Y9",desc:"b",type:"receipt",amount:5000,matchId:"",method:""}];
+assert("window rule matches within 5d", autoMatch(win,5).byWindow===1);
+assert("window rule refuses outside 3d", autoMatch(win,3).total===0);
+const close=[{id:"E1",side:"bank",date:"2026-12-20",ref:"X1",desc:"a",type:"receipt",amount:5000,matchId:"",method:""},
+             {id:"E2",side:"book",date:"2026-12-24",ref:"Y1",desc:"far",type:"receipt",amount:5000,matchId:"",method:""},
+             {id:"E3",side:"book",date:"2026-12-21",ref:"Y2",desc:"near",type:"receipt",amount:5000,matchId:"",method:""}];
+const rc=autoMatch(close,5);
+assert("window rule picks closest date",
+  rc.entries.find(e=>e.id==="E3").matchId!==""&&rc.entries.find(e=>e.id==="E2").matchId==="");
+assert("sign matters: +5000 never matches -5000",
+  autoMatch([win[0],Object.assign({},win[1],{amount:-5000})],5).total===0);
+const mm=manualMatch(win,"E1","E2");
+assert("manual match ok", mm.ok&&mm.entries.every(e=>e.matchId===mm.matchId));
+assert("manual mismatch refused",
+  !manualMatch([win[0],Object.assign({},win[1],{amount:4999})],"E1","E2").ok);
+assert("manual already-matched refused", !manualMatch(mm.entries,"E1","E2").ok);
+// filters + kpis
+const f90=filterEntries(s.entries,{bucket:"90+"},s.settings.asOf);
+assert("filter bucket 90+ = old cheque only", f90.length===1&&f90[0].ref==="CHQ-1988");
+assert("filter unmatched = 10",
+  filterEntries(s.entries,{status:"unmatched"},s.settings.asOf).length===10);
+assert("filter search CHQ = 7",
+  filterEntries(s.entries,{search:"CHQ"},s.settings.asOf).length===7);
+assert("filter side bank + type charges = 1",
+  filterEntries(s.entries,{side:"bank",type:"charges"},s.settings.asOf).length===1);
+const k=kpisFor(filterEntries(s.entries,{status:"unmatched"},s.settings.asOf),s.settings.asOf);
+assert("kpis unmatched view", k.count===10&&k.unmatchedAbs===72925&&k.stale===2);
+// CSV round-trip + validation
+const back=parseCsv(toCsv(s.entries));
+assert("csv round-trip 26 + adjusted 186600",
+  back.length===26&&compute(back,s.settings).adjBank===186600
+  &&compute(back,s.settings).diff===0);
+let threw=false; try{parseCsv("side,date\nbank,2026-01-01\n");}catch(e){threw=true;}
+assert("csv missing column throws", threw);
+threw=false; try{parseCsv("side,date,ref,desc,type,amount\nbank,2026-01-01,X,d,receipt,0\n");}catch(e){threw=true;}
+assert("csv zero amount throws", threw);
+// live entry: new unmatched bank charge moves adjusted book only
+const live=s.entries.concat([{id:"E99",side:"bank",date:"2026-12-31",ref:"FEE-2",
+  desc:"extra charge SAMPLE",type:"charges",amount:-100,matchId:"",method:""}]);
+const cl=compute(live,s.settings);
+assert("live charge: adjBook 186500 diff +100", cl.adjBook===186500&&cl.diff===100);
+// pending bank receipt (no book counterpart) stays visible as difference
+const pend=s.entries.concat([{id:"E98",side:"bank",date:"2026-12-31",ref:"TRF-999",
+  desc:"unrecorded receipt SAMPLE",type:"receipt",amount:3000,matchId:"",method:""}]);
+const cp=compute(pend,s.settings);
+assert("pending bank receipt flagged, not hidden",
+  cp.pendingBankCount===1&&cp.pendingBankAbs===3000);
+"""
+if m and shutil.which("node"):
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td) / "t.js"
+        p.write_text(m.group(1) + node_test, encoding="utf-8")
+        out = subprocess.run(["node", str(p)], capture_output=True, text=True)
+    for line in out.stdout.splitlines():
+        if line.startswith("JSPASS"):
+            check("JS: " + line[7:], True)
+    for line in (out.stdout + out.stderr).splitlines():
+        if line.startswith("JSFAIL"):
+            check("JS: " + line[7:], False)
+    check("node exited clean", out.returncode == 0, out.stderr[:400])
+else:
+    check("node available for JS tests", False, "node missing")
+
+# ---------- workbook structure ----------
+from openpyxl import load_workbook
+
+xlsx = ROOT / "bank-reconciliation-control.xlsx"
+check("workbook exists", xlsx.exists())
+wb = load_workbook(xlsx)
+expected = ["شرح", "إعدادات وأرصدة", "كشف البنك", "دفتر النقدية",
+            "المطابقة والتسوية", "التقادم والتنبيهات", "لوحة وفحوصات"]
+check("7 sheets exact names/order", wb.sheetnames == expected, str(wb.sheetnames))
+check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in expected))
+check("A4 fit-to-page print setup", all(
+    str(wb[s].page_setup.paperSize) == str(wb[s].PAPERSIZE_A4)
+    and wb[s].sheet_properties.pageSetUpPr.fitToPage for s in expected))
+formulas = [c.value for s in expected for row in wb[s].iter_rows() for c in row
+            if isinstance(c.value, str) and c.value.startswith("=")]
+check("live SUMIFS formulas >= 20",
+      sum("SUMIFS" in f for f in formulas) >= 20,
+      str(sum("SUMIFS" in f for f in formulas)))
+check("live COUNTIFS formulas >= 10",
+      sum("COUNTIFS" in f for f in formulas) >= 10,
+      str(sum("COUNTIFS" in f for f in formulas)))
+check("no external links / macros in formulas",
+      not any("[" in f or "http" in f for f in formulas))
+bank = wb["كشف البنك"]
+check("yellow input / blue formula fills",
+      bank["A5"].fill.fgColor.rgb.endswith("FFF2A8")
+      and bank["H5"].fill.fgColor.rgb.endswith("DCEEFF"))
+check("spare rows carry formulas (row 44)",
+      str(bank["H44"].value).startswith("=") and str(bank["K44"].value).startswith("="))
+check("seed inputs present (13+13, amounts)",
+      sum(1 for r in range(5, 45) if bank.cell(r, 1).value) == 13
+      and sum(1 for r in range(5, 45) if wb["دفتر النقدية"].cell(r, 1).value) == 13)
+check("data validations on type/method",
+      len(bank.data_validations.dataValidation) >= 2)
+check("freeze panes + autofilter on ledgers",
+      bank.freeze_panes == "A5" and bool(bank.auto_filter.ref))
+setws = wb["إعدادات وأرصدة"]
+check("settings seed balances",
+      setws["B8"].value == 187000 and setws["B9"].value == 200475
+      and setws["B6"].value == 147375)
+
+# ---------- LibreOffice recalculation ----------
+soffice = shutil.which("soffice") or shutil.which("libreoffice")
+if soffice:
+    with tempfile.TemporaryDirectory() as td:
+        env = dict(os.environ, HOME=td)
+        r = subprocess.run([soffice, "--headless", "--convert-to", "xlsx",
+                            "--outdir", td, str(xlsx)],
+                           capture_output=True, text=True, timeout=180, env=env)
+        conv = Path(td) / xlsx.name
+        check("LibreOffice recalc conversion", r.returncode == 0 and conv.exists(),
+              (r.stdout + r.stderr)[:300])
+        if conv.exists():
+            wb2 = load_workbook(conv, data_only=True)
+            rec, dash, age = wb2["المطابقة والتسوية"], wb2["لوحة وفحوصات"], wb2["التقادم والتنبيهات"]
+            check("LO adjusted bank = 186,600", approx(rec["B9"].value, 186600), str(rec["B9"].value))
+            check("LO adjusted book = 186,600", approx(rec["B17"].value, 186600), str(rec["B17"].value))
+            check("LO difference = 0.00", approx(rec["B18"].value, 0), str(rec["B18"].value))
+            check("LO DIT 28,050 / outstanding -26,450",
+                  approx(rec["B6"].value, 28050) and approx(rec["B7"].value, -26450))
+            check("LO book adjustments -13,875", approx(rec["B25"].value, -13875))
+            check("LO KPIs 26/16/10", dash["B4"].value == 26
+                  and dash["B5"].value == 16 and dash["B6"].value == 10,
+                  f"{dash['B4'].value}/{dash['B5'].value}/{dash['B6'].value}")
+            check("LO match rate ~61.54%", approx(dash["B7"].value, 0.6154, 0.001),
+                  str(dash["B7"].value))
+            check("LO matched abs 179,000 / unmatched abs 72,925",
+                  approx(dash["B8"].value, 179000) and approx(dash["B9"].value, 72925))
+            check("LO aging totals 10 items / 72,925",
+                  age["E10"].value == 10 and approx(age["H10"].value, 72925))
+            check("LO aging 90+ bucket 1 / 4,900",
+                  age["E9"].value == 1 and approx(age["H9"].value, 4900))
+            checks_vals = [dash.cell(r, 2).value for r in range(18, 26)]
+            check("LO 8 zero checks all 0.00",
+                  all(approx(v, 0) for v in checks_vals), str(checks_vals))
+            errors = [f"{s}!{c.coordinate}={c.value}" for s in wb2.sheetnames
+                      for row in wb2[s].iter_rows() for c in row
+                      if isinstance(c.value, str) and c.value.startswith("#")]
+            check("LO no formula errors", not errors, "; ".join(errors[:5]))
+else:
+    check("LibreOffice available", False, "soffice not found")
+
+print(f"\n{PASS} passed, {FAIL} failed")
+if FAILURES:
+    print("Failures:", "; ".join(FAILURES))
+sys.exit(1 if FAIL else 0)
