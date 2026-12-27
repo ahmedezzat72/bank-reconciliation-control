@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build bank-reconciliation-control.xlsx — VaultRecon SAMPLE suite.
+"""Build bank-reconciliation-control.xlsx — VaultRecon v2 (2026-12-27).
 
-7 Arabic RTL sheets, yellow = input, blue = formula, live SUMIFS/COUNTIFS,
+8 Arabic RTL sheets, yellow = input, blue = formula, live SUMIFS/COUNTIFS,
 40 rows per ledger (13 SAMPLE seed + spare), A4 print setup, no macros,
 no external links. Seed mirrors index.html exactly (as-of 2026-12-31):
 statement 187,000 + DIT 28,050 - outstanding 26,450 - bank error 2,000
@@ -36,7 +36,11 @@ PCT = '0.0%'
 
 TYPES = ["تحويل / إيداع وارد", "دفع / شيك صادر", "مصاريف بنكية", "فوائد دائنة",
          "خصم مباشر", "شيك مرتد (NSF)", "خطأ بنكي"]
-METHODS = ["مرجع", "مبلغ+نافذة", "يدوي"]
+METHODS = ["مرجع", "مبلغ+نافذة", "يدوي", "قيد منشأ", "اقتراح مبلغ"]
+REVIEWS = ["قيد المراجعة", "تمت المراجعة", "يحتاج متابعة"]
+EX_CLASSES = ["إيداع بالطريق", "شيك معلق", "مصاريف بنكية", "فوائد دائنة",
+              "شيك مرتد NSF", "خصم مباشر", "خطأ بنكي",
+              "غير مطابق بالكشف", "غير مطابق بالدفتر"]
 
 # (amount, ref, desc, type, book_offset, bank_offset) — matched pairs
 PAIRS = [
@@ -133,6 +137,12 @@ rows = [
     ("بداية فترة جديدة", "انسخ الملف، حدّث تاريخ التسوية والأرصدة الافتتاحية/الختامية في «إعدادات وأرصدة»، "
                           "وامسح الأعمدة الصفراء فقط في الكشف والدفتر (الصفوف الاحتياطية جاهزة بمعادلاتها)."),
     ("الشيتات", "إعدادات وأرصدة · كشف البنك · دفتر النقدية · المطابقة والتسوية · التقادم والتنبيهات · لوحة وفحوصات."),
+    ("نسخة v2 2026-12-27", "تطبيق الويب يبدأ فارغا مع SAMPLE اختيارية، ويستورد كشف البنك Excel وCSV "
+     "بربط اعمدة يحفظ قالبا، ويصنف الاستثناءات، وينشئ قيد الدفتر الناقص من الاستثناء، "
+     "وحالة مراجعة مستقلة عن المطابقة، وقفل شهر يمنع التعديل والاستيراد والمطابقة داخله "
+     "وفك قفله موثق بسجل نشاط، ونسخة JSON وتصدير Excel محلي بلا مكتبات خارجية."),
+    ("الاستثناءات", "شيت الاستثناءات والتشخيص يجمع كل تصنيف بعدد وقيمة حية من الكشف والدفتر، "
+     "وعمود تصنيف الاستثناء في كل دفتر معادلة حية، وعمود حالة المراجعة ادخال اصفر مستقل عن المطابقة."),
     ("تنبيه", "كل الأسماء والأرقام SAMPLE. راجع البنود المعلّقة فوق 30/90 يومًا قبل أي اعتماد."),
 ]
 r = 4
@@ -168,13 +178,14 @@ put(ws, "B12", "=B9-B7", BOLD, BLUE, MONEY)
 
 # ---------------- 3+4) ledgers ----------------
 HEADERS = ["التاريخ", "المرجع", "الوصف SAMPLE", "النوع", "المبلغ (+ وارد / − صادر)",
-           "رقم المطابقة", "طريقة المطابقة", "الحالة", "القيمة المطلقة", "العمر (يوم)", "فئة التقادم"]
+           "رقم المطابقة", "طريقة المطابقة", "الحالة", "القيمة المطلقة", "العمر (يوم)", "فئة التقادم",
+           "حالة المراجعة", "تصنيف الاستثناء"]
 FIRST, LAST = 5, 44  # 40 rows: 13 seed + 27 spare
 
 
-def ledger(title, rows_data, note):
-    ws = setup(wb.create_sheet(), title, [14, 15, 44, 22, 24, 14, 16, 14, 17, 12, 14])
-    title_block(ws, title + " — SAMPLE", note, "K")
+def ledger(title, rows_data, note, side="bank"):
+    ws = setup(wb.create_sheet(), title, [14, 15, 44, 22, 24, 14, 16, 14, 17, 12, 14, 17, 20])
+    title_block(ws, title + " — SAMPLE", note, "M")
     for j, h in enumerate(HEADERS, 1):
         c = ws.cell(row=4, column=j, value=h)
         c.font, c.fill, c.border = HEAD_FONT, HEAD_FILL, BORDER
@@ -186,6 +197,10 @@ def ledger(title, rows_data, note):
             c = ws.cell(row=i, column=j, value=val if val != "" else None)
             c.font, c.fill, c.border = NORMAL, YELLOW, BORDER
             c.alignment = Alignment(vertical="center", wrap_text=(j == 3))
+        review = ws.cell(row=i, column=12,
+                         value=("تمت المراجعة" if data[5] else "قيد المراجعة") if data[0] else None)
+        review.font, review.fill, review.border = NORMAL, YELLOW, BORDER
+        review.alignment = Alignment(horizontal="center", vertical="center")
         ws.cell(row=i, column=1).number_format = "yyyy-mm-dd"
         ws.cell(row=i, column=5).number_format = MONEY
         formulas = {
@@ -194,6 +209,14 @@ def ledger(title, rows_data, note):
             10: f'=IF($A{i}="","",\'إعدادات وأرصدة\'!$B$4-$A{i})',
             11: (f'=IF($A{i}="","",IF($J{i}<=7,"0-7",IF($J{i}<=30,"8-30",'
                  f'IF($J{i}<=60,"31-60",IF($J{i}<=90,"61-90","90+")))))'),
+            13: (f'=IF($A{i}="","",IF($F{i}<>"","",'
+                 + (f'IF($D{i}="خطأ بنكي","خطأ بنكي",IF($D{i}="مصاريف بنكية","مصاريف بنكية",'
+                    f'IF($D{i}="فوائد دائنة","فوائد دائنة",IF($D{i}="خصم مباشر","خصم مباشر",'
+                    f'IF($D{i}="شيك مرتد (NSF)","شيك مرتد NSF","غير مطابق بالكشف")))))'
+                    if side == "bank" else
+                    f'IF(AND($D{i}="تحويل / إيداع وارد",$E{i}>0),"إيداع بالطريق",'
+                    f'IF(AND($D{i}="دفع / شيك صادر",$E{i}<0),"شيك معلق","غير مطابق بالدفتر"))')
+                 + '))'),
         }
         for j, f in formulas.items():
             c = ws.cell(row=i, column=j, value=f)
@@ -210,8 +233,12 @@ def ledger(title, rows_data, note):
     ws.add_data_validation(dv_method)
     dv_type.add(f"D{FIRST}:D{LAST}")
     dv_method.add(f"G{FIRST}:G{LAST}")
+    dv_review = DataValidation(type="list", formula1='"' + ",".join(REVIEWS) + '"',
+                               allow_blank=True)
+    ws.add_data_validation(dv_review)
+    dv_review.add(f"L{FIRST}:L{LAST}")
     ws.freeze_panes = "A5"
-    ws.auto_filter.ref = f"A4:K{LAST}"
+    ws.auto_filter.ref = f"A4:M{LAST}"
     ws.print_title_rows = "1:4"
     # totals row
     r = LAST + 2
@@ -221,7 +248,7 @@ def ledger(title, rows_data, note):
     put(ws, f"E{r}", f"=SUM(E{FIRST}:E{LAST})", BOLD, BLUE, MONEY)
     put(ws, f"H{r}", f'=COUNTIF(H{FIRST}:H{LAST},"مطابق")&" مطابق / "&COUNTIF(H{FIRST}:H{LAST},"غير مطابق")&" معلّق"',
         BOLD, BLUE)
-    ws.merge_cells(f"H{r}:K{r}")
+    ws.merge_cells(f"H{r}:M{r}")
     return ws
 
 
@@ -230,7 +257,7 @@ ledger("كشف البنك", bank_rows,
        "الموجب وارد والسالب صادر. الصفوف الفارغة احتياطية بمعادلات جاهزة.")
 ledger("دفتر النقدية", book_rows,
        "قيود الدفتر SAMPLE. الإيداع غير المطابق = إيداع بالطريق، والدفع غير المطابق = شيك معلّق. "
-       "الصفوف الفارغة احتياطية بمعادلات جاهزة.")
+       "الصفوف الفارغة احتياطية بمعادلات جاهزة.", side="book")
 
 BANK, BOOK = "'كشف البنك'", "'دفتر النقدية'"
 SET = "'إعدادات وأرصدة'"
@@ -399,6 +426,56 @@ for i, (label, formula) in enumerate(checks):
 put(ws, "A27", "ملحوظة: SAMPLE فقط — لا تُدخل بيانات بنكية حقيقية في نسخة العرض العامة.", BOLD)
 ws.merge_cells("A27:C27")
 
+# ---------------- 8) الاستثناءات والتشخيص ----------------
+ws = setup(wb.create_sheet(), "الاستثناءات والتشخيص", [30, 16, 22, 22, 46])
+title_block(ws, "الاستثناءات المصنفة وتشخيص الفروق SAMPLE",
+            "COUNTIFS وSUMIFS حية من عمود تصنيف الاستثناء في الكشف والدفتر. حالة المراجعة مستقلة عن المطابقة.", "E")
+for j, htxt in enumerate(["تصنيف الاستثناء", "العدد", "القيمة المطلقة", "الصافي", "الاجراء المعتاد"], 1):
+    c = ws.cell(row=4, column=j, value=htxt)
+    c.font, c.fill, c.border = HEAD_FONT, HEAD_FILL, BORDER
+    c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+ws.row_dimensions[4].height = 34
+actions = {
+    "إيداع بالطريق": "يتابع حتى يظهر بالكشف",
+    "شيك معلق": "يتابع المستفيد، والقديم فوق 90 يوما يحتاج قرار ادارة",
+    "مصاريف بنكية": "يقيد في الدفاتر او ينشأ من شاشة الاستثناءات في الويب",
+    "فوائد دائنة": "يقيد ايراد فوائد في الدفاتر",
+    "شيك مرتد NSF": "يسجل على العميل ويتابع التحصيل",
+    "خصم مباشر": "يقيد ويتحقق من التفويض",
+    "خطأ بنكي": "يخاطب البنك للعكس ولا يقيد",
+    "غير مطابق بالكشف": "قيد دفتر ناقص او مطابقة لم تتم",
+    "غير مطابق بالدفتر": "يراجع نوع القيد ومقابله بالكشف",
+}
+for i, cls in enumerate(EX_CLASSES):
+    r = 5 + i
+    put(ws, f"A{r}", cls, BOLD)
+    put(ws, f"B{r}", f'=COUNTIF({rng(BANK, "M")},$A{r})+COUNTIF({rng(BOOK, "M")},$A{r})',
+        NORMAL, BLUE, "0")
+    put(ws, f"C{r}", f'=SUMIFS({rng(BANK, "I")},{rng(BANK, "M")},$A{r})'
+        f'+SUMIFS({rng(BOOK, "I")},{rng(BOOK, "M")},$A{r})', NORMAL, BLUE, MONEY)
+    put(ws, f"D{r}", f'=SUMIFS({rng(BANK, "E")},{rng(BANK, "M")},$A{r})'
+        f'+SUMIFS({rng(BOOK, "E")},{rng(BOOK, "M")},$A{r})', NORMAL, BLUE, MONEY)
+    put(ws, f"E{r}", actions[cls], NORMAL)
+    ws.row_dimensions[r].height = 28
+put(ws, "A14", "اجمالي الاستثناءات", BOLD)
+for col, fmt in (("B", "0"), ("C", MONEY), ("D", MONEY)):
+    put(ws, f"{col}14", f"=SUM({col}5:{col}13)", BOLD, BLUE, fmt)
+put(ws, "A16", "حالة المراجعة (مستقلة عن المطابقة)", BOLD,
+    PatternFill("solid", fgColor="EAF6EF"))
+ws.merge_cells("A16:E16")
+for i, rv in enumerate(REVIEWS):
+    r = 17 + i
+    put(ws, f"A{r}", rv, NORMAL)
+    put(ws, f"B{r}", f'=COUNTIF({rng(BANK, "L")},$A{r})+COUNTIF({rng(BOOK, "L")},$A{r})',
+        NORMAL, BLUE, "0")
+    ws.row_dimensions[r].height = 25
+put(ws, "A21", "فرق التسوية الحالي (يجب صفر)", BOLD)
+put(ws, "B21", f"={REC}!B18", BOLD, BLUE, MONEY)
+put(ws, "C21", f'=IF(ABS(B21)<0.005,"متوازنة","راجع الاستثناءات اعلاه")', NORMAL, BLUE)
+ws.merge_cells("C21:E21")
+ws.freeze_panes = "A5"
+ws.print_title_rows = "1:4"
+
 wb.active = wb["لوحة وفحوصات"]
 wb.save(OUT)
-print(f"Wrote {OUT} — 7 sheets, seed adjusted 186600 both sides")
+print(f"Wrote {OUT} — 8 sheets, seed adjusted 186600 both sides")

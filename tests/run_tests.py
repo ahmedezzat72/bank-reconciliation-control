@@ -46,14 +46,35 @@ check("pure JS block extractable", bool(m))
 head = html.split("<script>")[0]
 allowed = head.replace("https://ahmedezzat72.github.io/", "").replace(
     "https://github.com/ahmedezzat72", "")
-check("no external CDN/deps", "http" not in allowed and "cdn" not in html.lower()
+check("no external deps or CDN at all", "http" not in allowed
+      and "jsdelivr" not in html.lower() and "exceljs" not in html.lower()
       and "<link" not in html.lower() and "src=" not in head)
 check("SAMPLE marked in app", html.count("SAMPLE") >= 10)
 check("RTL Arabic app", 'lang="ar" dir="rtl"' in html)
-check("localStorage + restore + clear",
-      "localStorage" in html and "btnRestore" in html and "btnClear" in html)
-check("CSV export/import present",
-      "btnExport" in html and "fileImport" in html and "parseCsv" in html and "toCsv" in html)
+check("localStorage + SAMPLE + wipe type word",
+      "localStorage" in html and "btnRestore" in html and "btnClear" in html
+      and 'typed!=="مسح"' in html and "emptyState()" in html)
+check("v2 note in app and README",
+      "v2" in html and "2026-12-27" in html and "2026-12-27" in readme)
+check("empty start + migration preserves existing data",
+      "migrateState(JSON.parse(raw))" in html and "raw?migrateState" in html
+      and "state=emptyState()" in html)
+check("import Excel/CSV with mapping template saved",
+      all(x in html for x in ["fileImport", ".xlsx,.xls,.csv", "detectMapping",
+      "MAP_KEY", "mappingTemplate", "btnSaveTemplate", "importPreview",
+      "rowsFromXlsx", "rowsFromSpreadsheetML", "parseCsvRows"]))
+check("exceptions + diagnostic + suggestions UI",
+      all(x in html for x in ["tblExceptions", "diagnosticReport",
+      "classifyException", "amountSuggestions", "EX_CLASSES"]))
+check("create missing + review status separate",
+      "createMissingBook" in html and "data-review" in html and "REVIEW" in html)
+check("month lock UI + documented unlock",
+      all(x in html for x in ["btnLock", "btnUnlock", "lockedMonths",
+      "isLockedMonth", "فك قفل شهر موثق"]))
+check("local Excel export + JSON backup/restore + Arabic guide",
+      all(x in html for x in ["btnExcel", "buildSpreadsheetML", "btnBackup",
+      "fileRestore", "restoreBackup", "الدليل العربي"]))
+check("CSV export present", "btnExport" in html and "toCsv" in html)
 check("matching UI present", all(x in html for x in
       ["btnAuto", "btnManual", "autoMatch", "manualMatch", "unmatch"]))
 check("print styles present", "@media print" in html and "btnPrint" in html)
@@ -66,16 +87,16 @@ check("inputs 16px (iOS zoom guard)", "font-size:16px" in html)
 check("tables scroll in containers, no page overflow",
       "overflow-x:auto" in html and "overflow-x:hidden" in html)
 check("honest positioning in app",
-      "بمساعدة أدوات ذكاء اصطناعي" in html and "ليس نظامًا بنكيًا" in html)
-check("placeholder homepage labelled",
+      "ذكاء اصطناعي" in html and "ليس نظاما بنكيا" in html)
+check("live homepage linked, no placeholder wording",
       "https://ahmedezzat72.github.io/bank-reconciliation-control/" in html
-      and "placeholder" in html)
+      and "(placeholder" not in html and "placeholder" not in readme)
 check("preview is labelled illustration with seed values",
       "ليس لقطة شاشة" in preview and "not a screenshot" in preview
       and "186,600" in preview and "SAMPLE" in preview)
-check("README Arabic + English + placeholder + honest scope",
-      "English summary" in readme and "placeholder" in readme
-      and "SAMPLE" in readme and "بمساعدة أدوات ذكاء اصطناعي" in readme)
+check("README Arabic + English + v2 + honest scope",
+      "English summary" in readme and "VaultRecon v2" in readme
+      and "SAMPLE" in readme and "ذكاء اصطناعي" in readme)
 
 forbidden = [r"\bPOS\b", r"\bOdoo\b", r"\bSAP\b", r"QuickBooks", r"\bXero\b",
              r"Power\s*BI", r"\bIFRS\b"]
@@ -182,6 +203,106 @@ const pend=s.entries.concat([{id:"E98",side:"bank",date:"2026-12-31",ref:"TRF-99
 const cp=compute(pend,s.settings);
 assert("pending bank receipt flagged, not hidden",
   cp.pendingBankCount===1&&cp.pendingBankAbs===3000);
+// ---- v2 real-use ----
+const empty=emptyState("2026-12-31");
+assert("empty start no entries zero balances",
+  empty.entries.length===0&&empty.mode==="empty"&&empty.settings.statementBalance===0);
+const legacy={settings:s.settings,entries:s.entries.map(e=>{const x=Object.assign({},e);delete x.review;delete x.exClass;return x;})};
+const migrated=migrateState(JSON.parse(JSON.stringify(legacy)));
+assert("migration preserves 26 entries + adds review",
+  migrated.entries.length===26&&migrated.version===2
+  &&migrated.entries.every(e=>REVIEW[e.review]));
+assert("sample mode labelled", s.mode==="sample");
+const ex=exceptionsList(s.entries,s.settings.asOf);
+assert("exceptions 10 classified all classes present",
+  ex.length===10&&["dit","outstanding","charges","interest","nsf","direct_debit","bank_error"]
+    .every(k=>ex.some(e=>e.exClass===k)));
+const diag=diagnosticReport(s.entries,s.settings,[]);
+assert("diagnostic byClass dit2 out3 charges1",
+  diag.byClass.dit.count===2&&diag.byClass.outstanding.count===3
+  &&diag.byClass.charges.abs===450&&diag.diff===0&&diag.checksOk);
+assert("review counts separate from matched",
+  diag.review.reviewed===16&&diag.review.pending===10);
+const fee=s.entries.find(e=>e.ref==="FEE-01");
+const created=createMissingBook(s,fee.id);
+assert("create missing book keeps proof zero",
+  created.ok&&compute(created.state.entries,created.state.settings).diff===0
+  &&created.state.settings.bookBalance===200025
+  &&created.entry.method==="created");
+const errEntry=s.entries.find(e=>e.ref==="ERR-01");
+assert("bank error cannot be booked", !createMissingBook(s,errEntry.id).ok);
+assert("create missing blocked in locked month",
+  !createMissingBook(Object.assign({},s,{lockedMonths:["2026-12"]}),fee.id).ok);
+const sugEntries=[
+  {id:"E1",side:"bank",date:"2026-01-01",ref:"A1",desc:"x",type:"receipt",amount:7000,matchId:"",method:""},
+  {id:"E2",side:"book",date:"2026-03-15",ref:"B9",desc:"y",type:"receipt",amount:7000,matchId:"",method:""}];
+assert("amount-only suggestion outside window, not auto",
+  amountSuggestions(sugEntries).length===1&&autoMatch(sugEntries,5).total===0);
+assert("auto-match skips locked month",
+  autoMatch(un1,5,["2026-12"]).total===0&&autoMatch(un1,5,["2026-12"]).skippedLocked>=2);
+assert("manual match blocked in locked month",
+  !manualMatch(win,"E1","E2",["2026-12"]).ok);
+assert("validate duplicate + zero + bad date",
+  validateEntryData({side:"bank",date:"2026-12-29",ref:"FEE-01",desc:"x",type:"charges",amount:-450},s.entries,null).length>0
+  &&validateEntryData({side:"bank",date:"2026-02-30",ref:"X",desc:"x",type:"charges",amount:0},[],null).length>=2);
+// import mapping Arabic debit/credit
+const rowsAr=[["التاريخ","المرجع","البيان","مدين","دائن"],
+  ["31/12/2026","FEE-9","مصاريف بنكية","١٠٠",""],
+  ["2026-12-30","DEP-9","ايداع مبيعات","","5,000"],
+  ["bad","X1","x","10",""],
+  ["31/12/2026","FEE-9","مكرر","100",""]];
+const mapAr=detectMapping(rowsAr[0],null);
+assert("arabic headers auto-detected",
+  mapAr.date===0&&mapAr.debit===3&&mapAr.credit===4&&mapAr.amount===-1);
+const prevAr=importPreview(s.entries,[],rowsAr,mapAr);
+assert("import preview accepted2 rejected numbered",
+  prevAr.accepted.length===2&&prevAr.rejected.length===2
+  &&prevAr.rejected[0].row===4&&prevAr.accepted[0].amount===-100
+  &&prevAr.accepted[0].type==="charges"&&prevAr.accepted[1].amount===5000);
+const prevLocked=importPreview(s.entries,["2026-12"],rowsAr,mapAr);
+assert("import locked month rows rejected",
+  prevLocked.accepted.length===0&&prevLocked.rejected.length===4);
+const rowsEn=[["Date","Reference","Description","Amount"],
+  ["2026-12-28","INT-9","Bank interest","250"],
+  ["46174","TRF-9","Transfer in","1000"]];
+const mapEn=detectMapping(rowsEn[0],null);
+const prevEn=importPreview(s.entries,[],rowsEn,mapEn);
+assert("english headers + excel serial date + guess type",
+  prevEn.accepted.length===2&&prevEn.accepted[0].type==="interest"
+  &&prevEn.accepted[1].date==="2026-06-01");
+const tpl={date:"التاريخ",amount:"المبلغ بعلامة"};
+const mapTpl=detectMapping(["المبلغ بعلامة","التاريخ","بيان"],tpl);
+assert("saved mapping template applied by header name",
+  mapTpl.amount===0&&mapTpl.date===1);
+const rowsBoth=[["side","date","ref","desc","type","amount","match_id","method"],
+  ["bank","2026-12-20","A1","x","receipt","900","M1","manual"],
+  ["book","2026-12-20","A1","x","receipt","900","M1","manual"],
+  ["bank","2026-12-21","A2","y","receipt","800","M2","manual"]];
+const prevBoth=importPreview([],[],rowsBoth,detectMapping(rowsBoth[0],null));
+assert("both-sides import validates match pairs",
+  prevBoth.mode==="both"&&prevBoth.accepted.length===2&&prevBoth.rejected.length===1);
+assert("csv rows parser quoted commas",
+  parseCsvRows('a,b\n"x,y",2\n').length===2);
+// backup round-trip + validation
+const restored=restoreBackup(makeBackup(s));
+assert("json backup round-trip 26 diff0",
+  restored.entries.length===26&&compute(restored.entries,restored.settings).diff===0);
+let threw2=false;
+try{restoreBackup({app:"other-app",state:s});}catch(e){threw2=true;}
+assert("backup from other app rejected",threw2);
+threw2=false;
+const broken=JSON.parse(JSON.stringify(makeBackup(s)));
+broken.state.entries[0].amount=1;
+try{restoreBackup(broken);}catch(e){threw2=true;}
+assert("backup broken match pair rejected",threw2);
+// local excel export
+const sheets=exportSheets(s);
+const xml=buildSpreadsheetML(s);
+assert("excel export 7 sheets local xml",
+  sheets.length===7&&xml.includes("الاستثناءات")&&xml.includes("186600")
+  &&xml.includes("Worksheet"));
+assert("export sheets exceptions rows 10+head",
+  sheets.find(x=>x.name==="الاستثناءات").rows.length===11);
 """
 if m and shutil.which("node"):
     with tempfile.TemporaryDirectory() as td:
@@ -205,8 +326,9 @@ xlsx = ROOT / "bank-reconciliation-control.xlsx"
 check("workbook exists", xlsx.exists())
 wb = load_workbook(xlsx)
 expected = ["شرح", "إعدادات وأرصدة", "كشف البنك", "دفتر النقدية",
-            "المطابقة والتسوية", "التقادم والتنبيهات", "لوحة وفحوصات"]
-check("7 sheets exact names/order", wb.sheetnames == expected, str(wb.sheetnames))
+            "المطابقة والتسوية", "التقادم والتنبيهات", "لوحة وفحوصات",
+            "الاستثناءات والتشخيص"]
+check("8 sheets exact names/order", wb.sheetnames == expected, str(wb.sheetnames))
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in expected))
 check("A4 fit-to-page print setup", all(
     str(wb[s].page_setup.paperSize) == str(wb[s].PAPERSIZE_A4)
@@ -230,8 +352,13 @@ check("spare rows carry formulas (row 44)",
 check("seed inputs present (13+13, amounts)",
       sum(1 for r in range(5, 45) if bank.cell(r, 1).value) == 13
       and sum(1 for r in range(5, 45) if wb["دفتر النقدية"].cell(r, 1).value) == 13)
-check("data validations on type/method",
-      len(bank.data_validations.dataValidation) >= 2)
+check("data validations on type/method/review",
+      len(bank.data_validations.dataValidation) >= 3)
+check("review input col L + exception formula col M",
+      bank["L5"].value == "تمت المراجعة"
+      and str(bank["M5"].value).startswith("=")
+      and "غير مطابق بالكشف" in str(bank["M5"].value)
+      and "إيداع بالطريق" in str(wb["دفتر النقدية"]["M5"].value))
 check("freeze panes + autofilter on ledgers",
       bank.freeze_panes == "A5" and bool(bank.auto_filter.ref))
 setws = wb["إعدادات وأرصدة"]
@@ -273,6 +400,18 @@ if soffice:
             checks_vals = [dash.cell(r, 2).value for r in range(18, 26)]
             check("LO 8 zero checks all 0.00",
                   all(approx(v, 0) for v in checks_vals), str(checks_vals))
+            exc = wb2["الاستثناءات والتشخيص"]
+            check("LO exceptions total 10 / abs 72,925",
+                  exc["B14"].value == 10 and approx(exc["C14"].value, 72925),
+                  f"{exc['B14'].value}/{exc['C14'].value}")
+            check("LO exception classes DIT 2/28050 outstanding 3/26450",
+                  exc["B5"].value == 2 and approx(exc["C5"].value, 28050)
+                  and exc["B6"].value == 3 and approx(exc["C6"].value, 26450))
+            check("LO review counts pending10 reviewed16 followup0",
+                  exc["B17"].value == 10 and exc["B18"].value == 16
+                  and exc["B19"].value == 0,
+                  f"{exc['B17'].value}/{exc['B18'].value}/{exc['B19'].value}")
+            check("LO diagnostic diff zero", approx(exc["B21"].value, 0))
             errors = [f"{s}!{c.coordinate}={c.value}" for s in wb2.sheetnames
                       for row in wb2[s].iter_rows() for c in row
                       if isinstance(c.value, str) and c.value.startswith("#")]
@@ -284,3 +423,4 @@ print(f"\n{PASS} passed, {FAIL} failed")
 if FAILURES:
     print("Failures:", "; ".join(FAILURES))
 sys.exit(1 if FAIL else 0)
+

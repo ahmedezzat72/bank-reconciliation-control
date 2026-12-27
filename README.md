@@ -1,12 +1,14 @@
-# VaultRecon — رقابة التسوية البنكية 🏦
+# VaultRecon v2 — رقابة التسوية البنكية
+
+> نسخة v2 بتاريخ 2026-12-27: بداية فارغة مع SAMPLE اختيارية، استيراد كشف بنك بربط اعمدة محفوظ، مطابقة بالاستثناءات، قفل شهر، ونسخة JSON. بيانات المستخدم القديمة المحفوظة في المتصفح تبقى بعد الترقية.
 
 ![VaultRecon preview — illustration from SAMPLE values](preview.svg)
 
 > الصورة أعلاه **رسم توضيحي (illustration) مولّد من قيم SAMPLE، وليست لقطة شاشة** من التطبيق.
 
-**وعد النظام:** محاسب يطابق كشف البنك مع دفتر النقدية في شاشة واحدة — مطابقة آلية بالمرجع أو بالمبلغ داخل نافذة أيام، مطابقة يدوية وفكّ مطابقة، إيداعات بالطريق وشيكات معلّقة، مصاريف وفوائد وخصم مباشر وشيك مرتد وخطأ بنكي، تقادم كل بند معلّق، وكشف تسوية يصل بالرصيد المعدّل من الطرفين إلى رقم واحد بفرق **0.00** تثبته 8 فحوصات صفرية.
+**وعد النظام:** محاسب يطابق كشف البنك مع دفتر النقدية في شاشة واحدة — يبدأ فارغا ببياناته او يحمل SAMPLE اختيارية، يستورد الكشف Excel او CSV بربط اعمدة يحفظ قالبا مع معاينة واخطاء مرقمة، يطابق بالاولوية (مرجع ثم مبلغ داخل نافذة ايام ثم اقتراحات مبلغ للمراجعة)، يراجع الاستثناءات مصنفة ومعمرة، ينشئ قيد الدفتر الناقص من الاستثناء، يقفل الشهر، ويصل بالرصيد المعدل من الطرفين الى رقم واحد بفرق **0.00** تثبته 8 فحوصات صفرية.
 
-> ⚠️ **كل البيانات خيالية وموسومة SAMPLE** — لا أسماء بنوك أو شركات أو عملاء حقيقيين، ولا أرقام حسابات.
+> **البداية فارغة** لبياناتك وتحفظ في متصفحك فقط. بيانات SAMPLE اختيارية وخيالية وموسومة، ولا اسماء بنوك او شركات او عملاء حقيقيين فيها، ولا ارقام حسابات. امسح SAMPLE بكتابة كلمة مسح قبل ادخال بيانات فعلية، ولا تدخل بيانات بنكية حقيقية على جهاز مشترك.
 
 ## لمن هذا النظام؟
 
@@ -18,7 +20,7 @@
 
 🔗 **Live demo:** https://ahmedezzat72.github.io/bank-reconciliation-control/
 
-، افتح `index.html` مباشرة في المتصفح — ملف واحد، عربي RTL، **بدون أي مكتبات أو CDN خارجية**، ويحفظ تعديلاتك في متصفحك فقط (localStorage). التصميم متجاوب مع الهاتف (Android/iPhone) والتابلت/iPad بالوضعين واللابتوب والديسكتوب (320–1440px) دون فيض أو تداخل، والجداول العريضة تمرّر داخل حاوياتها.
+او افتح `index.html` مباشرة في المتصفح — ملف واحد، عربي RTL، **بدون أي مكتبات أو CDN خارجية** (تصدير Excel يبنى محليا)، ويحفظ بياناتك وقالب ربط الاعمدة في متصفحك فقط (localStorage). التصميم متجاوب مع الهاتف (Android/iPhone) والتابلت/iPad بالوضعين واللابتوب والديسكتوب (320–1440px) دون فيض أو تداخل، والجداول العريضة تمرّر داخل حاوياتها.
 
 ## المزايا حسب الوحدة
 
@@ -31,7 +33,12 @@
 | ⏳ تقادم المعلّق | فئات 0–7 / 8–30 / 31–60 / 61–90 / أكثر من 90 يومًا بعدد وقيمة كل فئة، وتنبيه للقديم |
 | 🚨 تنبيهات الرقابة | فرق تسوية، شيك فوق 90 يومًا، شيك مرتد، خطأ بنكي ينتظر العكس، بند كشف بلا مقابل بالدفتر |
 | ✅ الفحوصات الصفرية | 8 فحوصات مطابقة يجب أن تظهر 0.00 دائمًا |
-| 🗂️ البيانات | إضافة/تعديل/حذف للطرفين، إعدادات أرصدة ونافذة، CSV استيراد/تصدير، طباعة، استعادة SAMPLE، مسح كامل |
+| 🗂️ البيانات | بداية فارغة او SAMPLE اختيارية، اضافة وتعديل وحذف للطرفين مع تحقق صارم، مسح بتاكيد مزدوج وكتابة مسح |
+| استيراد الكشف | Excel بصيغة xlsx وxls وCSV، تعرف تلقائي على رؤوس عربي وانجليزي، ربط اعمدة يدوي يحفظ قالبا في localStorage، معاينة واخطاء مرقمة بالصف قبل التطبيق، رفض التكرار وصفوف الشهر المقفل، مبلغ بعلامة او مدين ودائن |
+| الاستثناءات | كل غير مطابق مصنف: ايداع بالطريق، شيك معلق، مصاريف، فوائد، شيك مرتد، خصم مباشر، خطأ بنكي، غير مطابق بالكشف او الدفتر، مع تقرير تشخيص فروق |
+| قيد ناقص ومراجعة | انشاء قيد دفتر ناقص من استثناء الكشف ومطابقته مع تحديث رصيد الدفتر، وحالة مراجعة مستقلة عن المطابقة |
+| قفل الشهر | الشهر المقفل يمنع التعديل والاستيراد والمطابقة وفكها وانشاء القيود داخله برسالة واضحة، وفك القفل موثق بتاكيد وسجل نشاط |
+| تصدير ونسخ | Excel منسق محلي بلا CDN، CSV، نسخة JSON واستعادتها بعد تحقق كامل، طباعة تقرير التسوية |
 
 **فلاتر موحّدة:** بحث، طرف، حالة مطابقة، نوع، فئة تقادم، من/إلى تاريخ — تحدّث المؤشرات والرسوم والجدولين معًا. كشف التسوية والفحوصات رقابة على كامل البيانات ولا تتأثر بالفلاتر حتى لا يختفي فرق حقيقي خلف فلتر.
 
@@ -41,7 +48,7 @@
 
 ## البدء السريع
 
-**الويب:** افتح `index.html` في أي متصفح حديث على أي جهاز. جرّب: فكّ مطابقة أي زوج من الجدول ثم اضغط «مطابقة آلية» ليرجع مكانه بالقاعدة المناسبة، ثم فلتر «أكثر من 90 يومًا» لترى الشيك القديم وحده.
+**الويب:** افتح الرابط الحي او `index.html`. يفتح فارغا لبياناتك ان لم توجد بيانات محفوظة. للتجربة حمل SAMPLE، فك مطابقة زوج ثم اضغط مطابقة آلية ليرجع بالاولوية، وراجع الاستثناءات المصنفة وانشئ قيد مصاريف ناقصا، ثم اقفل شهرا وحاول التعديل داخله لترى رسالة المنع. لبياناتك: حدد الارصدة، استورد كشف البنك وراجع ربط الاعمدة والمعاينة، احفظ القالب، طبق، حدث رصيد الكشف الختامي، وطابق.
 
 **Excel:** افتح `bank-reconciliation-control.xlsx` — لا ماكرو ولا روابط خارجية. **الأصفر = إدخال، الأزرق = معادلة.** لإعادة بناء الملف:
 
@@ -67,7 +74,7 @@ python3 tests/run_tests.py
 - تعديل مبلغ بند مطابق (أو نقله للطرف الآخر) يفكّ مطابقته تلقائيًا حفاظًا على سلامة التسوية.
 - حساب بنكي واحد وعملة واحدة (جنيه) في هذا النموذج التعليمي؛ لا تحويل عملات ولا فوائد مركبة.
 
-## شيتات المصنف (Excel) — 7 شيتات عربية RTL
+## شيتات المصنف (Excel) — 8 شيتات عربية RTL
 
 | الشيت | المحتوى |
 |---|---|
@@ -78,16 +85,17 @@ python3 tests/run_tests.py
 | المطابقة والتسوية | كشف التسوية كاملًا بمعادلات SUMIFS + ملخص مطابقة |
 | التقادم والتنبيهات | فئات التقادم COUNTIFS/SUMIFS للطرفين + تنبيهات رقابة حية |
 | لوحة وفحوصات | مؤشرات + 8 فحوصات صفرية |
+| الاستثناءات والتشخيص | كل تصنيف استثناء بعدد وقيمة مطلقة وصافي بمعادلات حية، واعداد حالة المراجعة، وفرق التسوية |
 
 كل الشيتات بإعداد طباعة A4 (ملاءمة للعرض، عناوين متكررة في الجداول)، تجميد صفوف، وفلاتر.
 
 ## النطاق الصادق — ما هذا وما ليس هو
 
-نظام **صمّمه محاسب** (منطق التسوية والرقابة والفحوصات) كعرض ويب تفاعلي ومصنف Excel ببيانات SAMPLE، وبُني **بمساعدة أدوات ذكاء اصطناعي** في كتابة الكود. ليس نظامًا بنكيًا، لا يتصل بأي بنك أو حساب حقيقي، ولا يغني عن مراجعة المحاسب للبنود المعلّقة واعتماد القيود التسوية. لا تُدخل بيانات بنكية حقيقية في نسخة العرض العامة.
+نظام **صممه محاسب** (منطق التسوية والرقابة والفحوصات) كتطبيق ويب ومصنف Excel، وبني **بمساعدة أدوات ذكاء اصطناعي** في كتابة الكود. ليس نظاما بنكيا، لا يتصل بأي بنك او حساب حقيقي، ولا يغني عن مراجعة المحاسب للاستثناءات واعتماد القيود. البيانات تحفظ محليا في المتصفح فقط، فخذ نسخة JSON دوريا ولا تدخل بيانات بنكية حقيقية على جهاز مشترك.
 
 ## English summary
 
-**VaultRecon** is an Arabic RTL bank-reconciliation control suite (single-file web app + 7-sheet Excel workbook) built entirely on fictional SAMPLE data. It matches bank-statement lines against cashbook entries with three rules — reference match, exact amount within a configurable date window, and manual match/unmatch (amount differences are refused, never forced) — classifies deposits in transit, outstanding cheques, bank charges, interest, direct debits, NSF cheques and bank errors, ages every unmatched item (0–7 / 8–30 / 31–60 / 61–90 / 90+ days), and proves the adjusted bank balance equals the adjusted book balance (186,600 EGP, difference 0.00) with eight zero-difference checks. Filters drive KPIs, charts and both tables together; CSV import/export, print, localStorage, SAMPLE restore and clear are included. Accountant-designed, AI-assisted build; not a banking system and not connected to any bank.
+**VaultRecon v2 (2026-12-27)** is an Arabic RTL bank-reconciliation control suite (single-file web app + 8-sheet Excel workbook). It starts empty for real use with optional labelled SAMPLE data, imports bank statements from Excel (.xlsx/.xls) or CSV with Arabic/English header auto-detection, manual column mapping saved as a localStorage template, preview with numbered row errors, exception-based matching (reference, amount within a configurable date window, amount-only suggestions for review), classified exceptions, create-missing-book-entry, review status separate from matched status, month lock with documented unlock, local formatted Excel export with no CDN, validated JSON backup/restore, and print report. It matches bank-statement lines against cashbook entries with three rules — reference match, exact amount within a configurable date window, and manual match/unmatch (amount differences are refused, never forced) — classifies deposits in transit, outstanding cheques, bank charges, interest, direct debits, NSF cheques and bank errors, ages every unmatched item (0–7 / 8–30 / 31–60 / 61–90 / 90+ days), and proves the adjusted bank balance equals the adjusted book balance (186,600 EGP, difference 0.00) with eight zero-difference checks. Filters drive KPIs, charts and both tables together; existing local data is migrated and preserved on upgrade. Accountant-designed, AI-assisted build; not a banking system and not connected to any bank.
 
 ## المؤلف والروابط
 
