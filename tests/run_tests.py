@@ -54,8 +54,15 @@ check("RTL Arabic app", 'lang="ar" dir="rtl"' in html)
 check("localStorage + SAMPLE + wipe type word",
       "localStorage" in html and "btnRestore" in html and "btnClear" in html
       and 'typed!=="مسح"' in html and "emptyState()" in html)
-check("v2 note in app and README",
-      "v2" in html and "2026-12-27" in html and "2026-12-27" in readme)
+check("v3 note in app and README",
+      "v3" in html and "2026-12-28" in html and "2026-12-28" in readme
+      and "VaultRecon v3" in readme)
+check("v3 features UI present",
+      all(x in html for x in ["scoredSuggestions", "acceptSuggestions",
+      "followUpList", "signOff", "proposeWriteOff", "decideWriteOff",
+      "applyRules", "entryHash", "periodProof", "btnBulk", "tblFollow",
+      "signForm", "btnTheme", 'data-theme="dark"', "sTolerance"]))
+check("no shadda in app UI", "ّ" not in html)
 check("empty start + migration preserves existing data",
       "migrateState(JSON.parse(raw))" in html and "raw?migrateState" in html
       and "state=emptyState()" in html)
@@ -94,8 +101,8 @@ check("live homepage linked, no placeholder wording",
 check("preview is labelled illustration with seed values",
       "ليس لقطة شاشة" in preview and "not a screenshot" in preview
       and "186,600" in preview and "SAMPLE" in preview)
-check("README Arabic + English + v2 + honest scope",
-      "English summary" in readme and "VaultRecon v2" in readme
+check("README Arabic + English + v3 + honest scope",
+      "English summary" in readme and "VaultRecon v3" in readme
       and "SAMPLE" in readme and "ذكاء اصطناعي" in readme)
 
 forbidden = [r"\bPOS\b", r"\bOdoo\b", r"\bSAP\b", r"QuickBooks", r"\bXero\b",
@@ -210,7 +217,7 @@ assert("empty start no entries zero balances",
 const legacy={settings:s.settings,entries:s.entries.map(e=>{const x=Object.assign({},e);delete x.review;delete x.exClass;return x;})};
 const migrated=migrateState(JSON.parse(JSON.stringify(legacy)));
 assert("migration preserves 26 entries + adds review",
-  migrated.entries.length===26&&migrated.version===2
+  migrated.entries.length===26&&migrated.version===3
   &&migrated.entries.every(e=>REVIEW[e.review]));
 assert("sample mode labelled", s.mode==="sample");
 const ex=exceptionsList(s.entries,s.settings.asOf);
@@ -222,7 +229,7 @@ assert("diagnostic byClass dit2 out3 charges1",
   diag.byClass.dit.count===2&&diag.byClass.outstanding.count===3
   &&diag.byClass.charges.abs===450&&diag.diff===0&&diag.checksOk);
 assert("review counts separate from matched",
-  diag.review.reviewed===16&&diag.review.pending===10);
+  diag.review.reviewed===16&&diag.review.pending===6&&diag.review.followup===4);
 const fee=s.entries.find(e=>e.ref==="FEE-01");
 const created=createMissingBook(s,fee.id);
 assert("create missing book keeps proof zero",
@@ -298,11 +305,67 @@ assert("backup broken match pair rejected",threw2);
 // local excel export
 const sheets=exportSheets(s);
 const xml=buildSpreadsheetML(s);
-assert("excel export 7 sheets local xml",
-  sheets.length===7&&xml.includes("الاستثناءات")&&xml.includes("186600")
+assert("excel export 9 sheets local xml",
+  sheets.length===9&&xml.includes("الاستثناءات")&&xml.includes("186600")
   &&xml.includes("Worksheet"));
 assert("export sheets exceptions rows 10+head",
   sheets.find(x=>x.name==="الاستثناءات").rows.length===11);
+// v3 scored suggestions + bulk
+const unm=unmatch(s.entries,"M1");
+const scored=scoredSuggestions(unm,[],5);
+assert("v3 scored suggestion 100 with reasons",
+  scored.length===1&&scored[0].score===100&&scored[0].reasons.length>=3);
+assert("v3 bulk accept above threshold",
+  acceptSuggestions(Object.assign({},s,{entries:unm}),80).count===1
+  &&acceptSuggestions(Object.assign({},s,{entries:unm}),101).count===1);
+assert("v3 bulk threshold clamped 50..100",
+  acceptSuggestions(Object.assign({},s,{entries:unm}),10).threshold===50);
+// v3 follow-up escalation
+const fol=followUpList(s.entries,s.settings.asOf);
+assert("v3 follow-up overdue old cheque first",
+  fol[0].ref==="CHQ-1988"&&fol[0].rank===3&&fol[0].owner!=="");
+assert("v3 period proof both zero",
+  periodProof(s).bank.diff===0&&periodProof(s).book.diff===0);
+// v3 sign-off segregation + snapshot + lock
+assert("v3 sign-off same person refused",
+  !signOff(s,"same","same","2026-12-31",true).ok);
+const so=signOff(s,"preparer x","reviewer y","2026-12-31",true);
+assert("v3 sign-off snapshot + lock month",
+  so.ok&&so.snapshot.diff===0&&so.snapshot.adjBank===186600
+  &&so.state.lockedMonths.includes("2026-12"));
+assert("v3 sign-off duplicate period refused",
+  !signOff(so.state,"a","b","2026-12-31",false).ok);
+// v3 write-off proposal tolerance + different approver
+const fee3=s.entries.find(e=>e.ref==="FEE-01");
+const prop=proposeWriteOff(s,fee3.id,"preparer x","monthly fee");
+assert("v3 proposal within tolerance pending",
+  prop.ok&&prop.proposal.status==="pending");
+assert("v3 approver must differ from preparer",
+  !decideWriteOff(prop.state,prop.proposal.id,"preparer x",true).ok);
+const decided=decideWriteOff(prop.state,prop.proposal.id,"reviewer y",true);
+assert("v3 approved proposal books entry diff stays 0",
+  decided.ok&&decided.proposal.status==="approved"
+  &&compute(decided.state.entries,decided.state.settings).diff===0);
+const big=s.entries.find(e=>e.ref==="DD-INS");
+assert("v3 proposal above tolerance refused",
+  !proposeWriteOff(s,big.id,"preparer x","big").ok);
+// v3 rules + hash duplicates + v2 migration
+const wrongType=JSON.parse(JSON.stringify(s));
+wrongType.entries.find(e=>e.ref==="FEE-01").type="payment";
+assert("v3 keyword rule reclassifies charge",
+  applyRules(wrongType).changed===1);
+assert("v3 duplicate hash groups",
+  duplicateGroups(s.entries.concat([Object.assign({},s.entries[0],{id:"EX"})])).length===1);
+const v2state=JSON.parse(JSON.stringify(s));
+v2state.version=2;delete v2state.proposals;delete v2state.signoffs;
+delete v2state.rules;delete v2state.settings.tolerance;
+v2state.entries.forEach(e=>{delete e.owner;delete e.dueDate;});
+const mig3=migrateState(JSON.parse(JSON.stringify(v2state)));
+assert("v3 migration from v2 preserves 26 + defaults",
+  mig3.version===3&&mig3.entries.length===26&&mig3.settings.tolerance===500
+  &&mig3.rules.length===5);
+assert("v3 restore accepts v2 backup",
+  restoreBackup({app:"bank-reconciliation-control",version:2,state:v2state}).entries.length===26);
 """
 if m and shutil.which("node"):
     with tempfile.TemporaryDirectory() as td:
@@ -325,10 +388,14 @@ from openpyxl import load_workbook
 xlsx = ROOT / "bank-reconciliation-control.xlsx"
 check("workbook exists", xlsx.exists())
 wb = load_workbook(xlsx)
-expected = ["شرح", "إعدادات وأرصدة", "كشف البنك", "دفتر النقدية",
+expected = ["الرئيسية", "إعدادات وأرصدة", "كشف البنك", "دفتر النقدية",
             "المطابقة والتسوية", "التقادم والتنبيهات", "لوحة وفحوصات",
-            "الاستثناءات والتشخيص"]
-check("8 sheets exact names/order", wb.sheetnames == expected, str(wb.sheetnames))
+            "الاستثناءات والتشخيص", "الاعتماد والمتابعة", "الدليل"]
+check("10 sheets exact names/order home first guide last",
+      wb.sheetnames == expected, str(wb.sheetnames))
+check("home links + back-to-home links",
+      bool(wb["الرئيسية"]["A10"].hyperlink)
+      and all(bool(wb[s]["A3"].hyperlink) for s in expected[1:]))
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in expected))
 check("A4 fit-to-page print setup", all(
     str(wb[s].page_setup.paperSize) == str(wb[s].PAPERSIZE_A4)
@@ -362,9 +429,12 @@ check("review input col L + exception formula col M",
 check("freeze panes + autofilter on ledgers",
       bank.freeze_panes == "A5" and bool(bank.auto_filter.ref))
 setws = wb["إعدادات وأرصدة"]
-check("settings seed balances",
+check("settings seed balances + tolerance",
       setws["B8"].value == 187000 and setws["B9"].value == 200475
-      and setws["B6"].value == 147375)
+      and setws["B6"].value == 147375 and setws["B10"].value == 500)
+check("ledger owner/due/escalation columns",
+      bank["N4"].value == "مسؤول المتابعة" and bank["P4"].value == "مستوى التصعيد"
+      and str(bank["P5"].value).startswith("="))
 
 # ---------- LibreOffice recalculation ----------
 soffice = shutil.which("soffice") or shutil.which("libreoffice")
@@ -407,11 +477,23 @@ if soffice:
             check("LO exception classes DIT 2/28050 outstanding 3/26450",
                   exc["B5"].value == 2 and approx(exc["C5"].value, 28050)
                   and exc["B6"].value == 3 and approx(exc["C6"].value, 26450))
-            check("LO review counts pending10 reviewed16 followup0",
-                  exc["B17"].value == 10 and exc["B18"].value == 16
-                  and exc["B19"].value == 0,
+            check("LO review counts pending6 reviewed16 followup4",
+                  exc["B17"].value == 6 and exc["B18"].value == 16
+                  and exc["B19"].value == 4,
                   f"{exc['B17'].value}/{exc['B18'].value}/{exc['B19'].value}")
             check("LO diagnostic diff zero", approx(exc["B21"].value, 0))
+            home = wb2["الرئيسية"]
+            check("LO home adjusted 186600 diff 0",
+                  approx(home["B4"].value, 186600)
+                  and approx(home["B5"].value, 186600)
+                  and approx(home["B6"].value, 0))
+            sign = wb2["الاعتماد والمتابعة"]
+            check("LO sign-off ready + escalation counts",
+                  sign["B9"].value == "جاهز للاعتماد"
+                  and sign["B12"].value == 1 and sign["B14"].value == 2)
+            setw = wb2["إعدادات وأرصدة"]
+            check("LO period proof zero both sides",
+                  approx(setw["B14"].value, 0) and approx(setw["B15"].value, 0))
             errors = [f"{s}!{c.coordinate}={c.value}" for s in wb2.sheetnames
                       for row in wb2[s].iter_rows() for c in row
                       if isinstance(c.value, str) and c.value.startswith("#")]
