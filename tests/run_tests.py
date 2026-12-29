@@ -10,6 +10,7 @@
 Prints PASS/FAIL counts; exits non-zero on any failure.
 """
 import csv
+import datetime
 import os
 import re
 import shutil
@@ -55,7 +56,7 @@ check("localStorage + SAMPLE + wipe type word",
       "localStorage" in html and "btnRestore" in html and "btnClear" in html
       and 'typed!=="مسح"' in html and "emptyState()" in html)
 check("v3 note in app and README",
-      "v3" in html and "2026-12-28" in html and "2026-12-28" in readme
+      "v3" in html and "28/12/2026" in html and "28/12/2026" in readme
       and "VaultRecon v3" in readme)
 check("v3 features UI present",
       all(x in html for x in ["scoredSuggestions", "acceptSuggestions",
@@ -114,16 +115,19 @@ for fname in ("index.html", "README.md", "preview.svg", "sample-data.csv",
     check(f"no forbidden claims in {fname}", not hits, str(hits))
 
 # ---------- sample-data.csv (python side) ----------
-with open(ROOT / "sample-data.csv", encoding="utf-8") as f:
+with open(ROOT / "sample-data.csv", encoding="utf-8-sig") as f:
     rows = list(csv.DictReader(f))
+check("CSV Arabic headers + DD/MM/YYYY dates",
+      list(rows[0].keys())[0] == "الطرف"
+      and all(re.fullmatch(r"\d\d/\d\d/\d\d\d\d", r["التاريخ"]) for r in rows))
 check("CSV 26 rows (13 bank + 13 book)", len(rows) == 26
-      and sum(r["side"] == "bank" for r in rows) == 13
-      and sum(r["side"] == "book" for r in rows) == 13)
+      and sum(r["الطرف"] == "كشف البنك" for r in rows) == 13
+      and sum(r["الطرف"] == "دفتر النقدية" for r in rows) == 13)
 check("CSV matched 16 / unmatched 10",
-      sum(bool(r["match_id"]) for r in rows) == 16)
+      sum(bool(r["رقم المطابقة"]) for r in rows) == 16)
 check("CSV bank net 39,625 / book net 53,100",
-      approx(sum(float(r["amount"]) for r in rows if r["side"] == "bank"), 39625)
-      and approx(sum(float(r["amount"]) for r in rows if r["side"] == "book"), 53100))
+      approx(sum(float(r["المبلغ"]) for r in rows if r["الطرف"] == "كشف البنك"), 39625)
+      and approx(sum(float(r["المبلغ"]) for r in rows if r["الطرف"] == "دفتر النقدية"), 53100))
 
 # ---------- JS logic under node ----------
 node_test = r"""
@@ -305,11 +309,34 @@ assert("backup broken match pair rejected",threw2);
 // local excel export
 const sheets=exportSheets(s);
 const xml=buildSpreadsheetML(s);
-assert("excel export 9 sheets local xml",
-  sheets.length===9&&xml.includes("الاستثناءات")&&xml.includes("186600")
-  &&xml.includes("Worksheet"));
+assert("excel export 10 sheets local xml incl import sheet",
+  sheets.length===10&&xml.includes("بيانات للاستيراد")&&xml.includes("186600")
+  &&xml.includes("Worksheet")&&xml.includes('ss:Type="DateTime"')
+  &&xml.includes("dd/mm/yyyy")&&xml.includes('ss:Type="Number"'));
 assert("export sheets exceptions rows 10+head",
-  sheets.find(x=>x.name==="الاستثناءات").rows.length===11);
+  sheets.find(x=>x.name==="البنود غير المطابقة").rows.length===11);
+assert("export import sheet rows 26+head",
+  sheets.find(x=>x.name==="بيانات للاستيراد").rows.length===27);
+// dates DD/MM/YYYY + own Excel/CSV round-trip preserves totals
+assert("fmtDate/fmtMonth DD/MM/YYYY",
+  fmtDate("2026-12-21")==="21/12/2026"&&fmtMonth("2026-12")==="12/2026");
+assert("import date formats DD/MM, ISO, serial, arabic digits",
+  excelDateToISO("21/12/2026")==="2026-12-21"
+  &&excelDateToISO("2026-12-21")==="2026-12-21"
+  &&excelDateToISO("46377")==="2026-12-21"
+  &&excelDateToISO("٢١/١٢/٢٠٢٦")==="2026-12-21");
+const rtRows=rowsFromSpreadsheetML(xml);
+const rtPrev=importPreview([],[],rtRows,detectMapping(rtRows[0],null));
+const rtComp=compute(rtPrev.accepted,s.settings);
+assert("own Excel export re-imports 26, totals preserved",
+  rtPrev.accepted.length===26&&rtPrev.rejected.length===0
+  &&rtComp.adjBank===186600&&rtComp.adjBook===186600&&rtComp.diff===0
+  &&rtComp.matched.length===16);
+const csvRt=parseCsv(toCsv(s.entries));
+const csvComp=compute(csvRt,s.settings);
+assert("own CSV export re-imports, totals preserved, DD/MM dates",
+  csvRt.length===26&&csvComp.adjBank===186600&&csvComp.diff===0
+  &&toCsv(s.entries).includes("19/12/2026"));
 // v3 scored suggestions + bulk
 const unm=unmatch(s.entries,"M1");
 const scored=scoredSuggestions(unm,[],5);
@@ -389,8 +416,8 @@ xlsx = ROOT / "bank-reconciliation-control.xlsx"
 check("workbook exists", xlsx.exists())
 wb = load_workbook(xlsx)
 expected = ["الرئيسية", "إعدادات وأرصدة", "كشف البنك", "دفتر النقدية",
-            "المطابقة والتسوية", "التقادم والتنبيهات", "لوحة وفحوصات",
-            "الاستثناءات والتشخيص", "الاعتماد والمتابعة", "الدليل"]
+            "المطابقة والتسوية", "عمر البنود والتنبيهات", "لوحة وفحوصات",
+            "بنود غير مطابقة وتشخيص الفرق", "الاعتماد والمتابعة", "الدليل"]
 check("10 sheets exact names/order home first guide last",
       wb.sheetnames == expected, str(wb.sheetnames))
 check("home links + back-to-home links",
@@ -432,8 +459,13 @@ setws = wb["إعدادات وأرصدة"]
 check("settings seed balances + tolerance",
       setws["B8"].value == 187000 and setws["B9"].value == 200475
       and setws["B6"].value == 147375 and setws["B10"].value == 500)
+check("workbook date cells real dates dd/mm/yyyy",
+      any(isinstance(c.value, datetime.date) and c.number_format == "dd/mm/yyyy"
+          for ws in wb.worksheets for row in ws.iter_rows() for c in row)
+      and not any(c.number_format == "yyyy-mm-dd"
+                  for ws in wb.worksheets for row in ws.iter_rows() for c in row))
 check("ledger owner/due/escalation columns",
-      bank["N4"].value == "مسؤول المتابعة" and bank["P4"].value == "مستوى التصعيد"
+      bank["N4"].value == "مسؤول المتابعة" and bank["P4"].value == "مستوى تصعيد المتابعة"
       and str(bank["P5"].value).startswith("="))
 
 # ---------- LibreOffice recalculation ----------
@@ -449,7 +481,7 @@ if soffice:
               (r.stdout + r.stderr)[:300])
         if conv.exists():
             wb2 = load_workbook(conv, data_only=True)
-            rec, dash, age = wb2["المطابقة والتسوية"], wb2["لوحة وفحوصات"], wb2["التقادم والتنبيهات"]
+            rec, dash, age = wb2["المطابقة والتسوية"], wb2["لوحة وفحوصات"], wb2["عمر البنود والتنبيهات"]
             check("LO adjusted bank = 186,600", approx(rec["B9"].value, 186600), str(rec["B9"].value))
             check("LO adjusted book = 186,600", approx(rec["B17"].value, 186600), str(rec["B17"].value))
             check("LO difference = 0.00", approx(rec["B18"].value, 0), str(rec["B18"].value))
@@ -470,7 +502,7 @@ if soffice:
             checks_vals = [dash.cell(r, 2).value for r in range(18, 26)]
             check("LO 8 zero checks all 0.00",
                   all(approx(v, 0) for v in checks_vals), str(checks_vals))
-            exc = wb2["الاستثناءات والتشخيص"]
+            exc = wb2["بنود غير مطابقة وتشخيص الفرق"]
             check("LO exceptions total 10 / abs 72,925",
                   exc["B14"].value == 10 and approx(exc["C14"].value, 72925),
                   f"{exc['B14'].value}/{exc['C14'].value}")

@@ -7,12 +7,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>VaultRecon v3 — رقابة التسوية البنكية | Ahmed Ezzat</title>
-<meta name="description" content="نظام رقابة تسوية بنكية عربي v3: اقتراحات مطابقة بدرجات واسباب وقبول جماعي، متابعة بنود معلقة بمسؤول وموعد وتصعيد، اعتماد معد ومراجع ولقطات فترة، مقترحات تسوية بموافقة شخص اخر، قواعد تصنيف، ورصيد معدل بفرق صفر.">
+<meta name="description" content="نظام رقابة تسوية بنكية عربي v3: اقتراحات مطابقة مع درجة وأسباب لكل اقتراح وقبول مجموعة الاقتراحات، متابعة بنود غير مطابقة بمسؤول وموعد وتصعيد المتابعة، اعتماد من أعد التسوية ومن راجعها وأرقام فترة محفوظة، طلبات تسوية بنود صغيرة بموافقة شخص آخر، قواعد تصنيف، ورصيد معدل بفرق صفر.">
 <style>
 :root{
   --ink:#0b3d2e; --ink2:#0e5240; --paper:#f4efe1; --card:#fffdf4; --sand:#e7dcc0;
-  --mint:#8fe3bb; --mint2:#d9f5e6; --coral:#e85d3d; --coral2:#fde3da;
-  --amber:#c98a12; --amber2:#fbf0d3; --text:#1d2b24; --muted:#5c6d62; --line:#d8cdb0;
+  --mint:#8fe3bb; --mint2:#d9f5e6; --coral:#c2410c; --coral2:#fde3da;
+  --amber:#8a5f08; --amber2:#fbf0d3; --text:#1d2b24; --muted:#5c6d62; --line:#d8cdb0;
   --radius:18px; --shadow:0 10px 28px rgba(11,61,46,.14);
 }
 *{box-sizing:border-box}
@@ -139,52 +139,64 @@ html[data-theme="dark"] .kpi .value,html[data-theme="dark"] h2,html[data-theme="
   .card{box-shadow:none;break-inside:avoid}table{min-width:0;font-size:11px}
   .table-wrap{overflow:visible}th{position:static}
 }
+/* وضوح القراءة والتباين والمسافات */
+body{font-size:16px;line-height:1.75}
+.note,small,.small{font-size:14px;line-height:1.8}
+button,.btn{white-space:normal;text-align:center;line-height:1.5}
+input,select,textarea{font-size:16px;min-height:44px}
+table{font-size:15px}th,td{padding:10px 12px;vertical-align:top}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+td,th{overflow-wrap:break-word}
+h1,h2,h3{line-height:1.45;overflow-wrap:break-word}
+:focus-visible{outline:3px solid #c98a12;outline-offset:2px}
+@media (max-width:640px){body{font-size:15.5px}th,td{padding:8px 9px}button,.btn{padding:10px 12px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="hero">
-  <p class="eyebrow">VaultRecon v3 · رقابة التسوية البنكية · نسخة 2026-12-28</p>
+  <p class="eyebrow">VaultRecon v3 · رقابة التسوية البنكية · نسخة 28/12/2026</p>
   <h1>كشف البنك ودفتر النقدية…<br>متطابقان حتى آخر قرش</h1>
-  <p class="lead">ابدأ فارغا ببياناتك او حمل SAMPLE اختيارية للتجربة. استورد كشف البنك Excel او CSV مع ربط اعمدة يحفظ قالبا، ثم طابق بالاولوية: مرجع، مبلغ داخل نافذة ايام، واقتراحات مبلغ للمراجعة. الاستثناءات مصنفة ومعمرة ولها مسؤول وموعد متابعة وتصعيد، والاقتراحات لها درجة واسباب ويمكن قبولها جماعيا فوق حد تختاره، والاعتماد بمعد ومراجع مختلفين مع لقطة فترة، حتى يصل الرصيد المعدل من الطرفين الى رقم واحد بفرق <b>0.00</b>.</p>
+  <p class="lead">أدخل بياناتك بنفسك، أو جرب أولا ببيانات SAMPLE التجريبية الاختيارية. استورد كشف البنك من ملف Excel أو CSV، واربط أعمدة الملف بحقول التطبيق مرة واحدة ثم احفظ طريقة الربط. تتم المطابقة حسب الأولوية: المرجع أولا، ثم المبلغ نفسه في حدود فرق تاريخ تختاره، ثم اقتراحات بالمبلغ تراجعها بنفسك. كل بند غير مطابق مصنف وموضح عمره ومسؤول متابعته وموعدها، واقتراحات المطابقة لها درجة وأسباب واضحة ويمكن قبول مجموعة منها مرة واحدة. يعتمد التسوية شخص أعدها وشخص آخر راجعها، حتى يتساوى الرصيد المعدل من الطرفين ويكون الفرق <b>0.00</b>.</p>
   <div class="badges">
-    <span class="badge warn">بداية فارغة — SAMPLE اختيارية وموسومة</span>
-    <span class="badge">استيراد كشف بربط اعمدة محفوظ</span>
-    <span class="badge">استثناءات مصنفة + قفل شهر</span>
-    <span class="badge">اعتماد معد ومراجع + لقطات فترة</span>
-    <span class="badge">Excel مرافق بـ 10 شيتات</span>
+    <span class="badge warn">بداية من دون بيانات — بيانات SAMPLE تجريبية اختيارية ومكتوب عليها SAMPLE بوضوح</span>
+    <span class="badge">استيراد كشف البنك مع حفظ طريقة ربط الأعمدة</span>
+    <span class="badge">بنود غير مطابقة مصنفة + قفل شهر</span>
+    <span class="badge">اعتماد من أعد التسوية ومن راجعها + أرقام فترة محفوظة</span>
+    <span class="badge">ملف Excel مرافق فيه 10 أوراق</span>
     <span class="badge">Ahmed Ezzat · Cairo &amp; Remote</span>
   </div>
 </header>
 
 <div class="toolbar no-print" role="group" aria-label="إجراءات">
   <button id="btnAuto" type="button">مطابقة آلية</button>
-  <button id="btnManual" type="button" class="ghost">مطابقة يدوية للمحدد</button>
+  <button id="btnManual" type="button" class="ghost">مطابقة يدوية للبندين المحددين</button>
   <label class="btn ghost" for="fileImport">استيراد كشف بنك Excel / CSV</label>
   <input id="fileImport" class="sr" type="file" accept=".xlsx,.xls,.csv,text/csv">
   <button id="btnExcel" type="button" class="ghost">تصدير Excel منسق</button>
   <button id="btnExport" type="button" class="ghost">تصدير CSV</button>
-  <button id="btnBackup" type="button" class="ghost">نسخة JSON</button>
-  <label class="btn ghost" for="fileRestore">استعادة JSON</label>
+  <button id="btnBackup" type="button" class="ghost">نسخة احتياطية JSON</button>
+  <label class="btn ghost" for="fileRestore">استعادة نسخة JSON</label>
   <input id="fileRestore" class="sr" type="file" accept=".json,application/json">
   <button id="btnPrint" type="button" class="ghost">طباعة تقرير التسوية</button>
-  <button id="btnRestore" type="button" class="ghost">تحميل SAMPLE اختيارية</button>
+  <button id="btnRestore" type="button" class="ghost">استخدام بيانات SAMPLE التجريبية الاختيارية</button>
   <button id="btnTheme" type="button" class="ghost">الوضع الليلي</button>
-  <button id="btnClear" type="button" class="coral">مسح الكل والبدء فارغا</button>
+  <button id="btnClear" type="button" class="coral">مسح كل البيانات والبدء فارغا</button>
 </div>
 <p id="modeBar" class="modebar" role="status"></p>
 <p id="msg" class="msg" role="status" aria-live="polite"></p>
 
 <section class="card form-card" id="importCard" hidden>
-  <h2>استيراد كشف البنك — ربط الاعمدة والمعاينة</h2>
+  <h2>استيراد كشف البنك — ربط الأعمدة والمراجعة قبل الإضافة</h2>
+  <p class="note">التواريخ في التطبيق وفي ملفات Excel وCSV المصدرة بصيغة <b>يوم/شهر/سنة</b> مثل 21/12/2026. عند الاستيراد يقبل التطبيق أيضا التاريخ بصيغة سنة-شهر-يوم، وخلايا التاريخ الحقيقية في Excel، وعناوين الأعمدة العربية أو الإنجليزية.</p>
   <p class="note" id="importName"></p>
-  <p class="note">راجع ربط كل حقل بعمود الملف. التعرف التلقائي يعمل مع رؤوس عربي وانجليزي، ويمكنك التعديل يدويا ثم حفظ الربط قالبا في متصفحك ليعاد استخدامه مع نفس رؤوس الاعمدة. في عمودي المدين والدائن: المدين او السحب صادر بسالب، والدائن او الايداع وارد بموجب. لا يطبق شيء قبل المعاينة والتاكيد، والصفوف الخاطئة تظهر مرقمة.</p>
+  <p class="note">راجع ربط كل حقل بعمود الملف. التعرف التلقائي يعمل مع عناوين عربية أو إنجليزية، ويمكنك التعديل يدويا ثم حفظ طريقة الربط في متصفحك ليعاد استخدامه مع نفس عناوين الأعمدة. إذا كان في الملف عمودا مدين ودائن: المدين أو السحب مبلغ صادر بإشارة سالبة، والدائن أو الإيداع مبلغ وارد بإشارة موجبة. لا يضاف شيء قبل أن تراجع البيانات وتؤكد الإضافة، وتظهر الصفوف الخاطئة مرقمة برقم الصف.</p>
   <div class="mapgrid" id="mapGrid"></div>
   <div class="toolbar">
-    <button id="btnPreviewImport" type="button">معاينة الاستيراد</button>
-    <button id="btnSaveTemplate" type="button" class="ghost">حفظ قالب الربط</button>
-    <button id="btnApplyImport" type="button" class="ghost" disabled>تطبيق الصالح فقط</button>
-    <button id="btnCancelImport" type="button" class="ghost">الغاء الاستيراد</button>
+    <button id="btnPreviewImport" type="button">مراجعة البيانات قبل إضافتها</button>
+    <button id="btnSaveTemplate" type="button" class="ghost">حفظ طريقة ربط الأعمدة</button>
+    <button id="btnApplyImport" type="button" class="ghost" disabled>إضافة الصفوف الصحيحة فقط</button>
+    <button id="btnCancelImport" type="button" class="ghost">إلغاء الاستيراد</button>
   </div>
   <div id="importPreview"></div>
 </section>
@@ -193,7 +205,7 @@ html[data-theme="dark"] .kpi .value,html[data-theme="dark"] h2,html[data-theme="
 
 <section class="card filters-card">
   <h2>الفلاتر</h2>
-  <p class="note">الفلاتر تحدث المؤشرات والرسوم والجدولين معًا. كشف التسوية والفحوصات الصفرية رقابة على كامل البيانات ولا تتأثر بالفلاتر — حتى لا يختفي فرق حقيقي خلف فلتر.</p>
+  <p class="note">تحدث الفلاتر المؤشرات والرسوم والجدولين معا. كشف التسوية وفحوصات الفرق الصفري يحسبان على كامل البيانات ولا يتأثران بالفلاتر — حتى لا يختفي فرق حقيقي بسبب فلتر.</p>
   <div class="filters">
     <div class="field"><label for="fSearch">بحث (مرجع / وصف)</label><input id="fSearch" type="search" placeholder="مثال: CHQ أو شيك"></div>
     <div class="field"><label for="fSide">الطرف</label><select id="fSide">
@@ -201,46 +213,46 @@ html[data-theme="dark"] .kpi .value,html[data-theme="dark"] h2,html[data-theme="
     <div class="field"><label for="fStatus">حالة المطابقة</label><select id="fStatus">
       <option value="">الكل</option><option value="matched">مطابق</option><option value="unmatched">غير مطابق</option></select></div>
     <div class="field"><label for="fType">النوع</label><select id="fType"><option value="">كل الأنواع</option></select></div>
-    <div class="field"><label for="fBucket">فئة التقادم (غير المطابق)</label><select id="fBucket">
-      <option value="">الكل</option><option value="0-7">0–7 أيام</option><option value="8-30">8–30 يومًا</option>
-      <option value="31-60">31–60 يومًا</option><option value="61-90">61–90 يومًا</option><option value="90+">أكثر من 90 يومًا</option></select></div>
+    <div class="field"><label for="fBucket">عمر البند غير المطابق</label><select id="fBucket">
+      <option value="">الكل</option><option value="0-7">0–7 أيام</option><option value="8-30">8–30 يوما</option>
+      <option value="31-60">31–60 يوما</option><option value="61-90">61–90 يوما</option><option value="90+">أكثر من 90 يوما</option></select></div>
     <div class="field"><label for="fFrom">من تاريخ</label><input id="fFrom" type="date"></div>
     <div class="field"><label for="fTo">إلى تاريخ</label><input id="fTo" type="date"></div>
     <div class="field"><label for="fReview">حالة المراجعة</label><select id="fReview">
       <option value="">الكل</option><option value="pending">قيد المراجعة</option>
       <option value="reviewed">تمت المراجعة</option><option value="followup">يحتاج متابعة</option></select></div>
-    <div class="field"><label for="fClass">تصنيف الاستثناء</label><select id="fClass"><option value="">كل التصنيفات</option></select></div>
+    <div class="field"><label for="fClass">تصنيف البند غير المطابق</label><select id="fClass"><option value="">كل التصنيفات</option></select></div>
     <div class="field"><label for="fReset">إعادة تعيين</label><button id="fReset" type="button" class="ghost">مسح الفلاتر</button></div>
   </div>
 </section>
 
 <section class="grid cols2">
-  <div class="card"><h2>حالة المطابقة (حسب الفلاتر)</h2><p class="note">القيمة المطلقة للبنود المطابقة مقابل المعلقة.</p><div id="chartMatch"></div></div>
-  <div class="card"><h2>تقادم البنود غير المطابقة</h2><p class="note">كلما قدم البند المعلق زادت خطورته — شيك فوق 90 يومًا يحتاج متابعة فورية.</p><div id="chartAging"></div></div>
+  <div class="card"><h2>حالة المطابقة (حسب الفلاتر)</h2><p class="note">قيمة البنود المطابقة مقارنة بقيمة البنود غير المطابقة.</p><div id="chartMatch"></div></div>
+  <div class="card"><h2>عمر البنود غير المطابقة</h2><p class="note">كلما زاد عمر البند غير المطابق زادت أهمية متابعته — الشيك الذي تجاوز 90 يوما يحتاج إلى متابعة فورية.</p><div id="chartAging"></div></div>
 </section>
 
 <section class="grid cols2">
-  <div class="card"><h2>كشف التسوية — طرف البنك</h2><p class="note">رصيد كشف البنك معدلًا بالإيداعات بالطريق والشيكات المعلقة وأخطاء البنك.</p><div id="stmtBank"></div></div>
-  <div class="card"><h2>كشف التسوية — طرف الدفتر</h2><p class="note">رصيد دفتر النقدية معدلًا بالفوائد والمصاريف والخصومات والشيكات المرتدة غير المسجلة.</p><div id="stmtBook"></div></div>
+  <div class="card"><h2>كشف التسوية — طرف البنك</h2><p class="note">رصيد كشف البنك بعد تعديله بالإيداعات بالطريق والشيكات المعلقة وأخطاء البنك.</p><div id="stmtBank"></div></div>
+  <div class="card"><h2>كشف التسوية — طرف الدفتر</h2><p class="note">رصيد دفتر النقدية بعد تعديله بالفوائد والمصاريف والخصومات والشيكات المرتدة غير المسجلة.</p><div id="stmtBook"></div></div>
 </section>
 
 <section class="grid cols2">
   <div class="card"><h2>تنبيهات الرقابة</h2><ul class="alert-list" id="alerts"></ul></div>
-  <div class="card"><h2>الفحوصات الصفرية</h2><p class="note">كل فحص يجب أن يظهر 0.00 — أي رقم آخر يعني بندًا ناقصًا أو مطابقة خاطئة.</p><div class="checks" id="checks"></div></div>
+  <div class="card"><h2>فحوصات الفرق الصفري</h2><p class="note">كل فحص يجب أن يظهر 0.00 — أي رقم آخر يعني أن بندا ناقصا أو أن مطابقة خاطئة.</p><div class="checks" id="checks"></div></div>
 </section>
 
 <section class="card" id="exceptionsCard">
-  <h2>الاستثناءات — البنود غير المطابقة مصنفة</h2>
-  <p class="note">كل بند غير مطابق له تصنيف واحد: ايداع بالطريق، شيك معلق، مصاريف، فوائد، شيك مرتد، خصم مباشر، خطأ بنكي، او غير مطابق بالكشف او الدفتر. يمكنك تغيير التصنيف وحالة المراجعة من الجدول، وحالة المراجعة مستقلة تماما عن حالة المطابقة. من بند الكشف يمكنك انشاء قيد الدفتر الناقص ومطابقته في خطوة واحدة، اما الخطأ البنكي فلا يقيد في الدفاتر ويخاطب به البنك.</p>
+  <h2>البنود غير المطابقة وتصنيفها</h2>
+  <p class="note">كل بند غير مطابق له تصنيف واحد: إيداع بالطريق، شيك معلق، مصاريف، فوائد، شيك مرتد، خصم مباشر، خطأ بنكي، أو غير مطابق بالكشف أو الدفتر. يمكنك تغيير التصنيف وحالة المراجعة من الجدول، وحالة المراجعة مستقلة تماما عن حالة المطابقة. من بند الكشف يمكنك إنشاء قيد غير مسجل في الدفتر ومطابقته في خطوة واحدة، أما الخطأ البنكي فلا يقيد في الدفاتر ويخاطب به البنك.</p>
   <div class="diag" id="diag"></div>
-  <div class="table-wrap" style="margin-top:14px"><table id="tblExceptions" aria-label="الاستثناءات"></table></div>
-  <h3 style="margin-top:18px">اقتراحات مطابقة بدرجة واسباب — للمراجعة قبل الاعتماد</h3>
-  <p class="note">الدرجة من المبلغ والمرجع وقرب التاريخ والنوع، والاسباب ظاهرة بجانب كل اقتراح. لا شيء يطابق تلقائيا من هنا: اعتمد واحدا يدويا او اقبل جماعيا ما عند حدك او فوقه بعد مراجعة الاسباب.</p>
+  <div class="table-wrap" style="margin-top:14px"><table id="tblExceptions" aria-label="البنود غير المطابقة"></table></div>
+  <h3 style="margin-top:18px">اقتراحات مطابقة مع درجة وأسباب — للمراجعة قبل الاعتماد</h3>
+  <p class="note">الدرجة من المبلغ والمرجع وقرب التاريخ والنوع، والأسباب ظاهرة بجانب كل اقتراح. لا تتم أي مطابقة تلقائيا من هنا: اعتمد اقتراحا واحدا بنفسك، أو اقبل مجموعة الاقتراحات التي بلغت الحد الذي اخترته أو تجاوزته بعد مراجعة الأسباب.</p>
   <div class="formgrid">
-    <div class="field"><label for="bulkThreshold">حد القبول الجماعي (درجة من 100)</label>
+    <div class="field"><label for="bulkThreshold">أقل درجة لقبول مجموعة الاقتراحات (من 100)</label>
       <input id="bulkThreshold" type="number" min="50" max="100" step="1" value="80"></div>
-    <div class="field"><label for="btnBulk">قبول جماعي</label>
-      <button id="btnBulk" type="button" class="ghost">قبول كل اقتراح عند الحد او فوقه</button></div>
+    <div class="field"><label for="btnBulk">قبول مجموعة الاقتراحات</label>
+      <button id="btnBulk" type="button" class="ghost">قبول كل اقتراح بلغ الحد أو تجاوزه</button></div>
   </div>
   <div id="suggestions"></div>
 </section>
@@ -248,36 +260,36 @@ html[data-theme="dark"] .kpi .value,html[data-theme="dark"] h2,html[data-theme="
 
 <section class="card" id="v3Card">
   <h2>المتابعة والاعتماد وقواعد التصنيف — v3</h2>
-  <p class="note">كل بند معلق له مسؤول وموعد متابعة، والتصعيد يظهر عند فوات الموعد او التقادم. الاعتماد يحتاج معدا ومراجعا مختلفين وفرقا صفريا، ويحفظ لقطة فترة بارقامها وبصمتها. مقترح التسوية الصغير ضمن حد السماح لا ينفذ الا بموافقة شخص اخر غير المعد.</p>
-  <h3>متابعة البنود المعلقة</h3>
-  <div class="table-wrap"><table id="tblFollow" aria-label="متابعة البنود المعلقة"></table></div>
+  <p class="note">كل بند غير مطابق له مسؤول وموعد متابعة، وتصعد المتابعة إلى المسؤول عند فوات الموعد أو تجاوز عمر البند 30 أو 90 يوما. اعتماد الفترة يحتاج شخصا أعد التسوية وشخصا آخر راجعها، وأن يكون الفرق صفرا، ويحفظ أرقام الفترة ورمز تحققها. طلب تسوية البند الصغير ضمن الحد المسموح به لا ينفذ إلا بموافقة شخص آخر غير من أعد الطلب.</p>
+  <h3>متابعة البنود غير المطابقة</h3>
+  <div class="table-wrap"><table id="tblFollow" aria-label="متابعة البنود غير المطابقة"></table></div>
   <div class="grid cols2" style="margin-top:18px">
     <div>
       <h3>قواعد تصنيف بنود الكشف</h3>
-      <p class="note">كلمة في البيان او المرجع تصنف بند الكشف غير المطابق عند الضغط على تطبيق القواعد. راجع النتيجة قبل الاعتماد.</p>
+      <p class="note">إذا وجدت الكلمة في البيان أو المرجع، يصنف بند الكشف غير المطابق عند الضغط على تطبيق القواعد. راجع النتيجة قبل الاعتماد.</p>
       <form id="ruleForm"><div class="formgrid">
         <div class="field"><label for="rKeyword">الكلمة المفتاحية</label><input id="rKeyword" type="text" placeholder="مثال: رسوم"></div>
         <div class="field"><label for="rType">التصنيف</label><select id="rType"></select></div>
-        <div class="field"><label for="btnRule">اضافة</label><button id="btnRule" type="submit" class="ghost">اضافة قاعدة</button></div>
+        <div class="field"><label for="btnRule">إضافة</label><button id="btnRule" type="submit" class="ghost">إضافة قاعدة</button></div>
       </div></form>
       <div class="toolbar"><button id="btnApplyRules" type="button" class="ghost">تطبيق القواعد على غير المطابق</button></div>
       <div id="rulesList"></div>
-      <h3 style="margin-top:18px">مقترحات تسوية ضمن حد السماح</h3>
-      <p class="note">من جدول الاستثناءات اقترح تسوية بند كشف صغير، ثم يوافق عليها او يرفضها شخص اخر غير المعد. الموافقة تنشئ قيد الدفتر وتطابقه.</p>
+      <h3 style="margin-top:18px">طلبات تسوية بنود صغيرة ضمن الحد المسموح به</h3>
+      <p class="note">من جدول البنود غير المطابقة اطلب تسوية بند صغير من كشف البنك، ثم يوافق عليها أو يرفضها شخص آخر غير من أعد الطلب. عند الموافقة ينشأ قيد الدفتر ويطابق مع بند الكشف.</p>
       <div id="proposalsList"></div>
     </div>
     <div>
-      <h3>اثبات رصيد الفترة</h3>
+      <h3>إثبات رصيد الفترة من الافتتاحي إلى الختامي</h3>
       <div id="periodProof"></div>
-      <h3 style="margin-top:18px">اعتماد التسوية ولقطة الفترة</h3>
+      <h3 style="margin-top:18px">اعتماد التسوية وحفظ أرقام الفترة</h3>
       <form id="signForm"><div class="formgrid">
-        <div class="field"><label for="soPreparer">المعد</label><input id="soPreparer" type="text" required placeholder="اسم المعد"></div>
-        <div class="field"><label for="soReviewer">المراجع (مختلف عن المعد)</label><input id="soReviewer" type="text" required placeholder="اسم المراجع"></div>
-        <div class="field"><label for="soDate">تاريخ الاعتماد</label><input id="soDate" type="date" required></div>
+        <div class="field"><label for="soPreparer">من أعد التسوية</label><input id="soPreparer" type="text" required placeholder="اسم من أعد التسوية"></div>
+        <div class="field"><label for="soReviewer">المراجع (شخص آخر غير من أعد التسوية)</label><input id="soReviewer" type="text" required placeholder="اسم المراجع"></div>
+        <div class="field"><label for="soDate">تاريخ الاعتماد (يوم/شهر/سنة)</label><input id="soDate" type="date" required></div>
         <div class="field"><label for="soLock">قفل شهر التسوية بعد الاعتماد</label>
           <select id="soLock"><option value="yes">نعم، اقفل الشهر</option><option value="no">لا</option></select></div>
       </div>
-      <div class="toolbar"><button type="submit">اعتماد وحفظ لقطة الفترة</button></div></form>
+      <div class="toolbar"><button type="submit">اعتماد وحفظ أرقام الفترة</button></div></form>
       <div id="signHistory"></div>
     </div>
   </div>
@@ -285,7 +297,7 @@ html[data-theme="dark"] .kpi .value,html[data-theme="dark"] h2,html[data-theme="
 
 <section class="grid cols2" id="tables">
   <div class="card"><h2>بنود كشف البنك</h2>
-    <p class="note">اختر بندًا غير مطابق من هنا وآخر من الدفتر ثم «مطابقة يدوية». الموجب = وارد، السالب = صادر.</p>
+    <p class="note">اختر بندا غير مطابق من هنا وآخر من الدفتر ثم «مطابقة يدوية». الموجب = وارد، السالب = صادر.</p>
     <div class="table-wrap"><table id="tblBank" aria-label="بنود كشف البنك"></table></div></div>
   <div class="card"><h2>قيود دفتر النقدية</h2>
     <p class="note">الإيداع غير المطابق = إيداع بالطريق، والدفع غير المطابق = شيك/دفع معلق.</p>
@@ -294,12 +306,12 @@ html[data-theme="dark"] .kpi .value,html[data-theme="dark"] h2,html[data-theme="
 
 <section class="grid cols2">
   <div class="card form-card"><h2 id="formTitle">إضافة بند</h2>
-    <p class="note">تعديل مبلغ بند مطابق يفك مطابقته تلقائيًا حفاظًا على سلامة التسوية. احذف أو عدل من أزرار الجدول.</p>
+    <p class="note">إذا عدلت مبلغ بند مطابق، تفك مطابقته تلقائيا حتى تظل التسوية صحيحة. استخدم أزرار التعديل والحذف في الجدول.</p>
     <form id="entryForm"><input type="hidden" id="eId">
       <div class="formgrid">
         <div class="field"><label for="eSide">الطرف</label><select id="eSide">
           <option value="bank">كشف البنك</option><option value="book">دفتر النقدية</option></select></div>
-        <div class="field"><label for="eDate">التاريخ</label><input id="eDate" type="date" required></div>
+        <div class="field"><label for="eDate">التاريخ (يوم/شهر/سنة)</label><input id="eDate" type="date" required></div>
         <div class="field"><label for="eRef">المرجع</label><input id="eRef" type="text" placeholder="TRF-000 / CHQ-0000" required></div>
         <div class="field"><label for="eType">النوع</label><select id="eType"></select></div>
         <div class="field"><label for="eAmount">المبلغ (موجب وارد / سالب صادر)</label>
@@ -310,21 +322,21 @@ html[data-theme="dark"] .kpi .value,html[data-theme="dark"] h2,html[data-theme="
       <button type="button" id="btnCancelEdit" class="ghost">إلغاء التعديل</button></div>
     </form></div>
   <div class="card form-card"><h2>إعدادات الحساب وقفل الشهر</h2>
-    <p class="note">الأرصدة الافتتاحية والختامية كما في الكشف والدفتر، ونافذة أيام المطابقة الآلية بالمبلغ.</p>
+    <p class="note">الأرصدة الافتتاحية والختامية كما في الكشف والدفتر، والحد الأقصى لفرق التاريخ في المطابقة الآلية بالمبلغ.</p>
     <form id="settingsForm"><div class="formgrid">
-      <div class="field"><label for="sAsOf">تاريخ التسوية</label><input id="sAsOf" type="date" required></div>
-      <div class="field"><label for="sWindow">نافذة المطابقة (أيام)</label><input id="sWindow" type="number" min="0" max="31" step="1" required></div>
-      <div class="field"><label for="sOpenBank">افتتاحي البنك</label><input id="sOpenBank" type="number" step="0.01" required></div>
-      <div class="field"><label for="sOpenBook">افتتاحي الدفتر</label><input id="sOpenBook" type="number" step="0.01" required></div>
+      <div class="field"><label for="sAsOf">تاريخ التسوية (يوم/شهر/سنة)</label><input id="sAsOf" type="date" required></div>
+      <div class="field"><label for="sWindow">حد فرق التاريخ للمطابقة (أيام)</label><input id="sWindow" type="number" min="0" max="31" step="1" required></div>
+      <div class="field"><label for="sOpenBank">رصيد البنك الافتتاحي</label><input id="sOpenBank" type="number" step="0.01" required></div>
+      <div class="field"><label for="sOpenBook">رصيد الدفتر الافتتاحي</label><input id="sOpenBook" type="number" step="0.01" required></div>
       <div class="field"><label for="sStmt">رصيد كشف البنك الختامي</label><input id="sStmt" type="number" step="0.01" required></div>
       <div class="field"><label for="sBook">رصيد دفتر النقدية الختامي</label><input id="sBook" type="number" step="0.01" required></div>
-      <div class="field"><label for="sTolerance">حد سماح مقترح التسوية (ج)</label><input id="sTolerance" type="number" min="0" step="0.01" required></div>
+      <div class="field"><label for="sTolerance">الحد المسموح به لطلب تسوية بند صغير (ج)</label><input id="sTolerance" type="number" min="0" step="0.01" required></div>
     </div>
     <div class="toolbar"><button type="submit">حفظ الإعدادات</button></div></form>
     <h3>قفل شهر التسوية</h3>
-    <p class="note">الشهر المقفل يمنع الاضافة والتعديل والحذف والاستيراد والمطابقة وفكها وانشاء القيود داخل الشهر، وتظهر رسالة واضحة عند المحاولة. فك القفل اجراء موثق: يطلب تاكيدا ويسجل في سجل النشاط داخل النسخة الاحتياطية، فلا تفكه الا لتصحيح معلوم ثم اعد قفله.</p>
+    <p class="note">الشهر المقفل يمنع الإضافة والتعديل والحذف والاستيراد والمطابقة وفكها وإنشاء القيود داخل الشهر، وتظهر رسالة واضحة عند المحاولة. فك القفل إجراء موثق: يطلب تأكيد ويسجل في سجل النشاط داخل النسخة الاحتياطية، فلا تفكه إلا لتصحيح معروف سببه ثم أعد قفله.</p>
     <div class="formgrid">
-      <div class="field"><label for="lockMonth">الشهر (سنة-شهر)</label><input id="lockMonth" type="month"></div>
+      <div class="field"><label for="lockMonth">الشهر (شهر/سنة)</label><input id="lockMonth" type="month"></div>
       <div class="field"><label for="btnLock">قفل</label><button id="btnLock" type="button" class="ghost">قفل الشهر</button></div>
       <div class="field"><label for="btnUnlock">فك القفل الموثق</label><button id="btnUnlock" type="button" class="ghost">فك قفل الشهر</button></div>
     </div>
@@ -332,25 +344,25 @@ html[data-theme="dark"] .kpi .value,html[data-theme="dark"] h2,html[data-theme="
 </section>
 
 <section class="card">
-  <h2>الدليل العربي — من كشف البنك الى تسوية بصفر</h2>
+  <h2>الدليل العربي — من كشف البنك إلى تسوية فرقها صفر</h2>
   <div class="grid cols3">
-    <div><h3>1) البداية</h3><p class="note">التطبيق يفتح فارغا لبياناتك، وبياناتك القديمة المحفوظة في المتصفح تبقى كما هي بعد الترقية. زر SAMPLE يحمل مثالا خياليا موسوما للتجربة فقط، وامسحه بكتابة كلمة مسح قبل ادخال بيانات حقيقية. حدد تاريخ التسوية والارصدة الافتتاحية والختامية من الكشف والدفتر في الاعدادات.</p></div>
-    <div><h3>2) استيراد الكشف</h3><p class="note">استورد Excel بصيغة xlsx او xls او ملف CSV. رؤوس الاعمدة العربية والانجليزية تتعرف تلقائيا، ويمكن ربط الاعمدة يدويا وحفظ الربط قالبا في المتصفح. المعاينة تظهر الصالح والاخطاء مرقمة بالصف قبل التطبيق، والتكرار وصفوف الشهر المقفل ترفض. بعد الاستيراد حدث رصيد كشف البنك الختامي في الاعدادات.</p></div>
-    <div><h3>3) المطابقة بالاولوية</h3><p class="note">الاولوية الاولى للمرجع المطابق مع نفس المبلغ، والثانية لنفس المبلغ داخل نافذة ايام قابلة للضبط مع اختيار الاقرب تاريخا. نفس المبلغ وحده خارج النافذة يظهر اقتراحا للمراجعة ولا يعتمد تلقائيا. المطابقة اليدوية ترفض اختلاف المبلغ، لان الفرق يفسر ببند تسوية ولا يخفى.</p></div>
-    <div><h3>4) الاستثناءات وتصنيفها</h3><p class="note">ما تبقى غير مطابق هو الاستثناء: ايداع بالطريق وشيك معلق يعدلان طرف البنك، ومصاريف وفوائد وخصم مباشر وشيك مرتد تعدل طرف الدفتر حتى تقيد، والخطأ البنكي يعكس من طرف البنك. راجع اعمار الاستثناءات، فالقديم فوق 30 يوما يحتاج متابعة وفوق 90 يوما خطر.</p></div>
-    <div><h3>5) انشاء القيد الناقص وحالة المراجعة</h3><p class="note">من بند كشف غير مطابق انشئ قيد الدفتر الناقص فيطابق معه ويتحرك رصيد الدفتر بنفس المبلغ حتى يبقى الاثبات سليما. حالة المراجعة (قيد المراجعة، تمت، يحتاج متابعة) مستقلة عن المطابقة، فالبند المطابق قد يحتاج متابعة والاستثناء قد يكون مراجعا ومفهوما.</p></div>
-    <div><h3>6) الاثبات والقفل والنسخ</h3><p class="note">الرصيد المعدل من طرف البنك يجب ان يساوي المعدل من طرف الدفتر بفرق 0.00 وتثبته الفحوصات الصفرية. اقفل الشهر بعد الاعتماد فيمنع التعديل والاستيراد والمطابقة داخله، وفك القفل موثق بتاكيد وسجل نشاط. صدر Excel منسقا او CSV، وخذ نسخة JSON قبل المسح او تغيير الجهاز، واطبع تقرير التسوية للملف.</p></div>
-<div><h3>7) المتابعة والتصعيد والاعتماد</h3><p class="note">عين مسؤولا وموعدا لكل بند معلق من جدول المتابعة، وسيصعد عند فوات الموعد او تجاوز 30 و90 يوما. عند فرق صفري اعتمد بمعد ومراجع مختلفين، فتحفظ لقطة فترة بارقامها وبصمتها ويمكن قفل الشهر معها. اثبات رصيد الفترة يبين الافتتاحي والوارد والصادر والختامي لكل طرف.</p></div>
-    <div><h3>8) الاقتراحات والقواعد ومقترحات التسوية</h3><p class="note">اقتراحات المطابقة لها درجة واسباب، والقبول الجماعي يقبل ما عند حدك او فوقه فقط. قواعد الكلمات المفتاحية تصنف بنود الكشف المتكررة مثل الرسوم عند تطبيقها. البند الصغير ضمن حد السماح يقترح تسويته معد ويوافق عليه شخص اخر قبل انشاء القيد، فلا يختفي فرق بقرار فردي.</p></div>
+    <div><h3>1) البداية</h3><p class="note">يبدأ التطبيق فارغا لتدخل بياناتك، وبياناتك القديمة المحفوظة في المتصفح تبقى كما هي بعد الترقية. زر بيانات SAMPLE يعرض مثالا خياليا مكتوبا عليه SAMPLE بوضوح للتجربة فقط، وامسح بيانات SAMPLE بكتابة كلمة مسح قبل إدخال بيانات حقيقية. حدد تاريخ التسوية والأرصدة الافتتاحية والختامية من الكشف والدفتر في الإعدادات.</p></div>
+    <div><h3>2) استيراد الكشف</h3><p class="note">استورد ملف Excel بصيغة xlsx أو ملف CSV أو ملف Excel المنسق الذي يصدره هذا التطبيق بصيغة xls. التواريخ المعروضة والمصدرة بصيغة يوم/شهر/سنة، ويقبل الاستيراد أيضا صيغة سنة-شهر-يوم وخلايا تاريخ Excel الحقيقية. ملف Excel المصدر من التطبيق فيه ورقة «بيانات للاستيراد» تعيد استيراد البنود كما هي، أما نسخة JSON فهي النسخة الكاملة التي تحفظ الإعدادات أيضا. يتعرف التطبيق تلقائيا على عناوين الأعمدة العربية والإنجليزية، ويمكن ربط الأعمدة يدويا وحفظ طريقة الربط في المتصفح. تظهر المراجعة قبل الإضافة الصفوف الصحيحة والأخطاء مرقمة برقم الصف، وترفض الصفوف المكررة وصفوف الشهر المقفل. بعد الاستيراد حدث رصيد كشف البنك الختامي في الإعدادات.</p></div>
+    <div><h3>3) المطابقة حسب الأولوية</h3><p class="note">الأولوية الأولى للمرجع المطابق مع نفس المبلغ، والثانية للمبلغ نفسه في حدود فرق تاريخ يمكنك ضبطه، مع اختيار الأقرب في التاريخ. المبلغ نفسه وحده خارج حد فرق التاريخ يظهر اقتراحا للمراجعة ولا يعتمد تلقائيا. المطابقة اليدوية ترفض اختلاف المبلغ، لأن الفرق يفسر ببند تسوية ولا يخفى.</p></div>
+    <div><h3>4) البنود غير المطابقة وتصنيفها</h3><p class="note">البنود الباقية غير المطابقة هي بنود التسوية: إيداع بالطريق وشيك معلق يعدلان طرف البنك، ومصاريف وفوائد وخصم مباشر وشيك مرتد تعدل رصيد طرف الدفتر حتى تسجل في الدفاتر، والخطأ البنكي يعدل رصيد طرف البنك حتى يعكسه البنك. راجع عمر البنود غير المطابقة، فالبند الذي تجاوز 30 يوما يحتاج إلى متابعة، والذي تجاوز 90 يوما يحتاج إلى متابعة فورية.</p></div>
+    <div><h3>5) إنشاء القيد غير المسجل في الدفتر وحالة المراجعة</h3><p class="note">من بند كشف غير مطابق أنشئ القيد غير المسجل في الدفتر ليطابق معه ويتغير رصيد الدفتر بنفس المبلغ حتى يظل إثبات الرصيد صحيحا. حالة المراجعة (قيد المراجعة، تمت، يحتاج متابعة) مستقلة عن المطابقة، فالبند المطابق قد يحتاج متابعة والبند غير مطابق قد تكون مراجعته منتهية وسببه مفهوما.</p></div>
+    <div><h3>6) الإثبات والقفل والنسخ</h3><p class="note">الرصيد المعدل من طرف البنك يجب أن يساوي المعدل من طرف الدفتر بفرق 0.00 وتثبته فحوصات الفرق الصفري. اقفل الشهر بعد الاعتماد فيمنع التعديل والاستيراد والمطابقة داخله، وفك القفل موثق بتأكيد ومسجل في سجل النشاط. صدر ملف Excel منسقا أو CSV، واحفظ نسخة احتياطية JSON قبل المسح أو تغيير الجهاز، واطبع تقرير التسوية للملف.</p></div>
+<div><h3>7) المتابعة وتصعيدها إلى المسؤول واعتماد الفترة</h3><p class="note">حدد مسؤولا وموعدا لكل بند غير مطابق من جدول المتابعة، وتصعد المتابعة إلى المسؤول عند فوات الموعد أو تجاوز 30 و90 يوم. عند فرق صفري اعتمد التسوية بشخص أعدها وشخص آخر راجعها، فتحفظ أرقام الفترة ورمز تحققها ويمكن قفل الشهر معها. إثبات رصيد الفترة من الافتتاحي إلى الختامي يبين الافتتاحي والوارد والصادر والختامي لكل طرف.</p></div>
+    <div><h3>8) الاقتراحات والقواعد وطلبات تسوية البنود الصغيرة</h3><p class="note">اقتراحات المطابقة لها درجة وأسباب واضحة، وقبول مجموعة الاقتراحات مرة واحدة يقبل ما عند حدك أو فوقه فقط. قواعد الكلمات المفتاحية تصنف بنود الكشف المتكررة مثل الرسوم عند تطبيقها. البند الصغير ضمن الحد المسموح به يطلب تسويته من أعده ويوافق عليه شخص آخر قبل إنشاء القيد، فلا يختفي فرق بقرار فردي.</p></div>
   </div>
-  <p class="note">كل البيانات تحفظ في متصفحك فقط ولا ترسل لخادم. لا تدخل بيانات بنكية حقيقية في نسخة عرض عامة على جهاز مشترك، وخذ نسخة JSON دوريا لان مسح بيانات المتصفح يمسح المحفوظ محليا.</p>
+  <p class="note">كل البيانات تحفظ في متصفحك فقط ولا ترسل إلى أي خادم. لا تدخل بيانات بنكية حقيقية في نسخة منشورة للعرض على جهاز مشترك، واحفظ نسخة احتياطية JSON بانتظام لأن مسح بيانات المتصفح يمسح المحفوظ في المتصفح.</p>
 </section>
 
 <footer>
-  <p><b>VaultRecon v3 — رقابة التسوية البنكية</b> · نسخة 2026-12-28. نظام صممه محاسب (Ahmed Ezzat Ahmed — Cairo &amp; Remote) وبني بمساعدة أدوات ذكاء اصطناعي في كتابة الكود. ليس نظاما بنكيا ولا يتصل بأي بنك، ولا يغني عن مراجعة المحاسب للاستثناءات واعتماد القيود.</p>
-  <p>المعاينة الحية: <a href="https://ahmedezzat72.github.io/bank-reconciliation-control/">ahmedezzat72.github.io/bank-reconciliation-control</a> ·
+  <p><b>VaultRecon v3 — رقابة التسوية البنكية</b> · نسخة 28/12/2026. نظام صممه محاسب (Ahmed Ezzat Ahmed — Cairo &amp; Remote) وبني بمساعدة أدوات ذكاء اصطناعي في كتابة الكود. ليس نظاما بنكيا ولا يتصل بأي بنك، ولا يغني عن مراجعة المحاسب للبنود غير المطابقة واعتماد القيود.</p>
+  <p>رابط تجربة التطبيق: <a href="https://ahmedezzat72.github.io/bank-reconciliation-control/">ahmedezzat72.github.io/bank-reconciliation-control</a> ·
   GitHub: <a href="https://github.com/ahmedezzat72">github.com/ahmedezzat72</a> ·
-  الملف الشخصي: <a href="https://ahmedezzat72.github.io/">ahmedezzat72.github.io</a></p>
+  صفحة Ahmed Ezzat Ahmed: <a href="https://ahmedezzat72.github.io/">ahmedezzat72.github.io</a></p>
 </footer>
 </div>
 <script>
@@ -361,13 +373,45 @@ const TYPES={
   interest:"فوائد دائنة", direct_debit:"خصم مباشر", nsf:"شيك مرتد (NSF)", error:"خطأ بنكي"
 };
 const BUCKETS=[
-  {key:"0-7",label:"0–7 أيام",min:0,max:7},{key:"8-30",label:"8–30 يومًا",min:8,max:30},
-  {key:"31-60",label:"31–60 يومًا",min:31,max:60},{key:"61-90",label:"61–90 يومًا",min:61,max:90},
-  {key:"90+",label:"أكثر من 90 يومًا",min:91,max:Infinity}
+  {key:"0-7",label:"0–7 أيام",min:0,max:7},{key:"8-30",label:"8–30 يوما",min:8,max:30},
+  {key:"31-60",label:"31–60 يوما",min:31,max:60},{key:"61-90",label:"61–90 يوما",min:61,max:90},
+  {key:"90+",label:"أكثر من 90 يوما",min:91,max:Infinity}
 ];
 const BOOK_ADJ_TYPES=["interest","charges","direct_debit","nsf"];
 function round2(n){return Math.round((Number(n)||0)*100)/100;}
 function iso(d){return d.toISOString().slice(0,10);}
+function arDigits(s){return String(s==null?"":s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));}
+function fmtDate(v){
+  const s=String(v==null?"":v).trim();if(!s)return "";
+  let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[3]+"/"+m[2]+"/"+m[1];
+  m=s.match(/^(\d{4})-(\d{2})$/);if(m)return m[2]+"/"+m[1];
+  return s;
+}
+function fmtMonth(v){const s=String(v==null?"":v).trim();const m=s.match(/^(\d{4})-(\d{2})/);return m?m[2]+"/"+m[1]:s;}
+const METHOD_LABELS={reference:"بالمرجع",window:"بالمبلغ وفرق التاريخ",manual:"يدويا",created:"قيد أنشئ من الكشف",suggestion:"اقتراح بالمبلغ"};
+function methodFromText(v){
+  const s=normHeader(v);if(!s)return "";
+  if(METHOD_LABELS[String(v||"").trim()])return String(v).trim();
+  for(const k of Object.keys(METHOD_LABELS))if(normHeader(METHOD_LABELS[k])===s)return k;
+  if(/مرجع|reference/.test(s))return "reference";
+  if(/يدوي|manual/.test(s))return "manual";
+  if(/اقتراح|suggestion/.test(s))return "suggestion";
+  if(/انشي|created/.test(s))return "created";
+  if(/مبلغ|window/.test(s))return "window";
+  return "";
+}
+function reviewFromText(v){
+  const s=normHeader(v);if(REVIEW[String(v||"").trim()])return String(v).trim();
+  if(/تمت|reviewed|done/.test(s))return "reviewed";
+  if(/متابعه|follow/.test(s))return "followup";
+  return "pending";
+}
+function exClassFromText(v){
+  const s=normHeader(v);if(!s)return "";
+  if(EX_CLASSES[String(v||"").trim()])return String(v).trim();
+  for(const k of Object.keys(EX_CLASSES))if(normHeader(EX_CLASSES[k])===s)return k;
+  return "";
+}
 function addDays(base,delta){const d=new Date(base+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+delta);return iso(d);}
 function ageDays(date,asOf){return Math.round((new Date(asOf+"T00:00:00Z")-new Date(date+"T00:00:00Z"))/86400000);}
 function bucketOf(age){if(age<0)return BUCKETS[0];return BUCKETS.find(b=>age>=b.min&&age<=b.max)||BUCKETS[4];}
@@ -395,7 +439,7 @@ function seedData(today){
     [-450,"FEE-01","مصاريف بنكية شهرية SAMPLE","charges",-2],
     [1275,"INT-01","فوائد دائنة SAMPLE","interest",-1],
     [-6200,"DD-INS","خصم مباشر تأمين غير مسجل SAMPLE","direct_debit",-6],
-    [2000,"ERR-01","إيداع بالخطأ من البنك SAMPLE — يُعكس","error",-12],
+    [2000,"ERR-01","إيداع بالخطأ من البنك SAMPLE — يعكس","error",-12],
     [-8500,"NSF-01","شيك عميل مرتد SAMPLE","nsf",-4]
   ];
   bankOnly.forEach(p=>entries.push({id:"E"+(++n),side:"bank",date:addDays(t,p[4]),ref:p[1],desc:p[2],type:p[3],amount:p[0],matchId:"",method:""}));
@@ -404,7 +448,7 @@ function seedData(today){
     [9650,"DEP-402","إيداع بالطريق SAMPLE — متابعة","receipt",-9],
     [-14200,"CHQ-2070","شيك معلق لمورد SAMPLE","payment",-5],
     [-7350,"CHQ-2074","شيك معلق SAMPLE — قيد المتابعة","payment",-38],
-    [-4900,"CHQ-1988","شيك قديم معلق SAMPLE — خطر تقادم","payment",-96]
+    [-4900,"CHQ-1988","شيك قديم معلق SAMPLE — قديم ويحتاج متابعة","payment",-96]
   ];
   bookOnly.forEach(p=>entries.push({id:"E"+(++n),side:"book",date:addDays(t,p[4]),ref:p[1],desc:p[2],type:p[3],amount:p[0],matchId:"",method:""}));
   entries.forEach(e=>{e.review=e.matchId?"reviewed":"pending";e.exClass="";e.owner="";e.dueDate="";});
@@ -437,13 +481,13 @@ function compute(entries,settings){
   const pendingBank=bankU.filter(e=>e.type==="receipt"||e.type==="payment");
   const checks=[
     {label:"الرصيد المعدل (بنك) − المعدل (دفتر)",value:round2(adjBank-adjBook)},
-    {label:"افتتاحي البنك + صافي الكشف − رصيد الكشف",value:round2(settings.openingBank+sum(bank)-settings.statementBalance)},
-    {label:"افتتاحي الدفتر + صافي الدفتر − رصيد الدفتر",value:round2(settings.openingBook+sum(book)-settings.bookBalance)},
+    {label:"رصيد البنك الافتتاحي + صافي الكشف − رصيد الكشف",value:round2(settings.openingBank+sum(bank)-settings.statementBalance)},
+    {label:"رصيد الدفتر الافتتاحي + صافي الدفتر − رصيد الدفتر",value:round2(settings.openingBook+sum(book)-settings.bookBalance)},
     {label:"صافي المطابق بالكشف − صافي المطابق بالدفتر",value:round2(sum(matched.filter(e=>e.side==="bank"))-sum(matched.filter(e=>e.side==="book")))},
     {label:"عدد المطابق بالكشف − عدد المطابق بالدفتر",value:matched.filter(e=>e.side==="bank").length-matched.filter(e=>e.side==="book").length},
     {label:"إجمالي البنود − مطابق − غير مطابق",value:entries.length-matched.length-unmatched.length},
-    {label:"مجموع فئات التقادم − قيمة غير المطابق",value:round2(aging.reduce((a,b)=>a+b.abs,0)-sum(unmatched,e=>Math.abs(e.amount)))},
-    {label:"إيداعات بالطريق + شيكات معلقة − صافي دفتر غير مطابق",value:round2(dit+outstanding-sum(bookU))}
+    {label:"مجموع فئات العمر − قيمة غير المطابق",value:round2(aging.reduce((a,b)=>a+b.abs,0)-sum(unmatched,e=>Math.abs(e.amount)))},
+    {label:"إيداعات بالطريق + شيكات غير مطابقة − صافي دفتر غير مطابق",value:round2(dit+outstanding-sum(bookU))}
   ];
   return {bank,book,matched,unmatched,bankU,bookU,dit,outstanding,outstandingAbs:Math.abs(outstanding),
     bankError,byType,bookAdj,adjBank,adjBook,diff:round2(adjBank-adjBook),aging,
@@ -511,12 +555,12 @@ function autoMatch(entries,windowDays,lockedMonths){
 function manualMatch(entries,bankId,bookId,lockedMonths){
   const list=clone(entries);
   const b=list.find(e=>e.id===bankId&&e.side==="bank"),k=list.find(e=>e.id===bookId&&e.side==="book");
-  if(!b||!k)return {ok:false,error:"اختر بندًا من كشف البنك وبندًا من دفتر النقدية.",entries};
+  if(!b||!k)return {ok:false,error:"اختر بندا من كشف البنك وبندا من دفتر النقدية.",entries};
   if(isLockedMonth(lockedMonths,b.date)||isLockedMonth(lockedMonths,k.date))
-    return {ok:false,error:"الشهر مقفل: لا يمكن تغيير المطابقة داخل شهر مقفل. فك قفل الشهر اولا ان كان التصحيح مقصودا وموثقا.",entries};
+    return {ok:false,error:"الشهر مقفل: لا يمكن تغيير المطابقة داخل شهر مقفل. فك قفل الشهر أولا إن كان التصحيح مقصودا وموثقا.",entries};
   if(b.matchId||k.matchId)return {ok:false,error:"أحد البندين مطابق بالفعل — فك المطابقة أولًا.",entries};
   if(round2(b.amount)!==round2(k.amount))
-    return {ok:false,error:"المبلغتان مختلفتان ("+b.amount+" مقابل "+k.amount+") — الفرق يجب أن يُفسَر ببند تسوية لا أن يُطابَق قسرًا.",entries};
+    return {ok:false,error:"المبلغتان مختلفتان ("+b.amount+" مقابل "+k.amount+") — الفرق يجب أن يُفسَر ببند تسوية لا أن يطابق قسرًا.",entries};
   const mid=nextMatchId(list);b.matchId=mid;b.method="manual";k.matchId=mid;k.method="manual";
   return {ok:true,entries:list,matchId:mid};
 }
@@ -525,40 +569,30 @@ function unmatch(entries,matchId){
 }
 function csvEscape(v){const s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 function toCsv(entries){
-  const head="side,date,ref,desc,type,amount,match_id,method,review,exception_class,owner,due_date,hash";
-  const rows=entries.map(e=>[e.side,e.date,e.ref,e.desc,e.type,e.amount,e.matchId||"",e.method||"",e.review||"pending",classifyException(e),e.owner||"",e.dueDate||"",entryHash(e)].map(csvEscape).join(","));
+  const head="الطرف,التاريخ,المرجع,البيان,النوع,المبلغ,رقم المطابقة,طريقة المطابقة,حالة المراجعة,تصنيف البند غير المطابق,مسؤول المتابعة,موعد المتابعة,رمز التحقق";
+  const rows=entries.map(e=>[e.side==="bank"?"كشف البنك":"دفتر النقدية",fmtDate(e.date),e.ref,e.desc,TYPES[e.type]||e.type,e.amount,e.matchId||"",METHOD_LABELS[e.method]||"",REVIEW[e.review||"pending"],e.matchId?"":EX_CLASSES[classifyException(e)],e.owner||"",fmtDate(e.dueDate||""),entryHash(e)].map(csvEscape).join(","));
   return head+"\n"+rows.join("\n")+"\n";
 }
 function parseCsv(text){
-  const rows=[];let row=[],cell="",quoted=false;
-  const s=String(text||"").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
-  for(let i=0;i<s.length;i++){const c=s[i];
-    if(quoted){if(c==='"'){if(s[i+1]==='"'){cell+='"';i++;}else quoted=false;}else cell+=c;}
-    else if(c==='"')quoted=true;
-    else if(c===","){row.push(cell);cell="";}
-    else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell="";}
-    else cell+=c;}
-  if(cell!==""||row.length){row.push(cell);rows.push(row);}
-  const clean=rows.filter(r=>r.some(c=>String(c).trim()!==""));
-  if(!clean.length)throw new Error("ملف CSV فارغ");
-  const head=clean[0].map(h=>h.trim().toLowerCase());
-  const need=["side","date","ref","desc","type","amount"];
-  need.forEach(h=>{if(!head.includes(h))throw new Error("عمود مفقود في CSV: "+h);});
-  const idx={};head.forEach((h,i)=>idx[h]=i);
-  return clean.slice(1).map((r,i)=>{
-    const side=(r[idx.side]||"").trim(),type=(r[idx.type]||"").trim();
-    const amount=Number(r[idx.amount]),date=(r[idx.date]||"").trim();
-    if(side!=="bank"&&side!=="book")throw new Error("صف "+(i+2)+": side يجب أن يكون bank أو book");
-    if(!TYPES[type])throw new Error("صف "+(i+2)+": نوع غير معروف: "+type);
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error("صف "+(i+2)+": تاريخ غير صالح");
-    if(!isFinite(amount)||amount===0)throw new Error("صف "+(i+2)+": مبلغ غير صالح");
-    return {id:"E"+(i+1),side,date,ref:(r[idx.ref]||"").trim(),desc:(r[idx.desc]||"").trim(),
-      type,amount:round2(amount),
-      matchId:idx.match_id!=null?(r[idx.match_id]||"").trim():"",
-      method:idx.method!=null?(r[idx.method]||"").trim():"",
-      review:idx.review!=null&&REVIEW[(r[idx.review]||"").trim()]?(r[idx.review]||"").trim():"pending",
-      exClass:"",owner:idx.owner!=null?(r[idx.owner]||"").trim():"",
-      dueDate:idx.due_date!=null?(r[idx.due_date]||"").trim():""};
+  const rows=parseCsvRows(text);
+  if(!rows.length)throw new Error("ملف CSV فارغ. اختر ملفا فيه صف عناوين وصفوف بيانات.");
+  const mapping=detectMapping(rows[0].map(h=>String(h||"").trim()),null);
+  const need={side:"الطرف",date:"التاريخ",ref:"المرجع",desc:"البيان",type:"النوع",amount:"المبلغ"};
+  Object.keys(need).forEach(k=>{if(mapping[k]<0)throw new Error("عمود مفقود في ملف CSV: "+need[k]+". راجع عناوين الأعمدة في أول صف.");});
+  return rows.slice(1).map((r,i)=>{
+    const get=f=>mapping[f]>=0?String(r[mapping[f]]==null?"":r[mapping[f]]).trim():"";
+    const sideRaw=normHeader(get("side"));
+    const side=(sideRaw==="bank"||/كشف|بنك/.test(sideRaw))?"bank":(sideRaw==="book"||/دفتر/.test(sideRaw))?"book":"";
+    if(!side)throw new Error("صف "+(i+2)+": الطرف غير معروف «"+get("side")+"». اكتب كشف البنك أو دفتر النقدية.");
+    const amount=parseAmountAr(get("amount")),date=excelDateToISO(get("date"));
+    const type=typeFromText(get("type"),get("desc"),amount);
+    if(!validDate(date))throw new Error("صف "+(i+2)+": التاريخ غير صحيح «"+get("date")+"». اكتبه بصيغة يوم/شهر/سنة مثل 21/12/2026.");
+    if(amount==null||isNaN(amount)||amount===0)throw new Error("صف "+(i+2)+": المبلغ غير صحيح «"+get("amount")+"». اكتب رقما موجبا للوارد أو سالبا للصادر.");
+    const dueRaw=get("due_date");
+    return {id:"E"+(i+1),side:side,date:date,ref:get("ref"),desc:get("desc"),
+      type:type,amount:round2(amount),matchId:get("match_id"),method:methodFromText(get("method")),
+      review:reviewFromText(get("review")),exClass:exClassFromText(get("exception_class")),
+      owner:get("owner"),dueDate:dueRaw?excelDateToISO(dueRaw):""};
   });
 }
 
@@ -624,14 +658,14 @@ function validDate(s){
 }
 function validateEntryData(data,entries,selfId){
   const errors=[];
-  if(data.side!=="bank"&&data.side!=="book")errors.push("الطرف يجب ان يكون كشف البنك او دفتر النقدية");
+  if(data.side!=="bank"&&data.side!=="book")errors.push("الطرف يجب أن يكون كشف البنك أو دفتر النقدية");
   if(!validDate(data.date))errors.push("التاريخ غير صالح");
   if(!String(data.ref||"").trim())errors.push("المرجع مطلوب");
-  if(String(data.ref||"").length>40)errors.push("المرجع اطول من 40 حرفا");
+  if(String(data.ref||"").length>40)errors.push("المرجع اطول من 40 حرف");
   if(!String(data.desc||"").trim())errors.push("الوصف مطلوب");
   if(!TYPES[data.type])errors.push("النوع غير معروف");
   const amt=Number(data.amount);
-  if(!isFinite(amt)||round2(amt)===0)errors.push("المبلغ يجب ان يكون رقما غير صفري");
+  if(!isFinite(amt)||round2(amt)===0)errors.push("المبلغ يجب أن يكون رقم غير صفر");
   if(!errors.length&&Array.isArray(entries)){
     const dup=entries.some(e=>e.id!==selfId&&e.side===data.side&&e.date===data.date&&
       normRef(e.ref)===normRef(data.ref)&&round2(e.amount)===round2(amt));
@@ -674,10 +708,10 @@ function createMissingBook(state,bankId){
   if(!s)return {ok:false,error:"حالة غير صالحة"};
   const b=s.entries.find(e=>e.id===bankId&&e.side==="bank");
   if(!b)return {ok:false,error:"بند الكشف غير موجود"};
-  if(b.matchId)return {ok:false,error:"البند مطابق بالفعل، لا حاجة لقيد ناقص"};
+  if(b.matchId)return {ok:false,error:"البند مطابق بالفعل، لا حاجة لقيد غير مسجل"};
   if(b.type==="error")return {ok:false,error:"الخطأ البنكي لا يقيد في الدفاتر، خاطب البنك لعكسه"};
   if(isLockedMonth(s.lockedMonths,b.date))
-    return {ok:false,error:"الشهر مقفل: لا يمكن انشاء قيد داخل شهر مقفل"};
+    return {ok:false,error:"الشهر مقفل: لا يمكن إنشاء قيد داخل شهر مقفل"};
   const nid="E"+(Math.max(0,...s.entries.map(x=>parseInt(String(x.id).slice(1))||0))+1);
   const mid=nextMatchId(s.entries);
   const entry={id:nid,side:"book",date:b.date,ref:b.ref,
@@ -687,61 +721,77 @@ function createMissingBook(state,bankId){
   s.entries.push(entry);
   s.settings.bookBalance=round2(Number(s.settings.bookBalance||0)+entry.amount);
   if(s.mode==="empty")s.mode="real";
-  audit(s,"انشاء قيد دفتر ناقص",b.ref+" بمبلغ "+entry.amount+" ومطابقته "+mid);
+  audit(s,"إنشاء قيد غير مسجل في الدفتر",b.ref+" بمبلغ "+entry.amount+" ومطابقته "+mid);
   return {ok:true,state:s,entry:entry,matchId:mid};
 }
 function normHeader(s){
-  return String(s==null?"":s).trim().toLowerCase()
-    .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/[ً-ٟ]/g,"")
-    .replace(/[_-]+/g," ").replace(/\s+/g," ");
+  return arDigits(s).trim().toLowerCase()
+    .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+    .replace(/[ً-ٰٟـ]/g,"").replace(/[_\-\/()%.:,;|]+/g," ").replace(/\s+/g," ").trim();
 }
+
 const HEADER_ALIASES={
-  date:["date","transaction date","value date","التاريخ","تاريخ","تاريخ الحركه","تاريخ القيد"],
-  ref:["ref","reference","reference no","cheque no","check no","المرجع","مرجع","رقم المرجع","رقم الشيك","رقم الحركه"],
-  desc:["desc","description","details","narration","البيان","بيان","الوصف","وصف","التفاصيل","تفاصيل"],
-  amount:["amount","net amount","value","المبلغ","مبلغ","القيمه","قيمه","الصافي"],
-  debit:["debit","withdrawal","paid out","money out","مدين","سحب","مسحوب","منصرف","المسحوب"],
-  credit:["credit","deposit","paid in","money in","دائن","ايداع","الايداع","وارد","المودع"],
-  type:["type","النوع","نوع","تصنيف"],
-  side:["side","الطرف","طرف"],
-  match_id:["match id","match","رقم المطابقه"],
-  method:["method","طريقه المطابقه"]
+  date:["date","transaction date","value date","posting date","التاريخ","تاريخ","تاريخ الحركة","تاريخ القيد","تاريخ العملية","تاريخ الاستحقاق","يوم الحركة"],
+  ref:["ref","reference","reference no","cheque no","check no","document no","المرجع","مرجع","رقم المرجع","رقم الشيك","رقم الحركة","رقم المستند","رقم العملية"],
+  desc:["desc","description","details","narration","particulars","البيان","بيان","الوصف","وصف","التفاصيل","تفاصيل","شرح الحركة","بيان الحركة"],
+  amount:["amount","net amount","value","signed amount","المبلغ","مبلغ","القيمة","قيمة","الصافي","المبلغ بإشارته","المبلغ بالجنيه"],
+  debit:["debit","withdrawal","paid out","money out","debit amount","مدين","سحب","مسحوب","منصرف","المسحوب","مبلغ مدين","صادر"],
+  credit:["credit","deposit","paid in","money in","credit amount","دائن","إيداع","الإيداع","وارد","المودع","مبلغ دائن","محصل"],
+  type:["type","transaction type","النوع","نوع","تصنيف","نوع الحركة"],
+  side:["side","source","الطرف","طرف","المصدر"],
+  match_id:["match id","match","matching id","رقم المطابقة","رقم التطابق"],
+  method:["method","matching method","طريقة المطابقة","طريقة التطابق"],
+  review:["review","review status","حالة المراجعة","المراجعة"],
+  exception_class:["exception class","exception","تصنيف البند غير المطابق","تصنيف الاستثناء","تصنيف البند"],
+  owner:["owner","follow up owner","responsible","مسؤول المتابعة","المسؤول","مسؤول"],
+  due_date:["due date","follow up date","موعد المتابعة","تاريخ المتابعة","الموعد"]
 };
-const MAP_FIELDS=["date","ref","desc","amount","debit","credit","type","side","match_id","method"];
+const MAP_FIELDS=["date","ref","desc","amount","debit","credit","type","side","match_id","method","review","exception_class","owner","due_date"];
 function detectMapping(headers,template){
-  const norm=headers.map(normHeader),mapping={};
+  const norm=headers.map(normHeader),mapping={},used=new Set();
   MAP_FIELDS.forEach(f=>{
     mapping[f]=-1;
     if(template&&template[f]){
       const ti=norm.indexOf(normHeader(template[f]));
-      if(ti>=0){mapping[f]=ti;return;}
+      if(ti>=0&&!used.has(ti)){mapping[f]=ti;used.add(ti);return;}
     }
-    HEADER_ALIASES[f].forEach(a=>{
+    for(const a of HEADER_ALIASES[f]){
       const i=norm.indexOf(normHeader(a));
-      if(i>=0&&mapping[f]<0)mapping[f]=i;
-    });
+      if(i>=0&&!used.has(i)){mapping[f]=i;used.add(i);break;}
+    }
   });
   return mapping;
 }
 function parseAmountAr(v){
   if(v==null||String(v).trim()==="")return null;
-  let s=String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
-    .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/٫/g,".").trim();
-  const neg=/^\(.*\)$/.test(s);s=s.replace(/^\(|\)$/g,"");
-  s=s.replace(/(EGP|ج\.?م\.?|جنيه|\$)/gi,"").replace(/٬|,/g,"").trim();
+  let s=arDigits(v).replace(/٫/g,".").replace(/[\u00a0\s]/g,"").trim();
+  let neg=false;
+  if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1);}
+  if(/-$/.test(s)){neg=true;s=s.slice(0,-1);}
+  s=s.replace(/(EGP|ج\.?م\.?|جنيه|\$|%|٪)/gi,"").replace(/٬/g,",").trim();
+  if(/^[+-]?\d+,\d{1,2}$/.test(s))s=s.replace(",",".");
+  else s=s.replace(/,/g,"");
   if(!/^[+-]?\d+(\.\d+)?$/.test(s))return NaN;
   const n=parseFloat(s);return round2(neg?-Math.abs(n):n);
 }
 function excelDateToISO(v){
-  const s=String(v==null?"":v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
-  if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);
-  let m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-  if(m)return m[3]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");
-  m=s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+  if(v instanceof Date&&!isNaN(v))return iso(v);
+  let s=arDigits(v).trim();
+  if(!s)return s;
+  s=s.replace(/\s+\d{1,2}:\d{2}(:\d{2})?(\s*[AP]M)?$/i,"").trim();
+  let m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
   if(m)return m[1]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[3]).padStart(2,"0");
-  const n=parseFloat(s);
-  if(!isNaN(n)&&n>20000&&n<80000)
-    return iso(new Date(Date.UTC(1899,11,30)+Math.round(n)*86400000));
+  m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})$/);
+  if(m){let y=m[3].length===2?"20"+m[3]:m[3];
+    return y+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");}
+  const months={"يناير":1,"فبراير":2,"مارس":3,"ابريل":4,"أبريل":4,"مايو":5,"يونيو":6,"يوليو":7,"اغسطس":8,"أغسطس":8,"سبتمبر":9,"اكتوبر":10,"أكتوبر":10,"نوفمبر":11,"ديسمبر":12,
+    jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+  m=s.match(/^(\d{1,2})[\s\-]+([^\s\-]+)[\s\-]+(\d{4})$/);
+  if(m&&months[m[2].toLowerCase()])return m[3]+"-"+String(months[m[2].toLowerCase()]).padStart(2,"0")+"-"+String(m[1]).padStart(2,"0");
+  if(/^\d+(\.\d+)?$/.test(s)){
+    const n=parseFloat(s);
+    if(n>20000&&n<80000)return iso(new Date(Date.UTC(1899,11,30)+Math.round(n)*86400000));
+  }
   return s;
 }
 function guessType(desc,amount){
@@ -750,7 +800,7 @@ function guessType(desc,amount){
   if(/فوائد|فائده|interest/i.test(d))return "interest";
   if(/مرتد|nsf|bounced|returned cheque/i.test(d))return "nsf";
   if(/خصم مباشر|direct debit/i.test(d))return "direct_debit";
-  if(/خطأ|خطا|bank error/i.test(d))return "error";
+  if(/خطأ|خطأ|bank error/i.test(d))return "error";
   return amount>0?"receipt":"payment";
 }
 function typeFromText(t,desc,amount){
@@ -762,8 +812,8 @@ function typeFromText(t,desc,amount){
   if(/فوائد/.test(s))return "interest";
   if(/مرتد/.test(s))return "nsf";
   if(/خصم مباشر/.test(s))return "direct_debit";
-  if(/خطا/.test(s))return "error";
-  if(/ايداع|تحويل|وارد/.test(s))return "receipt";
+  if(/خطأ/.test(s))return "error";
+  if(/إيداع|تحويل|وارد/.test(s))return "receipt";
   if(/دفع|شيك صادر|صادر/.test(s))return "payment";
   return guessType(desc,amount);
 }
@@ -780,10 +830,10 @@ function parseCsvRows(text){
   return rows.filter(r=>r.some(c=>String(c).trim()!==""));
 }
 function importPreview(entries,lockedMonths,rows,mapping){
-  if(!rows||rows.length<2)throw new Error("الملف لا يحتوي صفوف بيانات بعد صف العناوين");
-  if(mapping.date<0)throw new Error("اربط عمود التاريخ اولا");
+  if(!rows||rows.length<2)throw new Error("الملف لا يحتوي على صفوف بيانات بعد صف العناوين. تأكد أن أول صف فيه عناوين الأعمدة وأن تحته بيانات.");
+  if(mapping.date<0)throw new Error("لم نتعرف على عمود التاريخ. اربط حقل التاريخ بعمود من الملف أولا.");
   if(mapping.amount<0&&mapping.debit<0&&mapping.credit<0)
-    throw new Error("اربط عمود المبلغ او عمودي المدين والدائن");
+    throw new Error("لم نتعرف على عمود المبلغ. اربط حقل المبلغ، أو اربط عمودي المدين والدائن.");
   const both=mapping.side>=0;
   const accepted=[],rejected=[];
   let nextId=Math.max(0,...entries.map(x=>parseInt(String(x.id).slice(1))||0))+1;
@@ -794,47 +844,51 @@ function importPreview(entries,lockedMonths,rows,mapping){
     const rowNo=n+2,errors=[];
     const get=f=>mapping[f]>=0?String(r[mapping[f]]==null?"":r[mapping[f]]).trim():"";
     const date=excelDateToISO(get("date"));
-    if(!validDate(date))errors.push("تاريخ غير صالح: "+(get("date")||"فارغ"));
+    if(!validDate(date))errors.push("التاريخ غير صحيح: «"+(get("date")||"فارغ")+"». اكتبه بصيغة يوم/شهر/سنة مثل 21/12/2026");
     let amount=null;
     if(mapping.amount>=0){
       amount=parseAmountAr(get("amount"));
-      if(amount==null||isNaN(amount))errors.push("مبلغ غير رقمي");
+      if(amount==null||isNaN(amount))errors.push("المبلغ غير صحيح: «"+get("amount")+"». اكتب رقما موجبا للوارد أو سالبا للصادر");
     }else{
       const dr=mapping.debit>=0?parseAmountAr(get("debit")):null;
       const cr=mapping.credit>=0?parseAmountAr(get("credit")):null;
-      if((dr!=null&&isNaN(dr))||(cr!=null&&isNaN(cr)))errors.push("مبلغ مدين او دائن غير رقمي");
-      else if(dr&&cr)errors.push("مدين ودائن معا في نفس الصف");
+      if((dr!=null&&isNaN(dr))||(cr!=null&&isNaN(cr)))errors.push("مبلغ المدين أو الدائن غير صحيح. اكتب أرقاما فقط في عمودي المدين والدائن");
+      else if(dr&&cr)errors.push("يوجد مبلغ في المدين والدائن معا في الصف نفسه. اترك أحدهما فارغا");
       else if(cr)amount=Math.abs(cr);
       else if(dr)amount=-Math.abs(dr);
-      else errors.push("لا مبلغ في الصف");
+      else errors.push("لا يوجد مبلغ في الصف في عمود المدين أو الدائن");
     }
-    if(amount!=null&&!isNaN(amount)&&round2(amount)===0)errors.push("المبلغ صفر");
+    if(amount!=null&&!isNaN(amount)&&round2(amount)===0)errors.push("المبلغ صفر، وبند التسوية لا يكون بمبلغ صفر");
     let side="bank";
     if(both){
       const sv=normHeader(get("side"));
       if(sv==="bank"||/كشف|بنك/.test(sv))side="bank";
       else if(sv==="book"||/دفتر/.test(sv))side="book";
-      else errors.push("طرف غير معروف: "+get("side"));
+      else errors.push("الطرف غير معروف: «"+get("side")+"». اكتب كشف البنك أو دفتر النقدية");
     }
     const ref=get("ref")||("IMP-"+rowNo);
     const desc=get("desc")||"حركة كشف بنك مستوردة";
     if(validDate(date)&&isLockedMonth(lockedMonths,date))
-      errors.push("الشهر "+date.slice(0,7)+" مقفل، لا يستورد داخله");
+      errors.push("شهر "+fmtMonth(date)+" مقفل، فلا يمكن الاستيراد داخله. افتح قفل الشهر أولا إن كان التصحيح مقصودا");
     const key=side+"|"+date+"|"+normRef(ref)+"|"+(amount==null?"":round2(amount));
-    if(!errors.length&&seen.has(key))errors.push("بند مكرر موجود بالفعل او مكرر داخل الملف");
+    if(!errors.length&&seen.has(key))errors.push("بند مكرر: الطرف والتاريخ والمرجع والمبلغ نفسها موجودة بالفعل أو مكررة داخل الملف");
     const candHash=entryHash({side:side,date:date,ref:ref,desc:desc,amount:amount});
-    if(!errors.length&&seenHash.has(candHash))errors.push("بصمة مكررة: نفس الطرف والتاريخ والمرجع والبيان والمبلغ");
+    if(!errors.length&&seenHash.has(candHash))errors.push("بند مكرر تماما: الطرف والتاريخ والمرجع والبيان والمبلغ نفسها موجودة بالفعل");
     if(!errors.length){
       const near=entries.concat(accepted).find(x=>x.side===side&&x.date===date
         &&round2(x.amount)===round2(amount)&&normRef(x.ref)!==normRef(ref));
-      if(near)warnings.push({row:rowNo,text:"شبه تكرار: نفس التاريخ والمبلغ مثل "+near.ref+" بمرجع مختلف، راجع قبل التطبيق"});
+      if(near)warnings.push({row:rowNo,text:"يشبه بندا موجودا: التاريخ والمبلغ نفسهما مثل "+near.ref+" لكن المرجع مختلف. راجعه قبل الإضافة"});
     }
     if(errors.length){rejected.push({row:rowNo,errors:errors});return;}
     seen.add(key);seenHash.add(candHash);
+    const dueRaw=get("due_date"),dueDate=dueRaw?excelDateToISO(dueRaw):"";
+    if(dueRaw&&!validDate(dueDate))errors.push("موعد المتابعة غير صحيح: «"+dueRaw+"». اكتبه بصيغة يوم/شهر/سنة");
+    if(errors.length){rejected.push({row:rowNo,errors:errors});return;}
     accepted.push({id:"E"+(nextId++),side:side,date:date,ref:ref,desc:desc,
       type:typeFromText(get("type"),desc,amount),amount:round2(amount),
-      matchId:get("match_id"),method:get("method"),review:"pending",exClass:"",
-      sourceRow:rowNo});
+      matchId:get("match_id"),method:methodFromText(get("method")),
+      review:reviewFromText(get("review")),exClass:exClassFromText(get("exception_class")),
+      owner:get("owner"),dueDate:dueDate,sourceRow:rowNo});
   });
   // validate match pairs inside file when both-sides import carries match ids
   const groups={};
@@ -844,7 +898,7 @@ function importPreview(entries,lockedMonths,rows,mapping){
     const g=groups[mid];
     const ok=g.length===2&&g[0].side!==g[1].side&&round2(g[0].amount)===round2(g[1].amount);
     if(!ok)g.forEach(e=>{badIds.add(e.id);
-      rejected.push({row:e.sourceRow,errors:["رقم مطابقة "+mid+" غير مكتمل او غير متساوي المبلغ"]});});
+      rejected.push({row:e.sourceRow,errors:["رقم المطابقة "+mid+" غير مكتمل أو مبلغاه غير متساويين. المطابقة تحتاج بندا من الكشف وبندا من الدفتر بالمبلغ نفسه"]});});
   });
   const finalAccepted=accepted.filter(e=>!badIds.has(e.id));
   rejected.sort((a,b)=>a.row-b.row);
@@ -857,9 +911,9 @@ function makeBackup(state){
 function restoreBackup(obj){
   if(!obj||typeof obj!=="object")throw new Error("ملف نسخة غير صالح");
   if(obj.app&&obj.app!=="bank-reconciliation-control")
-    throw new Error("ملف نسخة من تطبيق اخر");
+    throw new Error("ملف نسخة من تطبيق آخر");
   const s=migrateState(JSON.parse(JSON.stringify(obj.state||obj)));
-  if(!s)throw new Error("نسخة غير صالحة: بنود او اعدادات مفقودة");
+  if(!s)throw new Error("نسخة غير صالحة: بنود أو إعدادات مفقودة");
   const st=s.settings;
   ["windowDays","tolerance","openingBank","openingBook","statementBalance","bookBalance"].forEach(k=>{
     if(!isFinite(Number(st[k])))throw new Error("اعداد غير رقمي في النسخة: "+k);
@@ -869,7 +923,7 @@ function restoreBackup(obj){
   s.lockedMonths.forEach(m=>{if(!/^\d{4}-\d{2}$/.test(m))throw new Error("شهر مقفل غير صالح: "+m);});
   const ids=new Set(),groups={};
   s.entries.forEach(e=>{
-    if(!e.id||ids.has(e.id))throw new Error("معرف بند مكرر او مفقود في النسخة");
+    if(!e.id||ids.has(e.id))throw new Error("معرف بند مكرر أو مفقود في النسخة");
     ids.add(e.id);
     const errs=validateEntryData(e,[],null);
     if(errs.length)throw new Error("بند غير صالح في النسخة ("+(e.ref||e.id)+"): "+errs.join("، "));
@@ -886,37 +940,42 @@ function exportSheets(state){
   const s=state.settings,c=compute(state.entries,s);
   const d=diagnosticReport(state.entries,s,state.lockedMonths);
   const line=e=>[e.date,e.ref,e.desc,TYPES[e.type]||e.type,e.amount,e.matchId||"",
-    e.method||"",REVIEW[e.review||"pending"],e.matchId?"":EX_CLASSES[classifyException(e)]];
-  const head=["التاريخ","المرجع","البيان","النوع","المبلغ","رقم المطابقة","الطريقة","حالة المراجعة","تصنيف الاستثناء"];
+    METHOD_LABELS[e.method]||"",REVIEW[e.review||"pending"],e.matchId?"":EX_CLASSES[classifyException(e)]];
+  const importHead=["الطرف","التاريخ","المرجع","البيان","النوع","المبلغ","رقم المطابقة","طريقة المطابقة","حالة المراجعة","تصنيف البند غير المطابق","مسؤول المتابعة","موعد المتابعة"];
+  const importRows=state.entries.map(e=>[e.side==="bank"?"كشف البنك":"دفتر النقدية",e.date,e.ref,e.desc,
+    TYPES[e.type]||e.type,e.amount,e.matchId||"",METHOD_LABELS[e.method]||"",REVIEW[e.review||"pending"],
+    e.matchId?"":EX_CLASSES[classifyException(e)],e.owner||"",e.dueDate||""]);
+  const head=["التاريخ","المرجع","البيان","النوع","المبلغ","رقم المطابقة","الطريقة","حالة المراجعة","تصنيف البند غير المطابق"];
   const ex=exceptionsList(state.entries,s.asOf);
   return [
     {name:"ملخص",rows:[["المؤشر","القيمة"],["تاريخ التسوية",s.asOf],
-      ["الرصيد المعدل بنك",c.adjBank],["الرصيد المعدل دفتر",c.adjBook],["الفرق",c.diff],
-      ["نسبة المطابقة %",c.matchRate],["استثناءات",d.exceptions],
-      ["قيمة الاستثناءات المطلقة",d.exceptionsAbs],["قديم فوق 30 يوما",d.stale],
+      ["الرصيد الالرصيد المعدل (البنك)",c.adjBank],["الرصيد الالرصيد المعدل (الدفتر)",c.adjBook],["الفرق",c.diff],
+      ["نسبة المطابقة %",c.matchRate],["عدد البنود غير المطابقة",d.exceptions],
+      ["قيمة البنود غير المطابقة من دون إشارة",d.exceptionsAbs],["بنود غير مطابقة تجاوزت 30 يوما",d.stale],
       ["قيد المراجعة",d.review.pending],["يحتاج متابعة",d.review.followup]]},
+    {name:"بيانات للاستيراد",rows:[importHead].concat(importRows)},
     {name:"كشف التسوية",rows:[["البند","المبلغ"],
-      ["رصيد كشف البنك الختامي",s.statementBalance],["ايداعات بالطريق",c.dit],
-      ["شيكات معلقة",c.outstanding],["خطأ بنكي يعكس",-c.bankError],
+      ["رصيد كشف البنك الختامي",s.statementBalance],["إيداعات بالطريق",c.dit],
+      ["شيكات غير مطابقة",c.outstanding],["خطأ بنكي يعدل رصيد البنك",-c.bankError],
       ["الرصيد المعدل طرف البنك",c.adjBank],["رصيد دفتر النقدية الختامي",s.bookBalance],
       ["فوائد دائنة",c.byType.interest],["مصاريف بنكية",c.byType.charges],
       ["خصم مباشر",c.byType.direct_debit],["شيك مرتد NSF",c.byType.nsf],
-      ["الرصيد المعدل طرف الدفتر",c.adjBook],["الفرق يجب صفر",c.diff]]},
+      ["الرصيد المعدل طرف الدفتر",c.adjBook],["الفرق (يجب أن يكون صفرا)",c.diff]]},
     {name:"كشف البنك",rows:[head].concat(state.entries.filter(e=>e.side==="bank").map(line))},
     {name:"دفتر النقدية",rows:[head].concat(state.entries.filter(e=>e.side==="book").map(line))},
-    {name:"الاستثناءات",rows:[["التصنيف","الطرف","التاريخ","العمر","فئة التقادم","المرجع","البيان","المبلغ","حالة المراجعة"]]
-      .concat(ex.map(e=>[EX_CLASSES[e.exClass],e.side==="bank"?"كشف":"دفتر",e.date,e.age,
+    {name:"البنود غير المطابقة",rows:[["التصنيف","الطرف","التاريخ","العمر","فئة العمر","المرجع","البيان","المبلغ","حالة المراجعة"]]
+      .concat(ex.map(e=>[EX_CLASSES[e.exClass],e.side==="bank"?"كشف البنك":"دفتر النقدية",e.date,e.age,
         bucketOf(e.age).label,e.ref,e.desc,e.amount,REVIEW[e.review||"pending"]]))},
-    {name:"التقادم",rows:[["فئة التقادم","العدد","القيمة المطلقة","الصافي"]]
+    {name:"عمر البنود غير المطابقة",rows:[["فئة العمر","العدد","القيمة من دون إشارة","الصافي"]]
       .concat(c.aging.map(a=>[a.label,a.count,a.abs,a.signed]))},
-    {name:"فحوصات صفرية",rows:[["الفحص","القيمة يجب صفر"]]
+    {name:"فحوصات الفرق الصفري",rows:[["الفحص","الفرق (يجب أن يكون صفرا)"]]
       .concat(c.checks.map(ch=>[ch.label,ch.value]))},
-    {name:"متابعة واعتماد",rows:[["المرجع","الطرف","التاريخ","المبلغ","المسؤول","الموعد","مستوى التصعيد"]]
-      .concat(followUpList(state.entries,s.asOf).map(f=>[f.ref,f.side==="bank"?"كشف":"دفتر",f.date,f.amount,f.owner||"",f.dueDate||"",f.level]))
-      .concat([[""],["اعتمادات الفترة"],["الفترة","المعد","المراجع","تاريخ الاعتماد","معدل بنك","معدل دفتر","الفرق","بصمة اللقطة"]])
-      .concat((state.signoffs||[]).map(x=>[x.period,x.preparer,x.reviewer,x.date,x.adjBank,x.adjBook,x.diff,x.hash]))},
-    {name:"مقترحات وقواعد",rows:[["مقترح","المرجع","المبلغ","المعد","الموافق","الحالة","السبب"]]
-      .concat((state.proposals||[]).map(x=>[x.id,x.ref,x.amount,x.preparer,x.approver||"",x.status,x.reason||""]))
+    {name:"متابعة واعتماد",rows:[["المرجع","الطرف","التاريخ","المبلغ","المسؤول","الموعد","مستوى تصعيد المتابعة"]]
+      .concat(followUpList(state.entries,s.asOf).map(f=>[f.ref,f.side==="bank"?"كشف البنك":"دفتر النقدية",f.date,f.amount,f.owner||"",f.dueDate||"",f.level]))
+      .concat([[""],["اعتمادات الفترة"],["الفترة","من أعده","المراجع","تاريخ الاعتماد","الرصيد المعدل (البنك)","الرصيد المعدل (الدفتر)","الفرق","رمز تحقق أرقام الفترة"]])
+      .concat((state.signoffs||[]).map(x=>[fmtMonth(x.period),x.preparer,x.reviewer,x.date,x.adjBank,x.adjBook,x.diff,x.hash]))},
+    {name:"اقتراحات وقواعد",rows:[["اقتراح","المرجع","المبلغ","من أعده","الموافق","الحالة","السبب"]]
+      .concat((state.proposals||[]).map(x=>[x.id,x.ref,x.amount,x.preparer,x.approver||"",{pending:"في انتظار الموافقة",approved:"تمت الموافقة",rejected:"تم الرفض"}[x.status]||x.status,x.reason||""]))
       .concat([[""],["قواعد التصنيف"],["الكلمة","التصنيف"]])
       .concat((state.rules||[]).map(r=>[r.keyword,TYPES[r.type]||r.type]))}
   ];
@@ -929,6 +988,8 @@ function buildSpreadsheetML(state){
     +'<Style ss:ID="title"><Font ss:Bold="1" ss:Size="14" ss:Color="#FFFFFF"/><Interior ss:Color="#0B3D2E" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center"/></Style>'
     +'<Style ss:ID="head"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0E5240" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:WrapText="1"/></Style>'
     +'<Style ss:ID="num"><NumberFormat ss:Format="#,##0.00"/></Style>'
+    +'<Style ss:ID="date"><NumberFormat ss:Format="dd/mm/yyyy"/></Style>'
+    +'<Style ss:ID="dateband"><Interior ss:Color="#EEF4F2" ss:Pattern="Solid"/><NumberFormat ss:Format="dd/mm/yyyy"/></Style>'
     +'<Style ss:ID="band"><Interior ss:Color="#EEF4F2" ss:Pattern="Solid"/></Style>'
     +'<Style ss:ID="tot"><Font ss:Bold="1"/><Interior ss:Color="#FDE9C8" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0.00"/></Style>'
     +'</Styles>';
@@ -936,14 +997,16 @@ function buildSpreadsheetML(state){
     const cols=Math.max.apply(null,sh.rows.map(r=>r.length).concat([1]));
     out+='<Worksheet ss:Name="'+xmlEsc(sh.name)+'"><Table>';
     for(let i=0;i<cols;i++){
-      let w=14;sh.rows.forEach(r=>{w=Math.max(w,Math.min(String(r[i]==null?"":r[i]).length+4,46));});
+      let w=14;sh.rows.forEach(r=>{w=Math.max(w,Math.min(String(r[i]==null?"":fmtDate(r[i])).length+4,46));});
       out+='<Column ss:Width="'+(w*7.5)+'"/>';
     }
     out+='<Row ss:Height="26"><Cell ss:MergeAcross="'+(cols-1)+'" ss:StyleID="title"><Data ss:Type="String">'
       +xmlEsc("VaultRecon v3 — "+sh.name+" — Ahmed Ezzat Ahmed")+'</Data></Cell></Row>';
     sh.rows.forEach((r,ri)=>{
       out+='<Row>'+r.map(v=>{
-        if(typeof v==="number")
+        if(ri>0&&typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&validDate(v))
+          return '<Cell ss:StyleID="'+(ri%2===0?"dateband":"date")+'"><Data ss:Type="DateTime">'+v+'T00:00:00.000</Data></Cell>';
+        if(typeof v==="number"&&isFinite(v))
           return '<Cell ss:StyleID="'+(ri===0?"head":"num")+'"><Data ss:Type="Number">'+v+'</Data></Cell>';
         return '<Cell'+(ri===0?' ss:StyleID="head"':(ri%2===0?' ss:StyleID="band"':""))
           +'><Data ss:Type="String">'+xmlEsc(v)+'</Data></Cell>';
@@ -991,8 +1054,8 @@ function scoredSuggestions(entries,lockedMonths,windowDays){
       &&(normRef(b.ref).includes(normRef(k.ref))||normRef(k.ref).includes(normRef(b.ref)))){
       score+=15;reasons.push("مرجع متقارب");}
     const datePts=Math.max(0,20-gap*2);
-    if(datePts>0){score+=datePts;reasons.push("فرق تاريخ "+gap+" يوما");}
-    else reasons.push("فرق تاريخ كبير "+gap+" يوما");
+    if(datePts>0){score+=datePts;reasons.push("فرق تاريخ "+gap+" يوم");}
+    else reasons.push("فرق تاريخ كبير "+gap+" يوم");
     if(b.type===k.type){score+=10;reasons.push("نفس النوع");}
     pairs.push({bankId:b.id,bookId:k.id,bankRef:b.ref,bookRef:k.ref,amount:b.amount,
       bankDate:b.date,bookDate:k.date,gap:gap,score:Math.min(100,score),reasons:reasons});
@@ -1017,17 +1080,17 @@ function acceptSuggestions(state,threshold){
     if(r.ok){s.entries=r.entries.map(e=>e.matchId===r.matchId
       ?Object.assign({},e,{method:"suggestion"}):e);count++;}
   });
-  if(count)audit(s,"قبول جماعي لاقتراحات","حد "+th+" — "+count+" زوجا");
+  if(count)audit(s,"قبول مجموعة الاقتراحات لاقتراحات","حد "+th+" — "+count+" زوج");
   return {ok:true,state:s,count:count,threshold:th};
 }
 function followUpList(entries,asOf){
   return entries.filter(e=>!e.matchId).map(e=>{
     const age=ageDays(e.date,asOf);
     let level="عادي",rank=0;
-    if(e.dueDate&&e.dueDate<asOf){level="مصعد — موعد المتابعة فات";rank=3;}
-    else if(age>90){level="مصعد — فوق 90 يوما";rank=3;}
+    if(e.dueDate&&e.dueDate<asOf){level="يحتاج تصعيد المتابعةا — موعد المتابعة فات";rank=3;}
+    else if(age>90){level="يحتاج تصعيد المتابعةا — فوق 90 يوم";rank=3;}
     else if(e.dueDate&&ageDays(asOf,e.dueDate)<=3){level="موعد قريب";rank=2;}
-    else if(age>30){level="متابعة — فوق 30 يوما";rank=1;}
+    else if(age>30){level="متابعة — فوق 30 يوم";rank=1;}
     return Object.assign({},e,{age:age,level:level,rank:rank,
       exClass:classifyException(e)});
   }).sort((a,b)=>b.rank-a.rank||b.age-a.age||Math.abs(b.amount)-Math.abs(a.amount));
@@ -1053,31 +1116,31 @@ function proposeWriteOff(state,entryId,preparer,reason){
   if(e.matchId)return {ok:false,error:"البند مطابق بالفعل"};
   if(e.type==="error")return {ok:false,error:"الخطأ البنكي لا يقترح تسويته في الدفاتر، خاطب البنك"};
   if(isLockedMonth(s.lockedMonths,e.date))return {ok:false,error:"الشهر مقفل"};
-  if(!normName(preparer))return {ok:false,error:"اسم المعد مطلوب"};
+  if(!normName(preparer))return {ok:false,error:"اسم من أعد التسوية مطلوب"};
   const tol=Number(s.settings.tolerance)||0;
   if(Math.abs(e.amount)>tol)
-    return {ok:false,error:"المبلغ "+Math.abs(e.amount)+" فوق حد السماح "+tol+"، يقيد ويراجع كقيد عادي لا كمقترح تسوية"};
+    return {ok:false,error:"المبلغ "+Math.abs(e.amount)+" فوق الحد المسموح به "+tol+"، يقيد ويراجع كقيد عادي لا كطلب تسوية بند صغير"};
   if(s.proposals.some(x=>x.entryId===entryId&&x.status==="pending"))
-    return {ok:false,error:"يوجد مقترح معلق لهذا البند بالفعل"};
+    return {ok:false,error:"يوجد اقتراح معلق لهذا البند بالفعل"};
   const id="P"+(Math.max(0,...s.proposals.map(x=>parseInt(String(x.id).slice(1))||0))+1);
   const proposal={id:id,entryId:entryId,ref:e.ref,amount:round2(e.amount),
     preparer:String(preparer).trim(),reason:String(reason||"").trim(),
     approver:"",status:"pending",createdAt:new Date().toISOString()};
   s.proposals.unshift(proposal);
-  audit(s,"مقترح تسوية",id+" "+e.ref+" بمبلغ "+e.amount+" اعداد "+proposal.preparer);
+  audit(s,"طلب تسوية بند صغير",id+" "+e.ref+" بمبلغ "+e.amount+" اعداد "+proposal.preparer);
   return {ok:true,state:s,proposal:proposal};
 }
 function decideWriteOff(state,proposalId,approver,approve){
   const s=migrateState(JSON.parse(JSON.stringify(state)));
   if(!s)return {ok:false,error:"حالة غير صالحة"};
   const pr=s.proposals.find(x=>x.id===proposalId);
-  if(!pr||pr.status!=="pending")return {ok:false,error:"المقترح غير موجود او محسوم"};
+  if(!pr||pr.status!=="pending")return {ok:false,error:"الاقتراح غير موجود أو محسوم"};
   if(!normName(approver))return {ok:false,error:"اسم الموافق مطلوب"};
   if(normName(approver)===normName(pr.preparer))
-    return {ok:false,error:"الموافق يجب ان يكون شخصا اخر غير المعد"};
+    return {ok:false,error:"الموافق يجب أن يكون شخصا آخر غير من أعد الطلب"};
   if(!approve){
     pr.status="rejected";pr.approver=String(approver).trim();
-    audit(s,"رفض مقترح تسوية",pr.id+" بواسطة "+pr.approver);
+    audit(s,"رفض طلب تسوية بند صغير",pr.id+" بواسطة "+pr.approver);
     return {ok:true,state:s,proposal:pr};
   }
   const r=createMissingBook(s,pr.entryId);
@@ -1085,7 +1148,7 @@ function decideWriteOff(state,proposalId,approver,approve){
   const ns=r.state;
   const np=ns.proposals.find(x=>x.id===proposalId);
   np.status="approved";np.approver=String(approver).trim();
-  audit(ns,"موافقة مقترح تسوية",pr.id+" بواسطة "+np.approver);
+  audit(ns,"موافقة طلب تسوية بند صغير",pr.id+" بواسطة "+np.approver);
   return {ok:true,state:ns,proposal:np};
 }
 function addRule(state,keyword,type){
@@ -1097,7 +1160,7 @@ function addRule(state,keyword,type){
     return {ok:false,error:"القاعدة موجودة بالفعل"};
   const id="R"+(Math.max(0,...s.rules.map(x=>parseInt(String(x.id).slice(1))||0))+1);
   s.rules.push({id:id,keyword:String(keyword).trim(),type:type});
-  audit(s,"اضافة قاعدة تصنيف",keyword+" -> "+type);
+  audit(s,"إضافة قاعدة تصنيف",keyword+" -> "+type);
   return {ok:true,state:s};
 }
 function applyRules(state){
@@ -1110,7 +1173,7 @@ function applyRules(state){
     const rule=s.rules.find(r=>r.keyword&&hay.includes(String(r.keyword).toLowerCase()));
     if(rule&&TYPES[rule.type]&&e.type!==rule.type){e.type=rule.type;changed++;}
   });
-  if(changed)audit(s,"تطبيق قواعد تصنيف",changed+" بندا");
+  if(changed)audit(s,"تطبيق قواعد تصنيف",changed+" بند");
   return {ok:true,state:s,changed:changed};
 }
 function stateHash(state){
@@ -1123,18 +1186,18 @@ function signOff(state,preparer,reviewer,date,lockMonth){
   const s=migrateState(JSON.parse(JSON.stringify(state)));
   if(!s)return {ok:false,error:"حالة غير صالحة"};
   if(!normName(preparer)||!normName(reviewer))
-    return {ok:false,error:"اسم المعد والمراجع مطلوبان"};
+    return {ok:false,error:"اسم من أعد التسوية والمراجع مطلوبان"};
   if(normName(preparer)===normName(reviewer))
-    return {ok:false,error:"المراجع يجب ان يكون شخصا اخر غير المعد"};
+    return {ok:false,error:"المراجع يجب أن يكون شخصا آخر غير من أعد الطلب"};
   if(!validDate(date))return {ok:false,error:"تاريخ الاعتماد غير صالح"};
   const c=compute(s.entries,s.settings);
   if(Math.abs(c.diff)>=0.005)
-    return {ok:false,error:"لا اعتماد وفرق التسوية "+c.diff+" غير صفري"};
+    return {ok:false,error:"لا يمكن الاعتماد لأن فرق التسوية "+c.diff+" غير صفر"};
   if(!c.checks.every(x=>Math.abs(x.value)<0.005))
-    return {ok:false,error:"لا اعتماد ويوجد فحص صفري غير سليم"};
+    return {ok:false,error:"لا يمكن الاعتماد لأن هناك فحص فرق صفري لا يساوي صفرا"};
   const period=String(s.settings.asOf).slice(0,7);
   if(s.signoffs.some(x=>x.period===period))
-    return {ok:false,error:"فترة "+period+" معتمدة بالفعل في سجل اللقطات"};
+    return {ok:false,error:"فترة "+fmtMonth(period)+" معتمدة بالفعل في سجل نسخ أرقام الفترة"};
   const snap={period:period,preparer:String(preparer).trim(),
     reviewer:String(reviewer).trim(),date:date,adjBank:c.adjBank,adjBook:c.adjBook,
     diff:c.diff,exceptions:c.unmatched.length,unmatchedAbs:c.unmatchedAbs,
@@ -1143,9 +1206,52 @@ function signOff(state,preparer,reviewer,date,lockMonth){
   if(lockMonth&&!s.lockedMonths.includes(period)){
     s.lockedMonths.push(period);s.lockedMonths.sort();
   }
-  audit(s,"اعتماد تسوية فترة",period+" اعداد "+snap.preparer+" مراجعة "+snap.reviewer);
+  audit(s,"اعتماد تسوية فترة",fmtMonth(period)+" — أعدها "+snap.preparer+" وراجعها "+snap.reviewer);
   return {ok:true,state:s,snapshot:snap};
 }
+function xmlUnescape(s){
+  return String(s==null?"":s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"')
+    .replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(Number(n))).replace(/&amp;/g,"&");
+}
+function sheetsFromSpreadsheetML(text){
+  const sheets=[];
+  const wsRe=/<Worksheet[^>]*ss:Name="([^"]*)"[^>]*>([\s\S]*?)<\/Worksheet>/g;let wm;
+  while((wm=wsRe.exec(String(text||"")))!==null){
+    const rows=[],rowRe=/<Row[^>]*>([\s\S]*?)<\/Row>|<Row[^>]*\/>/g;let rm;
+    while((rm=rowRe.exec(wm[2]))!==null){
+      const cells=[],cellRe=/<Cell([^>]*)>([\s\S]*?)<\/Cell>|<Cell([^>]*)\/>/g;let cm;
+      while((cm=cellRe.exec(rm[1]||""))!==null){
+        const attrs=cm[1]||cm[3]||"",inner=cm[2]||"";
+        const idxM=attrs.match(/ss:Index="(\d+)"/);
+        if(idxM)while(cells.length<Number(idxM[1])-1)cells.push("");
+        const mergeM=attrs.match(/ss:MergeAcross="(\d+)"/);
+        const dm=inner.match(/<Data[^>]*>([\s\S]*?)<\/Data>/);
+        cells.push(dm?xmlUnescape(dm[1].replace(/<[^>]+>/g,"")):"");
+        if(mergeM)for(let k=0;k<Number(mergeM[1]);k++)cells.push("");
+      }
+      if(cells.join("").trim())rows.push(cells);
+    }
+    sheets.push({name:xmlUnescape(wm[1]),rows:rows});
+  }
+  return sheets;
+}
+function pickImportRows(sheets){
+  let best=null;
+  (sheets||[]).forEach(sh=>{
+    (sh.rows||[]).slice(0,12).forEach((row,hi)=>{
+      const mapping=detectMapping(row.map(h=>String(h||"").trim()),null);
+      let score=Object.keys(mapping).filter(k=>mapping[k]>=0).length;
+      if(mapping.date>=0)score+=4;
+      if(mapping.amount>=0||(mapping.debit>=0&&mapping.credit>=0))score+=4;
+      if(/بيانات للاستيراد|import/i.test(sh.name||""))score+=6;
+      if(sh.rows.length-hi<2)score-=10;
+      if(!best||score>best.score)best={score:score,rows:sh.rows.slice(hi),sheet:sh.name||""};
+    });
+  });
+  if(!best||best.score<6)throw new Error("لم نجد في الملف ورقة فيها عناوين أعمدة مفهومة وصفوف بيانات. تأكد أن أول صف فيه عناوين مثل التاريخ والمبلغ والبيان.");
+  return best.rows;
+}
+function rowsFromSpreadsheetML(text){return pickImportRows(sheetsFromSpreadsheetML(text));}
 /*PURE_END*/
 </script>
 <script>
@@ -1172,7 +1278,7 @@ function filters(){return {search:$("fSearch").value,side:$("fSide").value,statu
   type:$("fType").value,bucket:$("fBucket").value,from:$("fFrom").value,to:$("fTo").value,
   review:$("fReview").value,exClass:$("fClass").value};}
 function lockedMsg(date){
-  return "الشهر "+String(date).slice(0,7)+" مقفل: لا يمكن الاضافة او التعديل او الحذف او الاستيراد او تغيير المطابقة داخله. فك قفل الشهر اولا ان كان التصحيح مقصودا وموثقا.";
+  return "شهر "+fmtMonth(date)+" مقفل: لا يمكن الإضافة أو التعديل أو الحذف أو الاستيراد أو تغيير المطابقة داخله. فك قفل الشهر أولا إن كان التصحيح مقصودا وموثقا.";
 }
 function guardLocked(date){
   if(isLockedMonth(state.lockedMonths,date)){msg(lockedMsg(date),true);return true;}
@@ -1189,9 +1295,7 @@ function bar(label,value,max,cls,suffix){
     '<span class="bar-track"><span class="bar-fill '+(cls||"")+'" style="display:block;width:'+pct+'%"></span></span>'+
     '<span class="bar-val">'+fmt(value)+(suffix||"")+'</span></div>';
 }
-function methodLabel(m){
-  return {reference:"مرجع",window:"مبلغ+نافذة",manual:"يدوي",created:"قيد منشأ",suggestion:"اقتراح مبلغ"}[m]||"—";
-}
+function methodLabel(m){return METHOD_LABELS[m]||"—";}
 function reviewSelect(e){
   return '<select data-review="'+esc(e.id)+'" aria-label="حالة مراجعة '+esc(e.ref)+'">'
     +Object.keys(REVIEW).map(k=>'<option value="'+k+'"'+((e.review||"pending")===k?" selected":"")+'>'+REVIEW[k]+'</option>').join("")
@@ -1204,28 +1308,28 @@ function render(){
   const mb=$("modeBar");
   mb.className="modebar"+(state.mode==="sample"?" sample":"");
   mb.textContent=state.mode==="sample"
-    ?"وضع SAMPLE التجريبي: بيانات خيالية موسومة للتجربة. امسحها بكتابة مسح قبل ادخال بياناتك الفعلية."
+    ?"وضع SAMPLE التجريبي: بيانات خيالية مكتوب عليها SAMPLE بوضوح للتجربة. امسحها بكتابة مسح قبل إدخال بياناتك الفعلية."
     :state.mode==="empty"&&!state.entries.length
-    ?"بداية فارغة: ادخل ارصدتك في الاعدادات ثم استورد كشف البنك او اضف البنود، او حمل SAMPLE اختيارية للتجربة."
-    :"بياناتك محفوظة في متصفحك فقط. خذ نسخة JSON دوريا، واقفل الشهر بعد اعتماد التسوية.";
+    ?"بداية من دون بيانات: أدخل أرصدتك في الإعدادات ثم استورد كشف البنك أو أضف البنود، أو استخدم بيانات SAMPLE التجريبية الاختيارية للتجربة."
+    :"بياناتك محفوظة في متصفحك فقط. احفظ نسخة احتياطية JSON دوريا، واقفل الشهر بعد اعتماد التسوية.";
   const kpi=(label,value,sub,cls)=>'<div class="card kpi '+(cls||"")+'"><p class="label">'+label+
     '</p><p class="value">'+value+'</p><p class="sub">'+sub+'</p></div>';
   $("kpis").innerHTML=
     kpi("الرصيد المعدل (الطرفان)",fmt(c.adjBank)+" ج",
-      "بنك معدل "+fmt(c.adjBank)+" · دفتر معدل "+fmt(c.adjBook)+" · فرق "+fmt(c.diff),
+      "رصيد البنك المعدل "+fmt(c.adjBank)+" · رصيد الدفتر المعدل "+fmt(c.adjBook)+" · فرق "+fmt(c.diff),
       Math.abs(c.diff)<0.005?"good":"alert")+
     kpi("نسبة المطابقة (حسب الفلاتر)",k.rate+"%",
-      k.matched+" مطابق من "+k.count+" بندا معروضا · الكل: "+c.matched.length+"/"+state.entries.length)+
-    kpi("استثناءات غير مطابقة (حسب الفلاتر)",fmt0(k.unmatched)+" بندا",
-      "قيمتها المطلقة "+fmt(k.unmatchedAbs)+" ج · منها قديم فوق 30 يوما: "+k.stale,
+      k.matched+" مطابق من "+k.count+" بند معروضا · الكل: "+c.matched.length+"/"+state.entries.length)+
+    kpi("بنود غير مطابقة (حسب الفلاتر)",fmt0(k.unmatched)+" بند",
+      "قيمتها من دون إشارة "+fmt(k.unmatchedAbs)+" ج · منها مر عليه أكثر من 30 يوما: "+k.stale,
       k.stale>0?"alert":"")+
-    kpi("ايداعات بالطريق / شيكات معلقة",fmt(c.dit)+" ج",
-      "شيكات معلقة "+fmt(c.outstandingAbs)+" ج · تسويات دفتر "+fmt(c.bookAdj)+" ج");
+    kpi("إيداعات بالطريق / شيكات غير مطابقة",fmt(c.dit)+" ج",
+      "شيكات غير مطابقة "+fmt(c.outstandingAbs)+" ج · تسويات دفتر "+fmt(c.bookAdj)+" ج");
   const maxM=Math.max(k.matchedAbs,k.unmatchedAbs,1);
   $("chartMatch").innerHTML=
     bar("مطابق ("+k.matched+")",k.matchedAbs,maxM,"")+
     bar("غير مطابق ("+k.unmatched+")",k.unmatchedAbs,maxM,"coral")+
-    '<p class="note">قيمة المطابق بالكشف (كل البيانات): '+fmt(c.matchedAbsBank)+' ج في '+(c.matched.length/2)+' زوجا.</p>';
+    '<p class="note">قيمة المطابق بالكشف (كل البيانات): '+fmt(c.matchedAbsBank)+' ج في '+(c.matched.length/2)+' زوج.</p>';
   const agingF=BUCKETS.map(b=>{
     const items=list.filter(e=>!e.matchId&&bucketOf(ageDays(e.date,s.asOf)).key===b.key);
     return {label:b.label+" ("+items.length+")",abs:items.reduce((a,e)=>a+Math.abs(e.amount),0),key:b.key};});
@@ -1235,9 +1339,9 @@ function render(){
   const row=(l,v,cls)=>'<tr class="'+(cls||"")+'"><td>'+l+'</td><td>'+fmt(v)+'</td></tr>';
   $("stmtBank").innerHTML='<table class="stmt">'+
     row("رصيد كشف البنك الختامي",s.statementBalance)+
-    row("+ ايداعات بالطريق (دفتر غير مطابق موجب)",c.dit)+
-    row("− شيكات معلقة (دفتر غير مطابق سالب)",c.outstanding)+
-    row("− خطأ بنكي يعكس (كشف غير مطابق)",-c.bankError)+
+    row("+ إيداعات بالطريق (دفتر غير مطابق موجب)",c.dit)+
+    row("− شيكات غير مطابقة (دفتر غير مطابق سالب)",c.outstanding)+
+    row("− خطأ بنكي يحتاج عكسا من البنك (كشف غير مطابق)",-c.bankError)+
     row("الرصيد المعدل — طرف البنك",c.adjBank,"total")+'</table>';
   $("stmtBook").innerHTML='<table class="stmt">'+
     row("رصيد دفتر النقدية الختامي",s.bookBalance)+
@@ -1246,31 +1350,31 @@ function render(){
     row("− خصم مباشر غير مسجل",c.byType.direct_debit)+
     row("− شيك مرتد NSF غير مسجل",c.byType.nsf)+
     row("الرصيد المعدل — طرف الدفتر",c.adjBook,"total")+
-    row("الفرق بين المعدلين (يجب 0.00)",c.diff)+'</table>';
+    row("الفرق بين المعدلين (يجب أن يكون 0.00)",c.diff)+'</table>';
   const alerts=[];
-  if(!state.entries.length)alerts.push(['',"لا بنود بعد. حدد الارصدة في الاعدادات ثم استورد كشف البنك او حمل SAMPLE للتجربة."]);
-  else if(Math.abs(c.diff)>=0.005)alerts.push(['bad',"فرق تسوية "+fmt(c.diff)+" ج — راجع الاستثناءات المصنفة والارصدة الافتتاحية والختامية قبل أي اعتماد."]);
+  if(!state.entries.length)alerts.push(['',"لا بنود بعد. حدد الأرصدة في الإعدادات ثم استورد كشف البنك أو استخدم بيانات SAMPLE التجريبية للتجربة."]);
+  else if(Math.abs(c.diff)>=0.005)alerts.push(['bad',"فرق تسوية "+fmt(c.diff)+" ج — راجع البنود غير المطابقة مصنفة والأرصدة الافتتاحية والختامية قبل أي اعتماد."]);
   else alerts.push(['ok',"التسوية متوازنة: الرصيد المعدل من الطرفين "+fmt(c.adjBank)+" ج بفرق 0.00."]);
   c.unmatched.filter(e=>ageDays(e.date,s.asOf)>90).forEach(e=>alerts.push(['bad',
-    "استثناء فوق 90 يوما: "+esc(e.ref)+" — "+esc(e.desc)+" ("+fmt(e.amount)+" ج، عمره "+ageDays(e.date,s.asOf)+" يوما). شيك قديم قد يحتاج الغاء واعادة اصدار بموافقة الادارة."]));
+    "بند غير مطابق مر عليه أكثر من 90 يوما: "+esc(e.ref)+" — "+esc(e.desc)+" ("+fmt(e.amount)+" ج، عمره "+ageDays(e.date,s.asOf)+" يوم). شيك قديم قد يحتاج إلغاء وإعادة إصدار بموافقة الإدارة."]));
   c.unmatched.filter(e=>{const a=ageDays(e.date,s.asOf);return a>30&&a<=90;}).forEach(e=>alerts.push(['',
-    "استثناء قديم: "+esc(e.ref)+" — "+esc(e.desc)+" ("+fmt(e.amount)+" ج، عمره "+ageDays(e.date,s.asOf)+" يوما)."]));
-  if(c.byType.nsf!==0)alerts.push(['bad',"شيك مرتد NSF بقيمة "+fmt(Math.abs(c.byType.nsf))+" ج — يسجل على حساب العميل ويتابع تحصيله، او انشئ قيده من الاستثناءات."]);
+    "بند غير مطابق قديم: "+esc(e.ref)+" — "+esc(e.desc)+" ("+fmt(e.amount)+" ج، عمره "+ageDays(e.date,s.asOf)+" يوم)."]));
+  if(c.byType.nsf!==0)alerts.push(['bad',"شيك مرتد NSF بقيمة "+fmt(Math.abs(c.byType.nsf))+" ج — يسجل على حساب العميل ويتابع تحصيله، أو أنشئ قيده من البنود غير المطابقة."]);
   if(c.bankError!==0)alerts.push(['',"خطأ بنكي "+fmt(c.bankError)+" ج في الكشف — يخاطب البنك لعكسه ولا يسجل في الدفاتر."]);
-  if(c.pendingBankCount>0)alerts.push(['bad',c.pendingBankCount+" بند كشف بلا مقابل بالدفتر بقيمة "+fmt(c.pendingBankAbs)+" ج — انشئ القيد الناقص من الاستثناءات او راجع المطابقة."]);
+  if(c.pendingBankCount>0)alerts.push(['bad',c.pendingBankCount+" بند كشف بلا مقابل بالدفتر بقيمة "+fmt(c.pendingBankAbs)+" ج — أنشئ القيد غير المسجل في الدفتر من البنود غير المطابقة أو راجع المطابقة."]);
   if(d.followup>0)alerts.push(['',d.followup+" بند بحالة يحتاج متابعة، و"+d.pendingReview+" بند قيد المراجعة."]);
-  if(state.lockedMonths.length)alerts.push(['ok',"شهور مقفلة: "+state.lockedMonths.join("، ")+"."]);
+  if(state.lockedMonths.length)alerts.push(['ok',"شهور مقفلة: "+state.lockedMonths.map(fmtMonth).join("، ")+"."]);
   $("alerts").innerHTML=alerts.map(a=>'<li class="'+a[0]+'">'+a[1]+'</li>').join("");
   $("checks").innerHTML=c.checks.map(ch=>{
     const ok=Math.abs(ch.value)<0.005;
-    return '<div class="check"><span>'+(ok?"ناجح":"راجع")+" — "+esc(ch.label)+'</span><b class="'+(ok?"plus":"neg")+'">'+fmt(ch.value)+'</b></div>';
+    return '<div class="check"><span>'+(ok?"يساوي صفرا":"لا يساوي صفرا")+" — "+esc(ch.label)+'</span><b class="'+(ok?"plus":"neg")+'">'+fmt(ch.value)+'</b></div>';
   }).join("");
   renderExceptions(d);
   renderV3();
   renderTable($("tblBank"),list.filter(e=>e.side==="bank"),"bank");
   renderTable($("tblBook"),list.filter(e=>e.side==="book"),"book");
   $("lockedList").textContent=state.lockedMonths.length
-    ?"الشهور المقفلة: "+state.lockedMonths.join("، "):"لا شهور مقفلة حاليا.";
+    ?"الشهور المقفلة: "+state.lockedMonths.map(fmtMonth).join("، "):"لا شهور مقفلة حاليا.";
   if(document.activeElement&&document.activeElement.form!==$("settingsForm")){
     $("sAsOf").value=s.asOf;$("sWindow").value=s.windowDays;$("sOpenBank").value=s.openingBank;
     $("sOpenBook").value=s.openingBook;$("sStmt").value=s.statementBalance;$("sBook").value=s.bookBalance;$("sTolerance").value=s.tolerance;
@@ -1279,33 +1383,33 @@ function render(){
 function renderExceptions(d){
   const s=state.settings;
   const diagBox=(label,value,sub)=>'<div class="d">'+esc(label)+'<b>'+esc(value)+'</b>'+esc(sub||"")+'</div>';
-  let diagHtml=diagBox("تقرير تشخيص الفروق — الفرق",fmt(d.diff)+" ج",
-      d.checksOk?"الفحوصات الصفرية كلها سليمة":"يوجد فحص صفري يحتاج مراجعة")
-    +diagBox("استثناءات",d.exceptions+" بندا","قيمتها المطلقة "+fmt(d.exceptionsAbs)+" ج")
+  let diagHtml=diagBox("تقرير تشخيص فرق التسوية — الفرق",fmt(d.diff)+" ج",
+      d.checksOk?"فحوصات الفرق الصفري كلها تساوي صفرا":"يوجد فحص فرق صفري لا يساوي صفرا ويحتاج إلى مراجعة")
+    +diagBox("عدد البنود غير المطابقة",d.exceptions+" بند","قيمتها من دون إشارة "+fmt(d.exceptionsAbs)+" ج")
     +diagBox("حالة المراجعة",d.review.pending+" قيد المراجعة",
       d.review.reviewed+" تمت · "+d.review.followup+" يحتاج متابعة");
   Object.keys(EX_CLASSES).forEach(k=>{
     const b=d.byClass[k];
-    if(b.count)diagHtml+=diagBox(EX_CLASSES[k],b.count+" بندا","مطلقة "+fmt(b.abs)+" ج · صافي "+fmt(b.signed)+" ج");
+    if(b.count)diagHtml+=diagBox(EX_CLASSES[k],b.count+" بند","مطلقة "+fmt(b.abs)+" ج · صافي "+fmt(b.signed)+" ج");
   });
   $("diag").innerHTML=diagHtml;
   const ex=exceptionsList(state.entries,s.asOf);
   const head="<thead><tr><th>التصنيف</th><th>الطرف</th><th>التاريخ والعمر</th><th>المرجع</th>"+
-    "<th>البيان</th><th>المبلغ</th><th>حالة المراجعة</th><th>اجراء</th></tr></thead>";
+    "<th>البيان</th><th>المبلغ</th><th>حالة المراجعة</th><th>إجراء</th></tr></thead>";
   if(!ex.length){
-    $("tblExceptions").innerHTML=head+'<tbody><tr><td colspan="8" class="wrapcell">لا استثناءات: كل البنود مطابقة او لا بنود بعد.</td></tr></tbody>';
+    $("tblExceptions").innerHTML=head+'<tbody><tr><td colspan="8" class="wrapcell">لا بنود غير مطابقة: كل البنود مطابقة أو لا بنود بعد.</td></tr></tbody>';
   }else{
     $("tblExceptions").innerHTML=head+"<tbody>"+ex.map(e=>{
-      const clsSel='<select data-class="'+esc(e.id)+'" aria-label="تصنيف استثناء '+esc(e.ref)+'">'
+      const clsSel='<select data-class="'+esc(e.id)+'" aria-label="تصنيف بند غير مطابق '+esc(e.ref)+'">'
         +Object.keys(EX_CLASSES).map(k=>'<option value="'+k+'"'+(e.exClass===k?" selected":"")+'>'+EX_CLASSES[k]+'</option>').join("")
         +'</select>';
       let action="بند توقيت — يتابع حتى يظهر بالكشف";
       if(e.side==="bank"&&e.type==="error")action="خاطب البنك لعكس الخطأ";
-      else if(e.side==="bank"){action='<button type="button" class="small" data-act="create" data-id="'+esc(e.id)+'">انشاء قيد دفتر ناقص</button>';
+      else if(e.side==="bank"){action='<button type="button" class="small" data-act="create" data-id="'+esc(e.id)+'">إنشاء قيد غير مسجل في الدفتر</button>';
         if(e.type!=="error"&&Math.abs(e.amount)<=(Number(state.settings.tolerance)||0))
           action+=' <button type="button" class="small ghost" data-act="propose" data-id="'+esc(e.id)+'">اقتراح تسوية</button>';}
       return '<tr class="'+(e.age>30?"stale":"")+'"><td>'+clsSel+'</td><td>'
-        +(e.side==="bank"?"كشف":"دفتر")+'</td><td>'+esc(e.date)+'<br>'+e.age+' يوما · '+esc(bucketOf(e.age).label)
+        +(e.side==="bank"?"كشف البنك":"دفتر النقدية")+'</td><td>'+esc(fmtDate(e.date))+'<br>'+e.age+' يوم · '+esc(bucketOf(e.age).label)
         +'</td><td><b>'+esc(e.ref)+'</b></td><td class="wrapcell">'+esc(e.desc)
         +'</td><td class="num '+(e.amount>=0?"plus":"neg")+'">'+fmt(e.amount)
         +'</td><td>'+reviewSelect(e)+'</td><td>'+action+'</td></tr>';
@@ -1313,8 +1417,8 @@ function renderExceptions(d){
   }
   const sug=scoredSuggestions(state.entries,state.lockedMonths,state.settings.windowDays);
   $("suggestions").innerHTML=sug.length
-    ?'<div class="table-wrap"><table><thead><tr><th>بند الكشف</th><th>بند الدفتر</th><th>المبلغ</th><th>الدرجة</th><th>الاسباب</th><th>اعتماد</th></tr></thead><tbody>'
-      +sug.map(pr=>'<tr><td>'+esc(pr.bankRef)+' · '+esc(pr.bankDate)+'</td><td>'+esc(pr.bookRef)+' · '+esc(pr.bookDate)
+    ?'<div class="table-wrap"><table><thead><tr><th>بند الكشف</th><th>بند الدفتر</th><th>المبلغ</th><th>الدرجة</th><th>الأسباب</th><th>اعتماد</th></tr></thead><tbody>'
+      +sug.map(pr=>'<tr><td>'+esc(pr.bankRef)+' · '+esc(fmtDate(pr.bankDate))+'</td><td>'+esc(pr.bookRef)+' · '+esc(fmtDate(pr.bookDate))
         +'</td><td class="num">'+fmt(pr.amount)+'</td><td class="score">'+pr.score+'/100</td><td class="wrapcell">'+esc(pr.reasons.join("، "))
         +'</td><td><button type="button" class="small ghost" data-act="suggest" data-bank="'+esc(pr.bankId)+'" data-book="'+esc(pr.bookId)+'">اعتماد المطابقة</button></td></tr>').join("")
       +'</tbody></table></div>'
@@ -1327,11 +1431,11 @@ function renderV3(){
   const fhead="<thead><tr><th>المستوى</th><th>التصنيف</th><th>المرجع</th><th>المبلغ</th><th>العمر</th><th>المسؤول</th><th>موعد المتابعة</th></tr></thead>";
   $("tblFollow").innerHTML=fhead+"<tbody>"+(fol.length?fol.map(f=>
     '<tr class="'+(f.rank>=2?"stale":"")+'"><td><span class="pill '+(f.rank>=3?"bad":f.rank>=1?"no":"info")+'">'+esc(f.level)+'</span></td>'
-    +'<td>'+esc(EX_CLASSES[f.exClass])+'</td><td><b>'+esc(f.ref)+'</b><br>'+esc(f.date)+'</td>'
-    +'<td class="num">'+fmt(f.amount)+'</td><td>'+f.age+' يوما</td>'
+    +'<td>'+esc(EX_CLASSES[f.exClass])+'</td><td><b>'+esc(f.ref)+'</b><br>'+esc(fmtDate(f.date))+'</td>'
+    +'<td class="num">'+fmt(f.amount)+'</td><td>'+f.age+' يوم</td>'
     +'<td><input type="text" data-owner="'+esc(f.id)+'" value="'+esc(f.owner||"")+'" placeholder="اسم المسؤول" aria-label="مسؤول متابعة '+esc(f.ref)+'"></td>'
     +'<td><input type="date" data-due="'+esc(f.id)+'" value="'+esc(f.dueDate||"")+'" aria-label="موعد متابعة '+esc(f.ref)+'"></td></tr>').join("")
-    :'<tr><td colspan="7" class="wrapcell">لا بنود معلقة للمتابعة.</td></tr>')+"</tbody>";
+    :'<tr><td colspan="7" class="wrapcell">لا بنود غير مطابقة للمتابعة.</td></tr>')+"</tbody>";
   $("rulesList").innerHTML=state.rules.length
     ?'<div class="table-wrap"><table><thead><tr><th>الكلمة</th><th>التصنيف</th><th>حذف</th></tr></thead><tbody>'
       +state.rules.map(r=>'<tr><td>'+esc(r.keyword)+'</td><td>'+esc(TYPES[r.type]||r.type)
@@ -1339,7 +1443,7 @@ function renderV3(){
       +'</tbody></table></div>'
     :'<p class="note">لا قواعد تصنيف.</p>';
   $("proposalsList").innerHTML=state.proposals.length
-    ?'<div class="table-wrap"><table><thead><tr><th>المقترح</th><th>المبلغ</th><th>المعد</th><th>الحالة</th><th>قرار شخص اخر</th></tr></thead><tbody>'
+    ?'<div class="table-wrap"><table><thead><tr><th>الاقتراح</th><th>المبلغ</th><th>من أعده</th><th>الحالة</th><th>قرار شخص آخر</th></tr></thead><tbody>'
       +state.proposals.map(x=>'<tr><td>'+esc(x.id)+' · '+esc(x.ref)+(x.reason?'<br>'+esc(x.reason):"")
       +'</td><td class="num">'+fmt(x.amount)+'</td><td>'+esc(x.preparer)+'</td><td>'
       +({pending:"معلق",approved:"موافق عليه",rejected:"مرفوض"}[x.status]||x.status)
@@ -1349,24 +1453,24 @@ function renderV3(){
          +'<button type="button" class="small coral" data-act="rejectprop" data-id="'+esc(x.id)+'">رفض</button></span>'
         :"—")+'</td></tr>').join("")
       +'</tbody></table></div>'
-    :'<p class="note">لا مقترحات تسوية بعد. حد السماح الحالي '+fmt(s.tolerance)+' ج.</p>';
+    :'<p class="note">لا طلبات تسوية بنود صغيرة بعد. الحد المسموح به الحالي '+fmt(s.tolerance)+' ج.</p>';
   const proof=periodProof(state);
   const prow=(label,x)=>'<tr><td>'+label+'</td><td>'+fmt(x.opening)+'</td><td>'+fmt(x.inflow)
     +'</td><td>'+fmt(x.outflow)+'</td><td>'+fmt(x.computed)+'</td><td>'+fmt(x.closing)
     +'</td><td class="'+(Math.abs(x.diff)<0.005?"plus":"neg")+'">'+fmt(x.diff)+'</td></tr>';
-  $("periodProof").innerHTML='<div class="table-wrap"><table><thead><tr><th>الطرف</th><th>افتتاحي</th><th>وارد</th><th>صادر</th><th>ختامي محسوب</th><th>ختامي مذكور</th><th>الفرق</th></tr></thead><tbody>'
+  $("periodProof").innerHTML='<div class="table-wrap"><table><thead><tr><th>الطرف</th><th>افتتاحي</th><th>وارد</th><th>صادر</th><th>ختامي محسوب من الحركات</th><th>ختامي مسجل في الإعدادات</th><th>الفرق</th></tr></thead><tbody>'
     +prow("كشف البنك",proof.bank)+prow("دفتر النقدية",proof.book)+'</tbody></table></div>';
   $("signHistory").innerHTML=state.signoffs.length
-    ?'<div class="table-wrap"><table><thead><tr><th>الفترة</th><th>المعد</th><th>المراجع</th><th>التاريخ</th><th>المعدل</th><th>استثناءات</th><th>البصمة</th></tr></thead><tbody>'
-      +state.signoffs.map(x=>'<tr><td>'+esc(x.period)+'</td><td>'+esc(x.preparer)+'</td><td>'+esc(x.reviewer)
-      +'</td><td>'+esc(x.date)+'</td><td class="num">'+fmt(x.adjBank)+'</td><td>'+x.exceptions
+    ?'<div class="table-wrap"><table><thead><tr><th>الفترة</th><th>من أعده</th><th>المراجع</th><th>التاريخ</th><th>الرصيد المعدل</th><th>بنود غير مطابقة</th><th>رمز التحقق</th></tr></thead><tbody>'
+      +state.signoffs.map(x=>'<tr><td>'+esc(fmtMonth(x.period))+'</td><td>'+esc(x.preparer)+'</td><td>'+esc(x.reviewer)
+      +'</td><td>'+esc(fmtDate(x.date))+'</td><td class="num">'+fmt(x.adjBank)+'</td><td>'+x.exceptions
       +'</td><td>'+esc(x.hash)+'</td></tr>').join("")+'</tbody></table></div>'
     :'<p class="note">لا فترات معتمدة بعد.</p>';
   if(!$("soDate").value)$("soDate").value=s.asOf;
 }
 function renderTable(tbl,list,side){
   const head="<thead><tr><th>اختيار</th><th>التاريخ</th><th>المرجع</th><th>الوصف</th><th>النوع</th>"+
-    "<th>المبلغ</th><th>العمر</th><th>الحالة</th><th>المراجعة</th><th>اجراءات</th></tr></thead>";
+    "<th>المبلغ</th><th>العمر</th><th>الحالة</th><th>المراجعة</th><th>إجراءات</th></tr></thead>";
   if(!list.length){tbl.innerHTML=head+'<tbody><tr><td colspan="10" class="wrapcell">لا بنود مطابقة للفلاتر الحالية.</td></tr></tbody>';return;}
   const asOf=state.settings.asOf;
   tbl.innerHTML=head+"<tbody>"+list.slice().sort((a,b)=>a.date<b.date?-1:1).map(e=>{
@@ -1375,9 +1479,9 @@ function renderTable(tbl,list,side){
     const status=e.matchId?'<span class="pill ok">مطابق '+esc(e.matchId)+' · '+methodLabel(e.method)+'</span>'
       :'<span class="pill '+(stale?"bad":"no")+'">'+esc(EX_CLASSES[classifyException(e)])+' · '+bucketOf(age).label+'</span>';
     const un=e.matchId?'<button type="button" class="small ghost" data-act="unmatch" data-id="'+esc(e.matchId)+'">فك المطابقة</button>':"";
-    return '<tr class="'+(e.matchId?"matched":stale?"stale":"")+'"><td>'+sel+'</td><td>'+esc(e.date)+
+    return '<tr class="'+(e.matchId?"matched":stale?"stale":"")+'"><td>'+sel+'</td><td>'+esc(fmtDate(e.date))+
       '</td><td><b>'+esc(e.ref)+'</b></td><td class="wrapcell">'+esc(e.desc)+'</td><td>'+esc(TYPES[e.type]||e.type)+
-      '</td><td class="num '+(e.amount>=0?"plus":"neg")+'">'+fmt(e.amount)+'</td><td>'+age+' يوما</td><td>'+status+
+      '</td><td class="num '+(e.amount>=0?"plus":"neg")+'">'+fmt(e.amount)+'</td><td>'+age+' يوم</td><td>'+status+
       '</td><td>'+reviewSelect(e)+'</td><td><span class="rowbtns">'+un+
       '<button type="button" class="small ghost" data-act="edit" data-id="'+esc(e.id)+'">تعديل</button>'+
       '<button type="button" class="small coral" data-act="del" data-id="'+esc(e.id)+'">حذف</button></span></td></tr>';
@@ -1401,11 +1505,11 @@ $("fReset").addEventListener("click",()=>{
 $("btnAuto").addEventListener("click",()=>{
   const r=autoMatch(state.entries,Number(state.settings.windowDays)||0,state.lockedMonths);
   state.entries=r.entries;
-  if(r.total)audit(state,"مطابقة آلية",r.total+" زوجا");
+  if(r.total)audit(state,"مطابقة آلية",r.total+" زوج");
   save();render();
-  let t=r.total?("تمت مطابقة "+r.total+" زوجا بالاولوية: "+r.byRef+" بالمرجع، "+r.byWindow+" بالمبلغ داخل نافذة "+state.settings.windowDays+" ايام.")
-    :"لا ازواج جديدة للمطابقة الآلية. راجع الاستثناءات واقتراحات المبلغ للمراجعة.";
-  if(r.skippedLocked)t+=" تم تخطي "+r.skippedLocked+" بندا داخل شهر مقفل.";
+  let t=r.total?("تمت مطابقة "+r.total+" زوج حسب الأولوية: "+r.byRef+" بالمرجع، "+r.byWindow+" بالمبلغ في حدود فرق تاريخ "+state.settings.windowDays+" أيام.")
+    :"لا ازواج جديدة للمطابقة الآلية. راجع البنود غير المطابقة واقتراحات المبلغ للمراجعة.";
+  if(r.skippedLocked)t+=" تم تخطي "+r.skippedLocked+" بند داخل شهر مقفل.";
   msg(t);
 });
 $("btnManual").addEventListener("click",()=>{
@@ -1448,24 +1552,24 @@ document.addEventListener("click",ev=>{
     const r=createMissingBook(state,id);
     if(!r.ok){msg(r.error,true);return;}
     state=r.state;save();render();
-    msg("تم انشاء قيد الدفتر الناقص "+r.entry.ref+" ومطابقته "+r.matchId+" وتحديث رصيد الدفتر بنفس المبلغ.");
+    msg("تم إنشاء قيد غير مسجل في الدفتر "+r.entry.ref+" ومطابقته "+r.matchId+" وتحديث رصيد الدفتر بنفس المبلغ.");
   }
   if(act==="propose"){
-    const preparer=prompt("اسم معد مقترح التسوية:");
+    const preparer=prompt("اسم من طلب تسوية البند الصغير:");
     if(preparer==null)return;
-    const reason=prompt("سبب مقترح التسوية:")||"";
+    const reason=prompt("سبب اقتراح التسوية:")||"";
     const r=proposeWriteOff(state,id,preparer,reason);
     if(!r.ok){msg(r.error,true);return;}
     state=r.state;save();render();
-    msg("تم انشاء مقترح التسوية "+r.proposal.id+" معلقا لموافقة شخص اخر غير المعد.");
+    msg("تم إنشاء طلب تسوية البند الصغير "+r.proposal.id+" في انتظار موافقة شخص آخر غير من أعد الطلب.");
   }
   if(act==="approveprop"||act==="rejectprop"){
-    const approver=prompt(act==="approveprop"?"اسم الموافق (شخص اخر غير المعد):":"اسم الرافض (شخص اخر غير المعد):");
+    const approver=prompt(act==="approveprop"?"اسم الموافق (شخص آخر غير من أعد الطلب):":"اسم الرافض (شخص آخر غير من أعد الطلب):");
     if(approver==null)return;
     const r=decideWriteOff(state,id,approver,act==="approveprop");
     if(!r.ok){msg(r.error,true);return;}
     state=r.state;save();render();
-    msg(act==="approveprop"?"تمت الموافقة وانشاء قيد التسوية ومطابقته.":"تم رفض المقترح وتسجيل القرار.");
+    msg(act==="approveprop"?"تمت الموافقة وإنشاء قيد التسوية ومطابقته.":"تم رفض الاقتراح وتسجيل القرار.");
   }
   if(act==="delrule"){
     state.rules=state.rules.filter(r=>r.id!==id);
@@ -1500,7 +1604,7 @@ document.addEventListener("change",ev=>{
   if(guardLocked(e.date)){render();return;}
   if(rev)e.review=rev.value;else e.exClass=cls.value;
   save();render();
-  msg(rev?"تم تحديث حالة المراجعة، وهي مستقلة عن حالة المطابقة.":"تم تحديث تصنيف الاستثناء.");
+  msg(rev?"تم تحديث حالة المراجعة، وهي مستقلة عن حالة المطابقة.":"تم تحديث تصنيف البند غير المطابق.");
 });
 $("btnCancelEdit").addEventListener("click",()=>{$("entryForm").reset();$("eId").value="";
   $("formTitle").textContent="إضافة بند";$("eDate").value=state.settings.asOf;});
@@ -1526,7 +1630,7 @@ $("entryForm").addEventListener("submit",ev=>{
     const nid="E"+(Math.max(0,...state.entries.map(x=>parseInt(String(x.id).slice(1))||0))+1);
     state.entries.push(Object.assign({id:nid,matchId:"",method:"",review:"pending",exClass:""},data));
     if(state.mode==="empty")state.mode="real";
-    audit(state,"اضافة بند",data.ref);msg("تمت اضافة البند.");
+    audit(state,"إضافة بند",data.ref);msg("تمت إضافة البند.");
   }
   save();$("entryForm").reset();$("eId").value="";$("formTitle").textContent="إضافة بند";
   $("eDate").value=state.settings.asOf;render();
@@ -1539,48 +1643,48 @@ $("settingsForm").addEventListener("submit",ev=>{
     statementBalance:round2(Number($("sStmt").value)),bookBalance:round2(Number($("sBook").value)),tolerance:Math.max(0,round2(Number($("sTolerance").value)||0))};
   if(!validDate(next.asOf)){msg("تاريخ التسوية غير صالح.",true);return;}
   if(["openingBank","openingBook","statementBalance","bookBalance"].some(k=>!isFinite(next[k]))){
-    msg("الارصدة يجب ان تكون ارقاما.",true);return;}
+    msg("الأرصدة يجب أن تكون ارقاما.",true);return;}
   const old=state.settings;
   const balancesChanged=["windowDays","tolerance","openingBank","openingBook","statementBalance","bookBalance"]
     .some(k=>round2(old[k])!==round2(next[k]));
   if(balancesChanged&&isLockedMonth(state.lockedMonths,old.asOf)){
     msg(lockedMsg(old.asOf),true);return;}
-  state.settings=next;audit(state,"حفظ اعدادات",next.asOf);save();render();
-  msg("تم حفظ الاعدادات واعادة حساب التسوية.");
+  state.settings=next;audit(state,"حفظ إعدادات",next.asOf);save();render();
+  msg("تم حفظ الإعدادات وإعادة حساب التسوية.");
 });
 $("btnLock").addEventListener("click",()=>{
   const m=$("lockMonth").value;
-  if(!/^\d{4}-\d{2}$/.test(m)){msg("اختر شهرا اولا.",true);return;}
-  if(state.lockedMonths.includes(m)){msg("الشهر "+m+" مقفل بالفعل.");return;}
-  if(!confirm("قفل شهر "+m+"؟ سيمنع التعديل والاستيراد والمطابقة داخله حتى فك القفل الموثق."))return;
+  if(!/^\d{4}-\d{2}$/.test(m)){msg("اختر شهر أولا.",true);return;}
+  if(state.lockedMonths.includes(m)){msg("شهر "+fmtMonth(m)+" مقفل بالفعل.");return;}
+  if(!confirm("قفل شهر "+fmtMonth(m)+"؟ سيمنع التعديل والاستيراد والمطابقة داخله حتى فك القفل الموثق."))return;
   state.lockedMonths.push(m);state.lockedMonths.sort();
-  audit(state,"قفل شهر",m);save();render();msg("تم قفل شهر "+m+".");
+  audit(state,"قفل شهر",fmtMonth(m));save();render();msg("تم قفل شهر "+fmtMonth(m)+".");
 });
 $("btnUnlock").addEventListener("click",()=>{
   const m=$("lockMonth").value;
-  if(!/^\d{4}-\d{2}$/.test(m)){msg("اختر شهرا اولا.",true);return;}
-  if(!state.lockedMonths.includes(m)){msg("الشهر "+m+" غير مقفل.",true);return;}
-  if(!confirm("فك قفل شهر "+m+" اجراء موثق ويسجل في سجل النشاط. فكه فقط لتصحيح معلوم ثم اعد قفله. متابعة؟"))return;
+  if(!/^\d{4}-\d{2}$/.test(m)){msg("اختر شهر أولا.",true);return;}
+  if(!state.lockedMonths.includes(m)){msg("شهر "+fmtMonth(m)+" غير مقفل.",true);return;}
+  if(!confirm("فك قفل شهر "+fmtMonth(m)+" إجراء موثق ويسجل في سجل النشاط. فكه فقط لتصحيح معروف سببه ثم أعد قفله. متابعة؟"))return;
   state.lockedMonths=state.lockedMonths.filter(x=>x!==m);
-  audit(state,"فك قفل شهر موثق",m);save();render();
-  msg("تم فك قفل شهر "+m+" وتسجيل الاجراء في سجل النشاط.");
+  audit(state,"فك قفل شهر موثق",fmtMonth(m));save();render();
+  msg("تم فك قفل شهر "+fmtMonth(m)+" وتسجيل الإجراء في سجل النشاط.");
 });
 $("btnExport").addEventListener("click",()=>{
   const list=filterEntries(state.entries,filters(),state.settings.asOf);
   download(new Blob(["\ufeff"+toCsv(list)],{type:"text/csv;charset=utf-8"}),
     "bank-reconciliation.csv");
-  msg("تم تصدير "+list.length+" بندا حسب الفلاتر الحالية الى CSV.");
+  msg("تم تصدير "+list.length+" بند حسب الفلاتر الحالية إلى ملف CSV، والتواريخ فيه بصيغة يوم/شهر/سنة.");
 });
 $("btnExcel").addEventListener("click",()=>{
   download(new Blob(["\ufeff"+buildSpreadsheetML(state)],
     {type:"application/vnd.ms-excel;charset=utf-8"}),
     "bank-reconciliation-report.xls");
-  msg("تم تصدير تقرير Excel منسق محليا بلا أي مكتبة خارجية.");
+  msg("تم تصدير تقرير Excel منسق. التواريخ خلايا تاريخ حقيقية بصيغة يوم/شهر/سنة، وورقة «بيانات للاستيراد» تعيد استيراد البنود كما هي.");
 });
 $("btnBackup").addEventListener("click",()=>{
   download(new Blob([JSON.stringify(makeBackup(state),null,2)],{type:"application/json"}),
     "bank-reconciliation-backup.json");
-  msg("تم تنزيل نسخة JSON الاحتياطية.");
+  msg("تم تنزيل نسخة احتياطية JSON الاحتياطية.");
 });
 $("fileRestore").addEventListener("change",ev=>{
   const f=ev.target.files[0];if(!f)return;
@@ -1588,18 +1692,20 @@ $("fileRestore").addEventListener("change",ev=>{
     try{
       const restored=restoreBackup(JSON.parse(t));
       if(state.entries.length&&!confirm("استعادة النسخة ستستبدل البيانات الحالية. متابعة؟"))return;
-      state=restored;audit(state,"استعادة نسخة JSON",f.name);save();
+      state=restored;audit(state,"استعادة نسخة احتياطية JSON",f.name);save();
       $("eDate").value=state.settings.asOf;render();
-      msg("تمت استعادة النسخة بعد التحقق من البنود والمطابقات والاعدادات.");
+      msg("تمت استعادة النسخة بعد التحقق من البنود والمطابقات والإعدادات.");
     }catch(err){msg("فشل الاستعادة: "+err.message,true);}
     ev.target.value="";
   });
 });
 /* ===== import with column mapping ===== */
 let pendingRows=null,pendingName="",pendingPreview=null;
-const MAP_LABELS={date:"التاريخ",ref:"المرجع",desc:"البيان",amount:"المبلغ بعلامة",
-  debit:"مدين / سحب (صادر)",credit:"دائن / ايداع (وارد)",type:"النوع",
-  side:"الطرف (ان وجد)",match_id:"رقم المطابقة (ان وجد)",method:"طريقة المطابقة (ان وجد)"};
+const MAP_LABELS={date:"التاريخ (يوم/شهر/سنة)",ref:"المرجع",desc:"البيان",amount:"المبلغ بإشارته (موجب وارد / سالب صادر)",
+  debit:"مدين / سحب (صادر)",credit:"دائن / إيداع (وارد)",type:"النوع",
+  side:"الطرف (إن وجد)",match_id:"رقم المطابقة (إن وجد)",method:"طريقة المطابقة (إن وجد)",
+  review:"حالة المراجعة (إن وجدت)",exception_class:"تصنيف البند غير المطابق (إن وجد)",
+  owner:"مسؤول المتابعة (إن وجد)",due_date:"موعد المتابعة (إن وجد)"};
 function currentMapping(){
   const m={};
   MAP_FIELDS.forEach(f=>{m[f]=Number($("map_"+f).value);});
@@ -1611,7 +1717,7 @@ function showMapping(rows,name){
   const mapping=detectMapping(headers,state.mappingTemplate);
   $("importCard").hidden=false;
   $("importName").textContent="الملف: "+name+" · صفوف بيانات: "+(rows.length-1)
-    +(state.mappingTemplate?" · تم تطبيق قالب الربط المحفوظ حيث تطابقت الرؤوس.":"");
+    +(state.mappingTemplate?" · تم تطبيق طريقة الربط المحفوظة المحفوظ حيث تطابقت الرؤوس.":"");
   $("mapGrid").innerHTML=MAP_FIELDS.map(f=>
     '<div class="field"><label for="map_'+f+'">'+MAP_LABELS[f]+'</label>'
     +'<select id="map_'+f+'"><option value="-1">غير مستخدم</option>'
@@ -1630,32 +1736,32 @@ function previewImport(){
     $("btnApplyImport").disabled=true;return;
   }
   const r=pendingPreview;
-  let html="<h3>معاينة الاستيراد</h3><p>بنود صالحة: <b>"+r.accepted.length
-    +"</b> · اخطاء: <b>"+r.rejected.length+"</b> · الوضع: "
-    +(r.mode==="both"?"طرفان من عمود الطرف":"كشف بنك")+". لا يطبق شيء قبل التاكيد.</p>";
+  let html="<h3>مراجعة البيانات قبل إضافتها</h3><p>بنود صحيحة: <b>"+r.accepted.length
+    +"</b> · أخطاء: <b>"+r.rejected.length+"</b> · الوضع: "
+    +(r.mode==="both"?"بنود من الطرفين حسب عمود الطرف":"بنود كشف بنك فقط")+". لن يضاف شيء قبل أن تؤكد الإضافة.</p>";
   if(r.accepted.length)html+='<div class="table-wrap"><table><thead><tr><th>صف</th><th>الطرف</th><th>التاريخ</th><th>المرجع</th><th>البيان</th><th>النوع</th><th>المبلغ</th></tr></thead><tbody>'
-    +r.accepted.slice(0,30).map(e=>"<tr><td>"+e.sourceRow+"</td><td>"+(e.side==="bank"?"كشف":"دفتر")
-      +"</td><td>"+esc(e.date)+"</td><td>"+esc(e.ref)+'</td><td class="wrapcell">'+esc(e.desc)
+    +r.accepted.slice(0,30).map(e=>"<tr><td>"+e.sourceRow+"</td><td>"+(e.side==="bank"?"كشف البنك":"دفتر النقدية")
+      +"</td><td>"+esc(fmtDate(e.date))+"</td><td>"+esc(e.ref)+'</td><td class="wrapcell">'+esc(e.desc)
       +"</td><td>"+esc(TYPES[e.type])+'</td><td class="num">'+fmt(e.amount)+"</td></tr>").join("")
     +"</tbody></table></div>"
-    +(r.accepted.length>30?'<p class="note">تعرض اول 30 بندا في المعاينة.</p>':"");
-  if(r.warnings&&r.warnings.length)html+='<p class="note"><b>تحذيرات شبه تكرار:</b></p><ul>'
+    +(r.accepted.length>30?'<p class="note">تعرض أول 30 بند في المراجعة قبل الإضافة.</p>':"");
+  if(r.warnings&&r.warnings.length)html+='<p class="note"><b>تنبيهات عن بنود تشبه الموجود:</b></p><ul>'
     +r.warnings.map(x=>"<li>صف "+x.row+": "+esc(x.text)+"</li>").join("")+"</ul>";
-  if(r.rejected.length)html+='<p class="note"><b>اخطاء مرقمة بالصف:</b></p><ul>' 
+  if(r.rejected.length)html+='<p class="note"><b>الأخطاء مرقمة برقم الصف:</b></p><ul>' 
     +r.rejected.map(x=>"<li>صف "+x.row+": "+esc(x.errors.join("، "))+"</li>").join("")+"</ul>";
   $("importPreview").innerHTML=html;
   $("btnApplyImport").disabled=!r.accepted.length;
 }
 $("btnPreviewImport").addEventListener("click",previewImport);
 $("btnSaveTemplate").addEventListener("click",()=>{
-  if(!pendingRows){msg("استورد ملفا اولا لحفظ قالب ربطه.",true);return;}
+  if(!pendingRows){msg("استورد ملفا أولا حتى تحفظ طريقة ربط أعمدته.",true);return;}
   const headers=pendingRows[0].map(x=>String(x==null?"":x).trim());
   const m=currentMapping(),tpl={};
   MAP_FIELDS.forEach(f=>{if(m[f]>=0)tpl[f]=headers[m[f]];});
   state.mappingTemplate=tpl;
   try{localStorage.setItem(MAP_KEY,JSON.stringify(tpl));}catch(e){}
-  audit(state,"حفظ قالب ربط اعمدة",pendingName);save();
-  msg("تم حفظ قالب ربط الاعمدة في متصفحك وسيطبق تلقائيا مع نفس رؤوس الاعمدة.");
+  audit(state,"حفظ طريقة ربط الأعمدة",pendingName);save();
+  msg("تم حفظ طريقة ربط الأعمدة المحفوظة في متصفحك وسيطبق تلقائيا مع نفس عناوين الأعمدة.");
 });
 $("btnApplyImport").addEventListener("click",()=>{
   if(!pendingPreview||!pendingPreview.accepted.length)return;
@@ -1664,36 +1770,22 @@ $("btnApplyImport").addEventListener("click",()=>{
     const copy=Object.assign({},e);delete copy.sourceRow;state.entries.push(copy);
   });
   if(state.mode==="empty")state.mode="real";
-  audit(state,"استيراد كشف",pendingName+" — "+n+" بندا");
+  audit(state,"استيراد كشف",pendingName+" — "+n+" بند");
   pendingRows=null;pendingPreview=null;$("importCard").hidden=true;
   save();render();
-  msg("تم تطبيق "+n+" بندا صالحا من المعاينة. حدث رصيد كشف البنك الختامي في الاعدادات ثم شغل المطابقة الآلية.");
+  msg("تم تطبيق "+n+" بند صحيحا من المراجعة قبل الإضافة. حدث رصيد كشف البنك الختامي في الإعدادات ثم شغل المطابقة الآلية.");
 });
 $("btnCancelImport").addEventListener("click",()=>{
   pendingRows=null;pendingPreview=null;$("importCard").hidden=true;
-  msg("تم الغاء الاستيراد ولم يطبق شيء.");
+  msg("تم إلغاء الاستيراد ولم يضف شيء.");
 });
-function rowsFromSpreadsheetML(text){
-  const doc=new DOMParser().parseFromString(text,"text/xml");
-  const rows=[];
-  doc.querySelectorAll("Row").forEach(r=>{
-    const cells=[];
-    r.querySelectorAll("Cell").forEach(c=>{
-      const idx=c.getAttribute("ss:Index")||c.getAttribute("Index");
-      if(idx)while(cells.length<Number(idx)-1)cells.push("");
-      const d=c.querySelector("Data");cells.push(d?d.textContent:"");
-    });
-    if(cells.join("").trim())rows.push(cells);
-  });
-  return rows;
-}
 function unzipEntries(buf){
   const dv=new DataView(buf),bytes=new Uint8Array(buf),entries={};
   let eocd=-1;
   for(let i=buf.byteLength-22;i>=0;i--){
     if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}
   }
-  if(eocd<0)throw new Error("ملف xlsx غير صالح");
+  if(eocd<0)throw new Error("ملف Excel غير صحيح أو تالف. احفظه من Excel بصيغة xlsx ثم حاول مرة أخرى.");
   const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);
   for(let n=0;n<count;n++){
     if(dv.getUint32(off,true)!==0x02014b50)break;
@@ -1711,7 +1803,7 @@ function unzipEntries(buf){
 function inflateEntry(entry){
   if(entry.method===0)return Promise.resolve(entry.data.buffer);
   if(entry.method!==8||typeof DecompressionStream==="undefined")
-    return Promise.reject(new Error("المتصفح لا يدعم فك xlsx، استخدم CSV او xls"));
+    return Promise.reject(new Error("هذا المتصفح لا يستطيع فتح ملف xlsx. استخدم متصفحا حديثا، أو احفظ الملف بصيغة CSV ثم استورده."));
   return new Response(new Blob([entry.data]).stream()
     .pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
 }
@@ -1723,72 +1815,80 @@ function rowsFromXlsx(buf){
         return Array.prototype.map.call(doc.querySelectorAll("si"),si=>si.textContent);
       })
     :Promise.resolve([]);
-  const sheetName=Object.keys(entries)
-    .filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0];
-  if(!sheetName)throw new Error("لا شيت داخل ملف xlsx");
-  return Promise.all([sharedP,inflateEntry(entries[sheetName])]).then(parts=>{
-    const shared=parts[0];
-    const doc=new DOMParser().parseFromString(new TextDecoder().decode(parts[1]),"text/xml");
-    const rows=[];
-    doc.querySelectorAll("row").forEach(r=>{
-      const cells=[];
-      r.querySelectorAll("c").forEach(c=>{
-        const ref=c.getAttribute("r")||"";let col=0;
-        for(let i=0;i<ref.length&&/[A-Z]/.test(ref[i]);i++)col=col*26+(ref.charCodeAt(i)-64);
-        const v=c.querySelector("v"),is=c.querySelector("is");let val="";
-        if(c.getAttribute("t")==="s"&&v)val=shared[parseInt(v.textContent,10)]||"";
-        else if(is)val=is.textContent;else if(v)val=v.textContent;
-        cells[col-1]=val;
+  const names=Object.keys(entries)
+    .filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort();
+  if(!names.length)throw new Error("لا توجد ورقة داخل ملف Excel. تأكد أن الملف بصيغة xlsx صحيحة.");
+  return Promise.all(names.map(n=>Promise.all([sharedP,inflateEntry(entries[n])]))).then(all=>{
+    const sheets=all.map((parts,si)=>{
+      const shared=parts[0];
+      const doc=new DOMParser().parseFromString(new TextDecoder().decode(parts[1]),"text/xml");
+      const rows=[];
+      doc.querySelectorAll("row").forEach(r=>{
+        const cells=[];
+        r.querySelectorAll("c").forEach(c=>{
+          const ref=c.getAttribute("r")||"";let col=0;
+          for(let i=0;i<ref.length&&/[A-Z]/.test(ref[i]);i++)col=col*26+(ref.charCodeAt(i)-64);
+          const v=c.querySelector("v"),is=c.querySelector("is");let val="";
+          if(c.getAttribute("t")==="s"&&v)val=shared[parseInt(v.textContent,10)]||"";
+          else if(is)val=is.textContent;else if(v)val=v.textContent;
+          cells[col-1]=val;
+        });
+        for(let j=0;j<cells.length;j++)if(cells[j]==null)cells[j]="";
+        if(cells.join("").trim())rows.push(cells);
       });
-      for(let j=0;j<cells.length;j++)if(cells[j]==null)cells[j]="";
-      if(cells.join("").trim())rows.push(cells);
+      return {name:"sheet"+(si+1),rows:rows};
     });
-    return rows;
+    return pickImportRows(sheets);
   });
 }
 $("fileImport").addEventListener("change",ev=>{
   const f=ev.target.files[0];if(!f)return;
   const done=rows=>{
     try{
-      if(!rows||rows.length<2)throw new Error("الملف لا يحتوي صف عناوين وصفوف بيانات");
+      if(!rows||rows.length<2)throw new Error("الملف لا يحتوي على صف عناوين وصفوف بيانات. تأكد أن أول صف فيه عناوين الأعمدة.");
       showMapping(rows,f.name);
     }catch(err){msg("تعذر الاستيراد: "+err.message,true);}
     ev.target.value="";
   };
   const fail=err=>{msg("تعذر قراءة الملف: "+err.message,true);ev.target.value="";};
-  if(/\.xlsx$/i.test(f.name))f.arrayBuffer().then(rowsFromXlsx).then(done).catch(fail);
-  else f.text().then(t=>{
-    if(/<\?xml|<Workbook/i.test(t.slice(0,500)))done(rowsFromSpreadsheetML(t));
-    else done(parseCsvRows(t));
-  }).catch(fail);
+  f.arrayBuffer().then(buf=>{
+    const b=new Uint8Array(buf.slice(0,8));
+    const isZip=b[0]===0x50&&b[1]===0x4B;
+    const isOle=b[0]===0xD0&&b[1]===0xCF&&b[2]===0x11&&b[3]===0xE0;
+    if(isOle)throw new Error("هذا ملف Excel قديم بصيغة xls لا يستطيع التطبيق قراءته. افتحه في Excel واحفظه بصيغة xlsx أو CSV، ثم استورده.");
+    if(isZip)return rowsFromXlsx(buf);
+    const text=new TextDecoder("utf-8").decode(buf);
+    if(/<\?xml|<Workbook/i.test(text.slice(0,1000)))return rowsFromSpreadsheetML(text);
+    return parseCsvRows(text);
+  }).then(done).catch(fail);
 });
 $("btnBulk").addEventListener("click",()=>{
   const th=Number($("bulkThreshold").value)||80;
   const r=acceptSuggestions(state,th);
   if(!r.ok){msg(r.error,true);return;}
   state=r.state;save();render();
-  msg(r.count?("تم قبول "+r.count+" اقتراحا عند درجة "+r.threshold+" او فوقها.")
-    :"لا اقتراحات عند هذا الحد. اخفض الحد او اعتمد يدويا بعد المراجعة.");
+  msg(r.count?("تم قبول "+r.count+" اقتراح عند درجة "+r.threshold+" أو فوقها.")
+    :"لا اقتراحات عند هذا الحد. اخفض الحد أو اعتمد يدويا بعد المراجعة.");
 });
 $("ruleForm").addEventListener("submit",ev=>{
   ev.preventDefault();
   const r=addRule(state,$("rKeyword").value,$("rType").value);
   if(!r.ok){msg(r.error,true);return;}
-  state=r.state;save();$("rKeyword").value="";render();msg("تمت اضافة قاعدة التصنيف.");
+  state=r.state;save();$("rKeyword").value="";render();msg("تمت إضافة قاعدة التصنيف.");
 });
 $("btnApplyRules").addEventListener("click",()=>{
   const r=applyRules(state);
   if(!r.ok){msg(r.error,true);return;}
   state=r.state;save();render();
   msg(r.changed?("صنفت القواعد "+r.changed+" بند كشف غير مطابق. راجع التصنيف قبل الاعتماد.")
-    :"لم تغير القواعد اي بند.");
+    :"لم تغير القواعد أي بند.");
 });
 $("signForm").addEventListener("submit",ev=>{
   ev.preventDefault();
   const r=signOff(state,$("soPreparer").value,$("soReviewer").value,$("soDate").value,$("soLock").value==="yes");
   if(!r.ok){msg(r.error,true);return;}
   state=r.state;save();render();
-  msg("تم اعتماد فترة "+r.snapshot.period+" وحفظ لقطتها ببصمة "+r.snapshot.hash+".");
+  msg("تم اعتماد فترة "+fmtMonth(r.snapshot.period)+" وحفظ أرقامها ورمز تحققها "+r.snapshot.hash+".");
 });
 $("btnTheme").addEventListener("click",()=>{
   const dark=document.documentElement.getAttribute("data-theme")==="dark";
@@ -1805,20 +1905,20 @@ try{
 $("btnPrint").addEventListener("click",()=>window.print());
 $("btnRestore").addEventListener("click",()=>{
   if(state.entries.length&&state.mode!=="sample"
-    &&!confirm("تحميل SAMPLE سيستبدل بياناتك الحالية في هذا المتصفح. خذ نسخة JSON اولا ان احتجتها. متابعة؟"))return;
+    &&!confirm("استخدام بيانات SAMPLE التجريبية سيستبدل بياناتك الحالية في هذا المتصفح. احفظ نسخة احتياطية JSON أولا إن احتجتها. متابعة؟"))return;
   const tpl=state.mappingTemplate;
   state=seedData();state.mappingTemplate=tpl;
   save();$("eDate").value=state.settings.asOf;render();
-  msg("تم تحميل SAMPLE الاختيارية الموسومة. امسحها بكتابة مسح قبل ادخال بياناتك الفعلية.");
+  msg("تم استخدام بيانات SAMPLE التجريبية الاختيارية الموسومة. امسحها بكتابة مسح قبل إدخال بياناتك الفعلية.");
 });
 $("btnClear").addEventListener("click",()=>{
-  if(!confirm("مسح كل البنود والارصدة والشهور المقفلة والبدء فارغا؟ خذ نسخة JSON اولا ان احتجتها."))return;
-  const typed=prompt("للتاكيد الثاني اكتب كلمة مسح بالضبط:");
-  if(typed!=="مسح"){msg("الغي المسح لان كلمة التاكيد غير صحيحة.",true);return;}
+  if(!confirm("مسح كل البنود والأرصدة والشهور المقفلة والبدء من دون بيانات؟ احفظ نسخة احتياطية JSON أولا إن احتجتها."))return;
+  const typed=prompt("للتأكيد الثاني اكتب كلمة مسح بالضبط:");
+  if(typed!=="مسح"){msg("تم إلغاء المسح لأن كلمة التأكيد غير صحيحة.",true);return;}
   const tpl=state.mappingTemplate;
   state=emptyState();state.mappingTemplate=tpl;
   save();$("eDate").value=state.settings.asOf;render();
-  msg("تم مسح كل البيانات. البداية فارغة، وقالب ربط الاعمدة محفوظ كما هو.");
+  msg("تم مسح كل البيانات. البداية من دون بيانات، وطريقة ربط الأعمدة المحفوظة محفوظ كما هو.");
 });
 $("eDate").value=state.settings.asOf;
 render();
