@@ -55,9 +55,15 @@ check("RTL Arabic app", 'lang="ar" dir="rtl"' in html)
 check("localStorage + SAMPLE + wipe type word",
       "localStorage" in html and "btnRestore" in html and "btnClear" in html
       and 'typed!=="مسح"' in html and "emptyState()" in html)
-check("v3 note in app and README",
-      "v3" in html and "28/12/2026" in html and "28/12/2026" in readme
-      and "VaultRecon v3" in readme)
+check("v4 note in app and README",
+      "v4" in html and "31/12/2026" in html and "31/12/2026" in readme
+      and "VaultRecon v4" in readme)
+check("v4 features UI present",
+      all(x in html for x in ["groupSuggestions", "acceptGroup", "unmatchGroup",
+      "listGroups", "statementProof", "diagnoseDifference", "staleOutstanding",
+      "setStaleDecision", "STALE_DECISIONS", "stmtOpening", "tblStale",
+      "groupSuggestions", "fmtSigned", "signed-plus", "Group Matching",
+      "Statement Proof"]))
 check("v3 features UI present",
       all(x in html for x in ["scoredSuggestions", "acceptSuggestions",
       "followUpList", "signOff", "proposeWriteOff", "decideWriteOff",
@@ -102,8 +108,8 @@ check("live homepage linked, no placeholder wording",
 check("preview is labelled illustration with seed values",
       "ليس لقطة شاشة" in preview and "not a screenshot" in preview
       and "186,600" in preview and "SAMPLE" in preview)
-check("README Arabic + English + v3 + honest scope",
-      "English summary" in readme and "VaultRecon v3" in readme
+check("README Arabic + English + v4 + honest scope",
+      "English summary" in readme and "VaultRecon v4" in readme
       and "SAMPLE" in readme and "ذكاء اصطناعي" in readme)
 
 forbidden = [r"\bPOS\b", r"\bOdoo\b", r"\bSAP\b", r"QuickBooks", r"\bXero\b",
@@ -221,7 +227,7 @@ assert("empty start no entries zero balances",
 const legacy={settings:s.settings,entries:s.entries.map(e=>{const x=Object.assign({},e);delete x.review;delete x.exClass;return x;})};
 const migrated=migrateState(JSON.parse(JSON.stringify(legacy)));
 assert("migration preserves 26 entries + adds review",
-  migrated.entries.length===26&&migrated.version===3
+  migrated.entries.length===26&&migrated.version===4
   &&migrated.entries.every(e=>REVIEW[e.review]));
 assert("sample mode labelled", s.mode==="sample");
 const ex=exceptionsList(s.entries,s.settings.asOf);
@@ -309,8 +315,8 @@ assert("backup broken match pair rejected",threw2);
 // local excel export
 const sheets=exportSheets(s);
 const xml=buildSpreadsheetML(s);
-assert("excel export 10 sheets local xml incl import sheet",
-  sheets.length===10&&xml.includes("بيانات للاستيراد")&&xml.includes("186600")
+assert("excel export 12 sheets local xml incl import sheet",
+  sheets.length===12&&xml.includes("بيانات للاستيراد")&&xml.includes("186600")
   &&xml.includes("Worksheet")&&xml.includes('ss:Type="DateTime"')
   &&xml.includes("dd/mm/yyyy")&&xml.includes('ss:Type="Number"'));
 assert("export sheets exceptions rows 10+head",
@@ -389,10 +395,121 @@ delete v2state.rules;delete v2state.settings.tolerance;
 v2state.entries.forEach(e=>{delete e.owner;delete e.dueDate;});
 const mig3=migrateState(JSON.parse(JSON.stringify(v2state)));
 assert("v3 migration from v2 preserves 26 + defaults",
-  mig3.version===3&&mig3.entries.length===26&&mig3.settings.tolerance===500
+  mig3.version===4&&mig3.entries.length===26&&mig3.settings.tolerance===500
   &&mig3.rules.length===5);
 assert("v3 restore accepts v2 backup",
   restoreBackup({app:"bank-reconciliation-control",version:2,state:v2state}).entries.length===26);
+
+// ---- v4 group matching / statement proof / stale decisions ----
+const E4=(id,side,date,ref,amount)=>({id:id,side:side,date:date,ref:ref,desc:ref+" SAMPLE",
+  type:amount>0?"receipt":"payment",amount:amount,matchId:"",method:"",review:"pending",
+  exClass:"",owner:"",dueDate:"",groupId:"",staleDecision:""});
+const gst=emptyState("2026-12-31");gst.settings.windowDays=5;
+gst.entries=[E4("E1","bank","2026-12-20","B1",10000),E4("E2","book","2026-12-21","K1",6000),
+  E4("E3","book","2026-12-24","K2",4000),E4("E4","book","2026-12-21","K3",-1000)];
+const gsug=groupSuggestions(gst.entries,[],5);
+assert("v4 unique one-to-many group suggested exact",
+  gsug.suggestions.length===1&&gsug.suggestions[0].anchorRef==="B1"
+  &&gsug.suggestions[0].legCount===2&&gsug.suggestions[0].total===10000
+  &&gsug.ambiguous.length===0);
+const gacc=acceptGroup(gst,"E1",["E2","E3"]);
+assert("v4 accept group one group id all legs matched",
+  gacc.ok&&gacc.groupId==="G1"
+  &&gacc.state.entries.filter(e=>e.groupId==="G1").length===3
+  &&listGroups(gacc.state.entries)[0].diff===0
+  &&compute(gacc.state.entries,gacc.state.settings).checks[4].value===0);
+const gun=unmatchGroup(gacc.state,"G1");
+assert("v4 unmatch group frees all legs",
+  gun.ok&&gun.freed===3&&gun.state.entries.every(e=>!e.matchId&&!e.groupId));
+assert("v4 group exact sum no tolerance refused",
+  !acceptGroup(gst,"E1",["E2","E4"]).ok);
+const gstSign=emptyState("2026-12-31");
+gstSign.entries=[E4("E1","bank","2026-12-20","B1",5000),E4("E2","book","2026-12-20","K1",7000),
+  E4("E3","book","2026-12-20","K2",-2000)];
+assert("v4 group same sign required, netting refused",
+  groupSuggestions(gstSign.entries,[],5).suggestions.length===0
+  &&!acceptGroup(gstSign,"E1",["E2","E3"]).ok);
+const gstWin=emptyState("2026-12-31");
+gstWin.entries=[E4("E1","bank","2026-12-20","B1",10000),E4("E2","book","2026-12-21","K1",6000),
+  E4("E3","book","2026-12-29","K2",4000)];
+assert("v4 group leg outside date window not suggested",
+  groupSuggestions(gstWin.entries,[],5).suggestions.length===0
+  &&groupSuggestions(gstWin.entries,[],10).suggestions.length===1);
+const gstAmb=emptyState("2026-12-31");
+gstAmb.entries=[E4("E1","bank","2026-12-20","B1",10000),E4("E2","book","2026-12-21","K1",6000),
+  E4("E3","book","2026-12-21","K2",4000),E4("E4","book","2026-12-21","K3",5000),
+  E4("E5","book","2026-12-21","K4",5000)];
+const gamb=groupSuggestions(gstAmb.entries,[],5);
+assert("v4 ambiguous group refused with note, not suggested",
+  gamb.suggestions.filter(x=>x.anchorRef==="B1").length===0
+  &&gamb.ambiguous.length===1&&gamb.ambiguous[0].note.includes("تركيبتان"));
+const gstMany=emptyState("2026-12-31");
+gstMany.entries=[E4("E1","book","2026-12-20","K1",-9000),E4("E2","bank","2026-12-19","B1",-5000),
+  E4("E3","bank","2026-12-21","B2",-4000)];
+assert("v4 many-to-one group suggested",
+  groupSuggestions(gstMany.entries,[],5).suggestions.some(x=>x.anchorRef==="K1"&&x.legCount===2));
+assert("v4 group locked month respected",
+  groupSuggestions(gst.entries,["2026-12"],5).suggestions.length===0
+  &&!acceptGroup(Object.assign({},gst,{lockedMonths:["2026-12"]}),"E1",["E2","E3"]).ok
+  &&!unmatchGroup(Object.assign({},gacc.state,{lockedMonths:["2026-12"]}),"G1").ok);
+assert("v4 group only unmatched lines",
+  groupSuggestions(gacc.state.entries,[],5).suggestions.length===0);
+// statement proof + diagnosis
+const proof4=statementProof(s);
+assert("v4 statement proof SAMPLE zero credits debits",
+  proof4.diff===0&&proof4.credits===118525&&proof4.debits===78900
+  &&proof4.opening===147375&&proof4.hints.length===0);
+const proofBad=JSON.parse(JSON.stringify(s));
+proofBad.settings.statementOpening=146925;
+const pb=statementProof(proofBad);
+assert("v4 statement proof nonzero diagnosed equals line + div9",
+  pb.diff===-450&&pb.hints.some(x=>x.code==="equals_line")
+  &&pb.hints.some(x=>x.code==="divisible_by_9"));
+assert("v4 diagnosis double book line",
+  diagnoseDifference(900,[E4("E9","book","2026-12-01","K9",450)])
+    .some(x=>x.code==="double_book_line"));
+assert("v4 diagnosis zero diff no hints",
+  diagnoseDifference(0,s.entries).length===0);
+// stale >180 decision
+const staleSt=emptyState("2026-12-31");
+staleSt.entries=[E4("E1","book","2026-06-01","OLD-1",-4900),
+  E4("E2","book","2026-12-20","NEW-1",-100)];
+assert("v4 stale over 180 listed only",
+  staleOutstanding(staleSt.entries,"2026-12-31").length===1
+  &&staleOutstanding(staleSt.entries,"2026-12-31")[0].age>180);
+const sdec=setStaleDecision(staleSt,"E1","reissue");
+assert("v4 stale decision persisted no journal",
+  sdec.ok&&sdec.state.entries[0].staleDecision==="reissue"
+  &&sdec.state.entries.length===2&&!sdec.state.entries[0].matchId);
+assert("v4 stale decision refused for young or unknown",
+  !setStaleDecision(staleSt,"E2","reissue").ok
+  &&!setStaleDecision(staleSt,"E1","bogus").ok);
+// migration + backup v4 accepts v3, group backup round-trip
+const v3state=JSON.parse(JSON.stringify(s));v3state.version=3;
+delete v3state.settings.statementOpening;
+v3state.entries.forEach(e=>{delete e.groupId;delete e.staleDecision;});
+const mig4=migrateState(JSON.parse(JSON.stringify(v3state)));
+assert("v4 migration from v3 preserves 26 + defaults",
+  mig4.version===4&&mig4.entries.length===26
+  &&mig4.settings.statementOpening===null
+  &&mig4.entries.every(e=>e.groupId===""&&e.staleDecision===""));
+assert("v4 backup version 4 accepts v3 backup",
+  makeBackup(s).version===4
+  &&restoreBackup({app:"bank-reconciliation-control",version:3,state:v3state}).entries.length===26);
+const gstate=JSON.parse(JSON.stringify(gacc.state));
+gstate.settings.statementBalance=10000;gstate.settings.bookBalance=9000;
+gstate.settings.openingBank=0;gstate.settings.openingBook=0;
+assert("v4 backup with group round-trips",
+  restoreBackup(makeBackup(gstate)).entries.filter(e=>e.groupId==="G1").length===3);
+const gSheets=exportSheets(gacc.state);
+assert("v4 export group + statement proof sheets with legs",
+  gSheets.some(x=>x.name==="Group Matching"&&x.rows.length===4)
+  &&gSheets.some(x=>x.name==="Statement Proof"
+    &&x.rows.some(r=>String(r[0]).includes("Proof difference"))));
+assert("v4 SAMPLE totals unchanged after v4",
+  compute(s.entries,s.settings).adjBank===186600
+  &&compute(s.entries,s.settings).adjBook===186600
+  &&compute(s.entries,s.settings).diff===0);
 """
 if m and shutil.which("node"):
     with tempfile.TemporaryDirectory() as td:
@@ -417,8 +534,9 @@ check("workbook exists", xlsx.exists())
 wb = load_workbook(xlsx)
 expected = ["الرئيسية", "إعدادات وأرصدة", "كشف البنك", "دفتر النقدية",
             "المطابقة والتسوية", "عمر البنود والتنبيهات", "لوحة وفحوصات",
-            "بنود غير مطابقة وتشخيص الفرق", "الاعتماد والمتابعة", "الدليل"]
-check("10 sheets exact names/order home first guide last",
+            "بنود غير مطابقة وتشخيص الفرق", "الاعتماد والمتابعة",
+            "Group Matching", "Statement Proof", "الدليل"]
+check("12 sheets exact names/order home first guide last",
       wb.sheetnames == expected, str(wb.sheetnames))
 check("home links + back-to-home links",
       bool(wb["الرئيسية"]["A10"].hyperlink)
@@ -456,9 +574,15 @@ check("review input col L + exception formula col M",
 check("freeze panes + autofilter on ledgers",
       bank.freeze_panes == "A5" and bool(bank.auto_filter.ref))
 setws = wb["إعدادات وأرصدة"]
-check("settings seed balances + tolerance",
+check("settings seed balances + tolerance + statement opening",
       setws["B8"].value == 187000 and setws["B9"].value == 200475
-      and setws["B6"].value == 147375 and setws["B10"].value == 500)
+      and setws["B6"].value == 147375 and setws["B10"].value == 500
+      and setws["B11"].value == 147375)
+check("v4 sheets English titles + stale decision column",
+      "Group Matching" in str(wb["Group Matching"]["A1"].value)
+      and "Statement Proof" in str(wb["Statement Proof"]["A1"].value)
+      and bank["Q4"].value == "قرار البند فوق 180 يوما"
+      and len(bank.data_validations.dataValidation) >= 4)
 check("workbook date cells real dates dd/mm/yyyy",
       any(isinstance(c.value, datetime.date) and c.number_format == "dd/mm/yyyy"
           for ws in wb.worksheets for row in ws.iter_rows() for c in row)
@@ -526,6 +650,18 @@ if soffice:
             setw = wb2["إعدادات وأرصدة"]
             check("LO period proof zero both sides",
                   approx(setw["B14"].value, 0) and approx(setw["B15"].value, 0))
+            grp = wb2["Group Matching"]
+            check("LO group sheet zero diffs + example zero",
+                  approx(grp["D15"].value, 0) and grp["D16"].value == 0
+                  and approx(grp["C23"].value, 0),
+                  f"{grp['D15'].value}/{grp['D16'].value}/{grp['C23'].value}")
+            prf = wb2["Statement Proof"]
+            check("LO statement proof zero credits/debits",
+                  approx(prf["B8"].value, 0) and approx(prf["B5"].value, 118525)
+                  and approx(prf["B6"].value, 78900) and approx(prf["B9"].value, 0),
+                  f"{prf['B8'].value}/{prf['B5'].value}/{prf['B6'].value}")
+            check("LO stale over180 counts zero in SAMPLE",
+                  prf["B20"].value == 0 and prf["B22"].value == 0)
             errors = [f"{s}!{c.coordinate}={c.value}" for s in wb2.sheetnames
                       for row in wb2[s].iter_rows() for c in row
                       if isinstance(c.value, str) and c.value.startswith("#")]
