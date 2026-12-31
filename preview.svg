@@ -5,10 +5,10 @@
   <circle cx="980" cy="150" r="90" fill="#8fe3bb" opacity="0.18"/>
   <text x="1140" y="66" text-anchor="end" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="24" font-weight="700" fill="#8fe3bb">VaultRecon · رقابة التسوية البنكية</text>
   <text x="1140" y="124" text-anchor="end" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="46" font-weight="900" fill="#fffdf4">كشف البنك والدفتر متطابقان حتى آخر قرش</text>
-  <text x="1140" y="162" text-anchor="end" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="21" fill="#e9e2c9">مطابقة بالمرجع والمبلغ ونافذة الأيام · بنود معلّقة وتقادمها · رصيد معدّل بفرق 0.00</text>
+  <text x="1140" y="162" text-anchor="end" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="21" fill="#e9e2c9">مطابقة بالمرجع والمبلغ ونافذة الأيام · بنود غير مطابقة وعمر البنود غير المطابقةها · رصيد معدل بفرق 0.00</text>
   <g font-family="Segoe UI,Tahoma,Arial,sans-serif">
     <rect x="60" y="228" width="330" height="150" rx="20" fill="#d9f5e6" stroke="#3d9d74" stroke-width="2"/>
-    <text x="360" y="272" text-anchor="end" font-size="20" font-weight="700" fill="#5c6d62">الرصيد المعدّل — الطرفان SAMPLE</text>
+    <text x="360" y="272" text-anchor="end" font-size="20" font-weight="700" fill="#5c6d62">الرصيد المعدل — الطرفان SAMPLE</text>
     <text x="360" y="326" text-anchor="end" font-size="48" font-weight="900" fill="#0b3d2e">186,600 ج</text>
     <text x="360" y="358" text-anchor="end" font-size="19" fill="#137a4e">فرق التسوية 0.00 ✓</text>
 
@@ -18,13 +18,13 @@
     <text x="735" y="358" text-anchor="end" font-size="19" fill="#5c6d62">8 أزواج · 179,000 ج بالكشف · 61.5%</text>
 
     <rect x="810" y="228" width="330" height="150" rx="20" fill="#fff6f1" stroke="#e85d3d" stroke-width="2"/>
-    <text x="1110" y="272" text-anchor="end" font-size="20" font-weight="700" fill="#5c6d62">بنود معلّقة</text>
+    <text x="1110" y="272" text-anchor="end" font-size="20" font-weight="700" fill="#5c6d62">بنود غير مطابقة</text>
     <text x="1110" y="326" text-anchor="end" font-size="48" font-weight="900" fill="#e85d3d">10 بنود</text>
-    <text x="1110" y="358" text-anchor="end" font-size="19" fill="#5c6d62">72,925 ج · شيك فوق 90 يومًا ⚠</text>
+    <text x="1110" y="358" text-anchor="end" font-size="19" fill="#5c6d62">72,925 ج · شيك مر عليه أكثر من 90 يوما ⚠</text>
 
     <rect x="60" y="408" width="1080" height="140" rx="20" fill="#fffdf4" stroke="#d8cdb0" stroke-width="2"/>
-    <text x="1110" y="448" text-anchor="end" font-size="21" font-weight="800" fill="#0b3d2e">من رصيد الكشف إلى الرصيد المعدّل</text>
-    <text x="1110" y="492" text-anchor="end" font-size="23" fill="#1d2b24">كشف 187,000 + إيداعات بالطريق 28,050 − شيكات معلّقة 26,450 − خطأ بنكي 2,000 = <tspan font-weight="900" fill="#0b3d2e">186,600</tspan></text>
+    <text x="1110" y="448" text-anchor="end" font-size="21" font-weight="800" fill="#0b3d2e">من رصيد الكشف إلى الرصيد المعدل</text>
+    <text x="1110" y="492" text-anchor="end" font-size="23" fill="#1d2b24">كشف 187,000 + إيداعات بالطريق 28,050 − شيكات غير مطابقة 26,450 − خطأ بنكي 2,000 = <tspan font-weight="900" fill="#0b3d2e">186,600</tspan></text>
     <text x="1110" y="528" text-anchor="end" font-size="23" fill="#1d2b24">دفتر 200,475 + فوائد 1,275 − مصاريف 450 − خصم مباشر 6,200 − شيك مرتد 8,500 = <tspan font-weight="900" fill="#0b3d2e">186,600</tspan></text>
 
     <text x="1140" y="596" text-anchor="end" font-size="19" font-weight="700" fill="#9c3418">رسم توضيحي من قيم SAMPLE — ليس لقطة شاشة · Illustration from SAMPLE values, not a screenshot</text>

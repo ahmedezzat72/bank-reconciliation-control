@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build bank-reconciliation-control.xlsx — VaultRecon v3 (2026-12-28).
+"""Build bank-reconciliation-control.xlsx — VaultRecon v4 (2026-12-31).
 
-10 Arabic RTL sheets (Home first linked, guide last), yellow = input, blue = formula, live SUMIFS/COUNTIFS,
+12 sheets (Arabic RTL + English Group Matching / Statement Proof) (Home first linked, guide last), yellow = input, blue = formula, live SUMIFS/COUNTIFS,
 40 rows per ledger (13 SAMPLE seed + spare), A4 print setup, no macros,
 no external links. Seed mirrors index.html exactly (as-of 2026-12-31):
 statement 187,000 + DIT 28,050 - outstanding 26,450 - bank error 2,000
@@ -36,7 +36,8 @@ PCT = '0.0%'
 
 TYPES = ["تحويل / إيداع وارد", "دفع / شيك صادر", "مصاريف بنكية", "فوائد دائنة",
          "خصم مباشر", "شيك مرتد (NSF)", "خطأ بنكي"]
-METHODS = ["مرجع", "مبلغ+نافذة", "يدوي", "قيد منشأ", "اقتراح مبلغ"]
+METHODS = ["مرجع", "مبلغ+نافذة", "يدوي", "قيد منشأ", "اقتراح مبلغ", "مجموعة"]
+STALE_DECISIONS = ["متابعة", "إعادة إصدار", "عكس", "مراجعة شطب"]
 REVIEWS = ["قيد المراجعة", "تمت المراجعة", "يحتاج متابعة"]
 EX_CLASSES = ["إيداع بالطريق", "شيك معلق", "مصاريف بنكية", "فوائد دائنة",
               "شيك مرتد NSF", "خصم مباشر", "خطأ بنكي",
@@ -123,7 +124,7 @@ def title_block(ws, title, note, last_col="H"):
 
 # ---------------- 1) الرئيسية ----------------
 ws = setup(wb.active, "الرئيسية", [34, 26, 74], landscape=False)
-title_block(ws, "VaultRecon v3 — رقابة التسوية البنكية SAMPLE",
+title_block(ws, "VaultRecon v4 — رقابة التسوية البنكية SAMPLE",
             "نظام صممه محاسب (Ahmed Ezzat Ahmed — Cairo & Remote) ببيانات SAMPLE خيالية بالكامل، "
             "كعرض تفاعلي بمساعدة أدوات ذكاء اصطناعي في البناء. ليس نظاما بنكيا ولا يتصل بأي بنك. "
             "الأصفر إدخال والأزرق معادلة حية.", "C")
@@ -146,6 +147,8 @@ HOME_LINKS = [
     ("لوحة وفحوصات", "مؤشرات و8 فحوصات الفرق الصفري"),
     ("بنود غير مطابقة وتشخيص الفرق", "تصنيف البند غير المطابقات وتشخيص الفروق"),
     ("الاعتماد والمتابعة", "من أعد التسوية ومن راجعها وطلبات تسوية بنود صغيرة وقواعد تصنيف"),
+    ("Group Matching", "Group matching checks G1-G10: one line vs 2-6 legs, exact total, zero difference"),
+    ("Statement Proof", "Statement integrity proof, difference diagnosis hints, stale over-180 decisions"),
     ("الدليل", "شرح الاستخدام خطوة بخطوة"),
 ]
 for i, (name, desc) in enumerate(HOME_LINKS):
@@ -167,7 +170,14 @@ GUIDE_ROWS = [
                       "تعدل طرف الدفتر. خطأ البنك يُعكس من طرف البنك ولا يسجل في الدفاتر."),
     ("بداية فترة جديدة", "انسخ الملف، حدث تاريخ التسوية والأرصدة الافتتاحية/الختامية في «إعدادات وأرصدة»، "
                           "وامسح الأعمدة الصفراء فقط في الكشف والدفتر (الصفوف الاحتياطية جاهزة بمعادلاتها)."),
-    ("الأوراق", "إعدادات وأرصدة · كشف البنك · دفتر النقدية · المطابقة والتسوية · عمر البنود والتنبيهات · لوحة وفحوصات."),
+    ("الأوراق", "إعدادات وأرصدة · كشف البنك · دفتر النقدية · المطابقة والتسوية · عمر البنود والتنبيهات · لوحة وفحوصات · Group Matching · Statement Proof · الدليل اخيرا."),
+    ("نسخة v4 بتاريخ 31/12/2026",
+     "مطابقة مجموعات واحد لكثير وكثير لواحد بمجموع دقيق ونفس الاشارة وداخل نافذة التاريخ وتركيبة وحيدة فقط "
+     "والغامض يرفض في تطبيق الويب، فحص سلامة كشف من الافتتاحي الى الختامي مع تلميحات تشخيص فرق، "
+     "وقرار موثق للبنود غير المطابقة فوق 180 يوما من غير قيد تلقائي. في Excel اكتب رقم مجموعة واحد "
+     "مثل G1 في عمود رقم المطابقة عند البند الواحد وكل ارجله وطريقة مجموعة، وورقة Group Matching "
+     "تفحص المجاميع والفرق الصفري، وورقة Statement Proof تثبت الكشف وتشخص الفرق. "
+     "بيانات v3 وv2 وv1 المحفوظة ونسخ JSON القديمة تقبل وتنتقل كما هي، واجماليات SAMPLE ثابتة."),
     ("نسخة v3 بتاريخ 28/12/2026", "اقتراحات مطابقة مع درجة وأسباب لكل اقتراح وقبول مجموعة الاقتراحات فوق حد، متابعة بنود غير مطابقة "
      "بمسؤول وموعد وتصعيد المتابعة، اعتماد بشخص أعد التسوية وشخص راجعها مختلفين وأرقام فترة محفوظة، طلبات تسوية بنود صغيرة ضمن حد مسموح به "
      "بموافقة شخص آخر، قواعد تصنيف كلمات مفتاحية، رمز تحقق من التكرار، إثبات رصيد فترة، ووضع ليلي. "
@@ -199,7 +209,11 @@ for i, (label, val, fmt, note) in enumerate(settings):
     put(ws, f"B{r}", val, NORMAL, YELLOW, fmt)
     put(ws, f"C{r}", note)
     ws.row_dimensions[r].height = 26
-# B4=asOf B5=window B6=openBank B7=openBook B8=stmt B9=book B10=tolerance
+put(ws, "A11", "رصيد افتتاحي الكشف (اختياري — اتركه فارغا لاستخدام افتتاحي البنك)", BOLD)
+put(ws, "B11", 147375, NORMAL, YELLOW, MONEY)
+put(ws, "C11", "يستخدم في ورقة Statement Proof لاثبات سلامة الكشف")
+ws.row_dimensions[11].height = 26
+# B4=asOf B5=window B6=openBank B7=openBook B8=stmt B9=book B10=tolerance B11=statementOpening
 put(ws, "A12", "فحص سريع: صافي حركة الكشف المتوقع (ختامي − افتتاحي)", BOLD)
 put(ws, "B12", "=B8-B6", BOLD, BLUE, MONEY)
 put(ws, "A13", "فحص سريع: صافي حركة الدفتر المتوقع (ختامي − افتتاحي)", BOLD)
@@ -212,13 +226,14 @@ put(ws, "B15", "=B7+SUM('دفتر النقدية'!E5:E44)-B9", BOLD, BLUE, MONEY
 # ---------------- 3+4) ledgers ----------------
 HEADERS = ["التاريخ", "المرجع", "الوصف SAMPLE", "النوع", "المبلغ (+ وارد / − صادر)",
            "رقم المطابقة", "طريقة المطابقة", "الحالة", "القيمة المطلقة", "العمر (يوم)", "فئة العمر",
-           "حالة المراجعة", "تصنيف البند غير المطابق", "مسؤول المتابعة", "موعد المتابعة", "مستوى تصعيد المتابعة"]
+           "حالة المراجعة", "تصنيف البند غير المطابق", "مسؤول المتابعة", "موعد المتابعة", "مستوى تصعيد المتابعة",
+           "قرار البند فوق 180 يوما"]
 FIRST, LAST = 5, 44  # 40 rows: 13 seed + 27 spare
 
 
 def ledger(title, rows_data, note, side="bank"):
-    ws = setup(wb.create_sheet(), title, [14, 15, 44, 22, 24, 14, 16, 14, 17, 12, 14, 17, 20, 20, 15, 24])
-    title_block(ws, title + " — SAMPLE", note, "P")
+    ws = setup(wb.create_sheet(), title, [14, 15, 44, 22, 24, 14, 16, 14, 17, 12, 14, 17, 20, 20, 15, 24, 22])
+    title_block(ws, title + " — SAMPLE", note, "Q")
     for j, h in enumerate(HEADERS, 1):
         c = ws.cell(row=4, column=j, value=h)
         c.font, c.fill, c.border = HEAD_FONT, HEAD_FILL, BORDER
@@ -242,6 +257,9 @@ def ledger(title, rows_data, note, side="bank"):
                       value=(AS_OF + timedelta(days=follow[data[1]])) if data[1] in follow else None)
         due.font, due.fill, due.border = NORMAL, YELLOW, BORDER
         due.number_format = "dd/mm/yyyy"
+        decision = ws.cell(row=i, column=17, value=None)
+        decision.font, decision.fill, decision.border = NORMAL, YELLOW, BORDER
+        decision.alignment = Alignment(horizontal="center", vertical="center")
         review.font, review.fill, review.border = NORMAL, YELLOW, BORDER
         review.alignment = Alignment(horizontal="center", vertical="center")
         ws.cell(row=i, column=1).number_format = "dd/mm/yyyy"
@@ -285,8 +303,12 @@ def ledger(title, rows_data, note, side="bank"):
                                allow_blank=True)
     ws.add_data_validation(dv_review)
     dv_review.add(f"L{FIRST}:L{LAST}")
+    dv_decision = DataValidation(type="list", formula1='"' + ",".join(STALE_DECISIONS) + '"',
+                                 allow_blank=True)
+    ws.add_data_validation(dv_decision)
+    dv_decision.add(f"Q{FIRST}:Q{LAST}")
     ws.freeze_panes = "A5"
-    ws.auto_filter.ref = f"A4:P{LAST}"
+    ws.auto_filter.ref = f"A4:Q{LAST}"
     ws.print_title_rows = "1:4"
     # totals row
     r = LAST + 2
@@ -296,7 +318,7 @@ def ledger(title, rows_data, note, side="bank"):
     put(ws, f"E{r}", f"=SUM(E{FIRST}:E{LAST})", BOLD, BLUE, MONEY)
     put(ws, f"H{r}", f'=COUNTIF(H{FIRST}:H{LAST},"مطابق")&" مطابق / "&COUNTIF(H{FIRST}:H{LAST},"غير مطابق")&" معلق"',
         BOLD, BLUE)
-    ws.merge_cells(f"H{r}:P{r}")
+    ws.merge_cells(f"H{r}:Q{r}")
     return ws
 
 
@@ -456,8 +478,8 @@ checks = [
     ("4) صافي المطابق بالكشف − صافي المطابق بالدفتر",
      f'=SUMIFS({rng(BANK,"E")},{rng(BANK,"H")},"مطابق")'
      f'-SUMIFS({rng(BOOK,"E")},{rng(BOOK,"H")},"مطابق")'),
-    ("5) عدد المطابق بالكشف − عدد المطابق بالدفتر",
-     f'=COUNTIF({rng(BANK,"H")},"مطابق")-COUNTIF({rng(BOOK,"H")},"مطابق")'),
+    ("5) مجموعات مطابقة G غير مكتملة او غير متساوية (عدد)",
+     '=COUNTIF(\'Group Matching\'!G5:G14,"Check*")'),
     ("6) إجمالي البنود − مطابق − غير مطابق", "=B4-B5-B6"),
     ("7) مجموع فئات العمر − قيمة غير المطابق",
      f"={AGE}!H10-(SUMIFS({rng(BANK,'I')},{rng(BANK,'H')},\"غير مطابق\")"
@@ -582,9 +604,130 @@ for i, (kw, typ) in enumerate([("رسوم", TYPES[2]), ("مصاريف", TYPES[2]
 ws.freeze_panes = "A4"
 ws.print_title_rows = "1:2"
 
-# ---------------- 10) الدليل (آخر ورقة) ----------------
+
+# ---------------- 10) Group Matching (English) ----------------
+ws = setup(wb.create_sheet(), "Group Matching", [16, 22, 22, 24, 14, 14, 26, 52])
+title_block(ws, "Group Matching — VaultRecon v4 SAMPLE",
+            "Write one group id (G1 to G10) in the match-id column on the single line and on its 2-6 legs "
+            "on the other side, method = group. Exact total to the cent, same sign, legs inside the date "
+            "window (the web app suggests only unique combinations and refuses ambiguous ones). "
+            "Yellow = input in the ledgers, blue = live formula here.", "H")
+for j, htxt in enumerate(["Group", "Bank total", "Book total", "Difference (must be 0)",
+                          "Bank legs", "Book legs", "Status", "How to read"], 1):
+    c = ws.cell(row=4, column=j, value=htxt)
+    c.font, c.fill, c.border = HEAD_FONT, HEAD_FILL, BORDER
+    c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+ws.row_dimensions[4].height = 36
+for i in range(1, 11):
+    r = 4 + i
+    put(ws, f"A{r}", f"G{i}", BOLD)
+    put(ws, f"B{r}", f'=SUMIF({rng(BANK, "F")},$A{r},{rng(BANK, "E")})', NORMAL, BLUE, MONEY)
+    put(ws, f"C{r}", f'=SUMIF({rng(BOOK, "F")},$A{r},{rng(BOOK, "E")})', NORMAL, BLUE, MONEY)
+    put(ws, f"D{r}", f"=B{r}-C{r}", BOLD, BLUE, MONEY)
+    put(ws, f"E{r}", f'=COUNTIF({rng(BANK, "F")},$A{r})', NORMAL, BLUE, "0")
+    put(ws, f"F{r}", f'=COUNTIF({rng(BOOK, "F")},$A{r})', NORMAL, BLUE, "0")
+    put(ws, f"G{r}", f'=IF(AND(E{r}=0,F{r}=0),"",IF(AND(ABS(D{r})<0.005,'
+                     f'OR(AND(E{r}=1,F{r}>=2,F{r}<=6),AND(F{r}=1,E{r}>=2,E{r}<=6))),'
+                     f'"OK - exact group","Check group"))', BOLD, BLUE)
+    put(ws, f"H{r}", "OK only when difference is 0.00 and shape is 1 vs 2-6 legs", NORMAL)
+    ws.row_dimensions[r].height = 25
+put(ws, "A15", "Total group difference (must be 0)", BOLD)
+put(ws, "D15", "=SUM(D5:D14)", BOLD, BLUE, MONEY)
+put(ws, "A16", "Groups needing a check (must be 0)", BOLD)
+put(ws, "D16", '=COUNTIF(G5:G14,"Check*")', BOLD, BLUE, "0")
+put(ws, "A18", "Worked example only (not in the ledgers, SAMPLE numbers)", BOLD,
+    PatternFill("solid", fgColor="EAF6EF"))
+ws.merge_cells("A18:H18")
+for j, htxt in enumerate(["Role", "Ref", "Amount"], 1):
+    c = ws.cell(row=19, column=j, value=htxt)
+    c.font, c.fill, c.border = HEAD_FONT, HEAD_FILL, BORDER
+put(ws, "A20", "Anchor (bank)", NORMAL); put(ws, "B20", "EXAMPLE-B1", NORMAL)
+put(ws, "C20", 10000, NORMAL, YELLOW, MONEY)
+put(ws, "A21", "Leg (book)", NORMAL); put(ws, "B21", "EXAMPLE-K1", NORMAL)
+put(ws, "C21", 6000, NORMAL, YELLOW, MONEY)
+put(ws, "A22", "Leg (book)", NORMAL); put(ws, "B22", "EXAMPLE-K2", NORMAL)
+put(ws, "C22", 4000, NORMAL, YELLOW, MONEY)
+put(ws, "A23", "Example difference: anchor - legs (must be 0)", BOLD)
+put(ws, "C23", "=C20-SUM(C21:C22)", BOLD, BLUE, MONEY)
+ws.freeze_panes = "A5"
+ws.print_title_rows = "1:4"
+
+# ---------------- 11) Statement Proof (English) ----------------
+ws = setup(wb.create_sheet(), "Statement Proof", [58, 26, 62], landscape=False)
+title_block(ws, "Statement Proof — VaultRecon v4 SAMPLE",
+            "Statement integrity proof: opening + credits - debits - closing must be 0.00. "
+            "Diagnosis hints only - never an automatic fix or journal. "
+            "Stale decisions are documented in ledger column Q, no automatic journal.", "C")
+proof_lines = [
+    (4, "Statement opening balance used (optional input, else bank opening)",
+     f'=IF({SET}!B11="",{SET}!B6,{SET}!B11)', MONEY),
+    (5, "+ Statement credits (bank lines in)",
+     f'=SUMIFS({rng(BANK, "E")},{rng(BANK, "E")},">0")', MONEY),
+    (6, "- Statement debits (bank lines out, shown positive)",
+     f'=-SUMIFS({rng(BANK, "E")},{rng(BANK, "E")},"<0")', MONEY),
+    (7, "Statement closing balance", f"={SET}!B8", MONEY),
+    (8, "Proof difference: opening + credits - debits - closing (must be 0)",
+     "=B4+B5-B6-B7", MONEY),
+    (9, "Reconciliation difference (must be 0)", f"={REC}!B18", MONEY),
+]
+for r, label, formula, fmt in proof_lines:
+    put(ws, f"A{r}", label, BOLD if r in (8, 9) else NORMAL)
+    put(ws, f"B{r}", formula, BOLD, BLUE, fmt)
+    ws.row_dimensions[r].height = 28
+put(ws, "C8", '=IF(ABS(B8)<0.005,"Zero - statement is complete","Non-zero - read the hints below")',
+    NORMAL, BLUE)
+put(ws, "A11", "Diagnosis hints (hints only, never auto-fix)", BOLD,
+    PatternFill("solid", fgColor="EAF6EF"))
+ws.merge_cells("A11:C11")
+# B12..B14 proof diff hints, B15..B17 reconciliation diff hints
+def hint_formulas(diff_cell):
+    return [
+        (f'=IF(ABS({diff_cell})<0.005,"",IF(SUMPRODUCT(--({rng(BANK, "I")}=ABS({diff_cell})))'
+         f'+SUMPRODUCT(--({rng(BOOK, "I")}=ABS({diff_cell})))>0,'
+         f'"Difference equals an existing line amount - possible missing or duplicate line",""))'),
+        (f'=IF(ABS({diff_cell})<0.005,"",IF(MOD(ROUND(ABS({diff_cell})*100,0),9)=0,'
+         f'"Difference divisible by 9 - possible transposed digits",""))'),
+        (f'=IF(ABS({diff_cell})<0.005,"",IF(SUMPRODUCT(--({rng(BOOK, "I")}=ABS({diff_cell})/2))>0,'
+         f'"Difference equals double a book line - possible wrong side",""))'),
+    ]
+put(ws, "A12", "Proof difference hints", BOLD)
+for i, f in enumerate(hint_formulas("$B$8")):
+    put(ws, f"B{12 + i}", f, NORMAL, BLUE)
+    ws.merge_cells(f"B{12 + i}:C{12 + i}")
+    ws.row_dimensions[12 + i].height = 28
+put(ws, "A15", "Reconciliation difference hints", BOLD)
+for i, f in enumerate(hint_formulas("$B$9")):
+    put(ws, f"B{15 + i}", f, NORMAL, BLUE)
+    ws.merge_cells(f"B{15 + i}:C{15 + i}")
+    ws.row_dimensions[15 + i].height = 28
+put(ws, "A19", "Stale outstanding over 180 days - documented decision (no automatic journal)",
+    BOLD, PatternFill("solid", fgColor="EAF6EF"))
+ws.merge_cells("A19:C19")
+stale_count = (f'=COUNTIFS({rng(BANK, "H")},"غير مطابق",{rng(BANK, "J")},">180")'
+               f'+COUNTIFS({rng(BOOK, "H")},"غير مطابق",{rng(BOOK, "J")},">180")')
+stale_decided = (f'=COUNTIFS({rng(BANK, "H")},"غير مطابق",{rng(BANK, "J")},">180",{rng(BANK, "Q")},"<>")'
+                 f'+COUNTIFS({rng(BOOK, "H")},"غير مطابق",{rng(BOOK, "J")},">180",{rng(BOOK, "Q")},"<>")')
+put(ws, "A20", "Unmatched items over 180 days (count)", NORMAL)
+put(ws, "B20", stale_count, BOLD, BLUE, "0")
+put(ws, "A21", "Of those, with a documented decision in column Q", NORMAL)
+put(ws, "B21", stale_decided, BOLD, BLUE, "0")
+put(ws, "A22", "Still without a decision (must reach 0)", BOLD)
+put(ws, "B22", "=B20-B21", BOLD, BLUE, "0")
+for i, dec in enumerate(STALE_DECISIONS):
+    r = 23 + i
+    put(ws, f"A{r}", f"Decision: {dec}", NORMAL)
+    put(ws, f"B{r}", f'=COUNTIFS({rng(BANK, "H")},"غير مطابق",{rng(BANK, "J")},">180",{rng(BANK, "Q")},$A{r})'
+                     f'+COUNTIFS({rng(BOOK, "H")},"غير مطابق",{rng(BOOK, "J")},">180",{rng(BOOK, "Q")},$A{r})',
+        NORMAL, BLUE, "0")
+    # criteria cell holds the label with prefix, so use the raw decision instead:
+    ws[f"B{r}"].value = (f'=COUNTIFS({rng(BANK, "H")},"غير مطابق",{rng(BANK, "J")},">180",{rng(BANK, "Q")},"{dec}")'
+                        f'+COUNTIFS({rng(BOOK, "H")},"غير مطابق",{rng(BOOK, "J")},">180",{rng(BOOK, "Q")},"{dec}")')
+ws.freeze_panes = "A4"
+ws.print_title_rows = "1:2"
+
+# ---------------- 12) الدليل (آخر ورقة) ----------------
 ws = setup(wb.create_sheet(), "الدليل", [26, 110], landscape=False)
-title_block(ws, "الدليل — VaultRecon v3 SAMPLE",
+title_block(ws, "الدليل — VaultRecon v4 SAMPLE",
             "شرح الاستخدام خطوة بخطوة. الأصفر إدخال والأزرق معادلة حية لا تكتب فوقها.", "B")
 r = 4
 for a, b in GUIDE_ROWS:
@@ -602,4 +745,4 @@ for name in wb.sheetnames:
 
 wb.active = wb["الرئيسية"]
 wb.save(OUT)
-print(f"Wrote {OUT} — 10 sheets, seed adjusted 186600 both sides")
+print(f"Wrote {OUT} — {len(wb.sheetnames)} sheets, seed adjusted 186600 both sides")

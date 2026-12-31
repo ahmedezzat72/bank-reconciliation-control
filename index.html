@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0b3d2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>VaultRecon v3 — رقابة التسوية البنكية | Ahmed Ezzat</title>
-<meta name="description" content="نظام رقابة تسوية بنكية عربي v3: اقتراحات مطابقة مع درجة وأسباب لكل اقتراح وقبول مجموعة الاقتراحات، متابعة بنود غير مطابقة بمسؤول وموعد وتصعيد المتابعة، اعتماد من أعد التسوية ومن راجعها وأرقام فترة محفوظة، طلبات تسوية بنود صغيرة بموافقة شخص آخر، قواعد تصنيف، ورصيد معدل بفرق صفر.">
+<title>VaultRecon v4 — رقابة التسوية البنكية | Ahmed Ezzat</title>
+<meta name="description" content="نظام رقابة تسوية بنكية عربي v4: اقتراحات مطابقة مع درجة وأسباب لكل اقتراح وقبول مجموعة الاقتراحات، متابعة بنود غير مطابقة بمسؤول وموعد وتصعيد المتابعة، اعتماد من أعد التسوية ومن راجعها وأرقام فترة محفوظة، طلبات تسوية بنود صغيرة بموافقة شخص آخر، قواعد تصنيف، مطابقة مجموعات واحد لكثير وكثير لواحد بمجموع دقيق وتركيبة وحيدة فقط، فحص سلامة كشف من الافتتاحي للختامي مع تشخيص سبب الفرق، وقرار موثق للبنود فوق 180 يوما، ورصيد معدل بفرق صفر.">
 <style>
 :root{
   --ink:#0b3d2e; --ink2:#0e5240; --paper:#f4efe1; --card:#fffdf4; --sand:#e7dcc0;
@@ -25,7 +25,7 @@ body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:
 .wrap{max-width:1440px;margin:0 auto;padding:18px clamp(12px,3vw,34px) 44px}
 header.hero{background:linear-gradient(135deg,var(--ink),var(--ink2) 62%,#14634d);color:#f7f2df;
   border-radius:26px;padding:clamp(20px,4vw,40px);box-shadow:var(--shadow);position:relative;overflow:hidden}
-header.hero::after{content:"v3";position:absolute;inset-inline-end:14px;bottom:6px;font-size:clamp(44px,9vw,110px);
+header.hero::after{content:"v4";position:absolute;inset-inline-end:14px;bottom:6px;font-size:clamp(44px,9vw,110px);
   font-weight:900;letter-spacing:.08em;color:rgba(255,253,244,.07);pointer-events:none;line-height:1}
 .eyebrow{color:var(--mint);font-weight:700;letter-spacing:.04em;margin:0 0 8px}
 h1{margin:0 0 10px;font-size:clamp(28px,5vw,52px);line-height:1.15}
@@ -64,7 +64,10 @@ input,select,textarea{min-height:44px;padding:10px 12px;border:1px solid var(--l
   background:#fff;font:inherit;font-size:16px;color:var(--text);width:100%;min-width:0}
 textarea{min-height:70px;resize:vertical}
 .formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff}
+.table-wrap{overflow:auto;max-height:560px;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff}
+.kpi .value,.stmt td,.check b,table td{font-variant-numeric:tabular-nums}
+.signed-plus{color:#137a4e;font-weight:900}.signed-neg{color:var(--coral);font-weight:900}
+html[data-theme="dark"] .signed-plus{color:#7fe0ae}
 table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
 th,td{padding:10px 11px;border-bottom:1px solid #eee3c8;text-align:right;vertical-align:top;white-space:nowrap}
 td.wrapcell{white-space:normal;min-width:170px;line-height:1.6}
@@ -137,7 +140,7 @@ html[data-theme="dark"] .kpi .value,html[data-theme="dark"] h2,html[data-theme="
   body{background:#fff}.toolbar,.filters-card,.form-card,.no-print,#importCard{display:none!important}
   .wrap{max-width:none;padding:0}header.hero{box-shadow:none;border-radius:0}
   .card{box-shadow:none;break-inside:avoid}table{min-width:0;font-size:11px}
-  .table-wrap{overflow:visible}th{position:static}
+  .table-wrap{overflow:visible;max-height:none}th{position:static}
 }
 /* وضوح القراءة والتباين والمسافات */
 body{font-size:16px;line-height:1.75}
@@ -155,15 +158,16 @@ h1,h2,h3{line-height:1.45;overflow-wrap:break-word}
 <body>
 <div class="wrap">
 <header class="hero">
-  <p class="eyebrow">VaultRecon v3 · رقابة التسوية البنكية · نسخة 28/12/2026</p>
+  <p class="eyebrow">VaultRecon v4 · رقابة التسوية البنكية · نسخة 31/12/2026</p>
   <h1>كشف البنك ودفتر النقدية…<br>متطابقان حتى آخر قرش</h1>
-  <p class="lead">أدخل بياناتك بنفسك، أو جرب أولا ببيانات SAMPLE التجريبية الاختيارية. استورد كشف البنك من ملف Excel أو CSV، واربط أعمدة الملف بحقول التطبيق مرة واحدة ثم احفظ طريقة الربط. تتم المطابقة حسب الأولوية: المرجع أولا، ثم المبلغ نفسه في حدود فرق تاريخ تختاره، ثم اقتراحات بالمبلغ تراجعها بنفسك. كل بند غير مطابق مصنف وموضح عمره ومسؤول متابعته وموعدها، واقتراحات المطابقة لها درجة وأسباب واضحة ويمكن قبول مجموعة منها مرة واحدة. يعتمد التسوية شخص أعدها وشخص آخر راجعها، حتى يتساوى الرصيد المعدل من الطرفين ويكون الفرق <b>0.00</b>.</p>
+  <p class="lead">أدخل بياناتك بنفسك، أو جرب أولا ببيانات SAMPLE التجريبية الاختيارية. استورد كشف البنك من ملف Excel أو CSV، واربط أعمدة الملف بحقول التطبيق مرة واحدة ثم احفظ طريقة الربط. تتم المطابقة حسب الأولوية: المرجع أولا، ثم المبلغ نفسه في حدود فرق تاريخ تختاره، ثم اقتراحات بالمبلغ تراجعها بنفسك. كل بند غير مطابق مصنف وموضح عمره ومسؤول متابعته وموعدها، واقتراحات المطابقة لها درجة وأسباب واضحة ويمكن قبول مجموعة منها مرة واحدة. يعتمد التسوية شخص أعدها وشخص آخر راجعها. جديد v4: مطابقة مجموعات واحد لكثير وكثير لواحد بمجموع دقيق حتى القرش ونفس الاتجاه وداخل نافذة التاريخ، ولا تقترح الا التركيبة الوحيدة فالغامض يرفض ويظهر سببه، وفحص سلامة الكشف من رصيده الافتتاحي الى الختامي مع تلميحات تشخيص سبب الفرق، وقرار موثق لكل بند غير مطابق فوق 180 يوما من غير قيد تلقائي، حتى يتساوى الرصيد المعدل من الطرفين ويكون الفرق <b>0.00</b>.</p>
   <div class="badges">
     <span class="badge warn">بداية من دون بيانات — بيانات SAMPLE تجريبية اختيارية ومكتوب عليها SAMPLE بوضوح</span>
     <span class="badge">استيراد كشف البنك مع حفظ طريقة ربط الأعمدة</span>
     <span class="badge">بنود غير مطابقة مصنفة + قفل شهر</span>
     <span class="badge">اعتماد من أعد التسوية ومن راجعها + أرقام فترة محفوظة</span>
-    <span class="badge">ملف Excel مرافق فيه 10 أوراق</span>
+    <span class="badge">ملف Excel مرافق فيه 12 ورقة</span>
+    <span class="badge">v4: مطابقة مجموعات دقيقة + فحص سلامة كشف + قرار بنود فوق 180 يوما</span>
     <span class="badge">Ahmed Ezzat · Cairo &amp; Remote</span>
   </div>
 </header>
@@ -295,6 +299,35 @@ h1,h2,h3{line-height:1.45;overflow-wrap:break-word}
   </div>
 </section>
 
+
+<section class="card" id="v4Card">
+  <h2>مطابقة المجموعات وفحص سلامة الكشف وقرارات البنود القديمة — v4</h2>
+  <p class="note">المجموعة بند واحد في طرف يقابله من بندين الى ستة بنود في الطرف الاخر، بمجموع دقيق حتى القرش ومن غير اي سماح في المبلغ، ونفس الاتجاه والاشارة، وكل بند داخل حد فرق التاريخ المضبوط في الاعدادات. تقترح المجموعة فقط اذا كانت التركيبة وحيدة؛ اذا وجدت تركيبتان تنفعان يرفض الاقتراح ويظهر سببه ولا يخمن التطبيق. قبول المجموعة يطابق كل ارجلها برقم مجموعة واحد، وفكها يحرر كل الارجل. الشهور المقفلة محترمة: لا اقتراح ولا قبول ولا فك داخل شهر مقفل.</p>
+  <h3>اقتراحات مجموعات وحيدة التركيبة — للمراجعة قبل القبول</h3>
+  <div id="groupSuggestions"></div>
+  <div id="groupAmbiguous"></div>
+  <h3 style="margin-top:18px">المجموعات المقبولة وارجلها</h3>
+  <div id="groupsList"></div>
+  <div class="grid cols2" style="margin-top:18px">
+    <div>
+      <h3>فحص سلامة الكشف من الافتتاحي الى الختامي</h3>
+      <p class="note">رصيد افتتاحي الكشف اختياري: اكتبه كما في اول الكشف ان اختلف عن رصيد البنك الافتتاحي في الاعدادات، واتركه فارغا ليستخدم رصيد البنك الافتتاحي. الاثبات: الافتتاحي زائد دائن الكشف ناقص مدين الكشف ناقص الختامي يساوي الفرق، ويجب ان يكون صفرا. التلميحات للتشخيص فقط ولا تصحح ولا تقيد تلقائيا ابدا.</p>
+      <div class="formgrid">
+        <div class="field"><label for="stmtOpening">رصيد افتتاحي الكشف (اختياري)</label>
+          <input id="stmtOpening" type="number" step="0.01" placeholder="اتركه فارغا لاستخدام افتتاحي البنك"></div>
+        <div class="field"><label for="btnStmtOpening">حفظ الافتتاحي</label>
+          <button id="btnStmtOpening" type="button" class="ghost">حفظ رصيد افتتاحي الكشف</button></div>
+      </div>
+      <div id="statementProofPanel" style="margin-top:12px"></div>
+    </div>
+    <div>
+      <h3>بنود غير مطابقة فوق 180 يوما — قرار موثق</h3>
+      <p class="note">لكل بند قديم قرار واحد موثق: متابعة، اعادة اصدار، عكس، او مراجعة شطب. القرار توثيق فقط ولا ينشئ قيدا تلقائيا ولا يغير المطابقة او الارصدة.</p>
+      <div class="table-wrap"><table id="tblStale" aria-label="بنود غير مطابقة فوق 180 يوما وقرارها"></table></div>
+    </div>
+  </div>
+</section>
+
 <section class="grid cols2" id="tables">
   <div class="card"><h2>بنود كشف البنك</h2>
     <p class="note">اختر بندا غير مطابق من هنا وآخر من الدفتر ثم «مطابقة يدوية». الموجب = وارد، السالب = صادر.</p>
@@ -354,12 +387,15 @@ h1,h2,h3{line-height:1.45;overflow-wrap:break-word}
     <div><h3>6) الإثبات والقفل والنسخ</h3><p class="note">الرصيد المعدل من طرف البنك يجب أن يساوي المعدل من طرف الدفتر بفرق 0.00 وتثبته فحوصات الفرق الصفري. اقفل الشهر بعد الاعتماد فيمنع التعديل والاستيراد والمطابقة داخله، وفك القفل موثق بتأكيد ومسجل في سجل النشاط. صدر ملف Excel منسقا أو CSV، واحفظ نسخة احتياطية JSON قبل المسح أو تغيير الجهاز، واطبع تقرير التسوية للملف.</p></div>
 <div><h3>7) المتابعة وتصعيدها إلى المسؤول واعتماد الفترة</h3><p class="note">حدد مسؤولا وموعدا لكل بند غير مطابق من جدول المتابعة، وتصعد المتابعة إلى المسؤول عند فوات الموعد أو تجاوز 30 و90 يوم. عند فرق صفري اعتمد التسوية بشخص أعدها وشخص آخر راجعها، فتحفظ أرقام الفترة ورمز تحققها ويمكن قفل الشهر معها. إثبات رصيد الفترة من الافتتاحي إلى الختامي يبين الافتتاحي والوارد والصادر والختامي لكل طرف.</p></div>
     <div><h3>8) الاقتراحات والقواعد وطلبات تسوية البنود الصغيرة</h3><p class="note">اقتراحات المطابقة لها درجة وأسباب واضحة، وقبول مجموعة الاقتراحات مرة واحدة يقبل ما عند حدك أو فوقه فقط. قواعد الكلمات المفتاحية تصنف بنود الكشف المتكررة مثل الرسوم عند تطبيقها. البند الصغير ضمن الحد المسموح به يطلب تسويته من أعده ويوافق عليه شخص آخر قبل إنشاء القيد، فلا يختفي فرق بقرار فردي.</p></div>
+    <div><h3>9) مطابقة المجموعات v4</h3><p class="note">اذا كان بند كشف واحد مجموع عدة قيود دفتر، او العكس، يقترح التطبيق المجموعة من البنود غير المطابقة فقط اذا كان المجموع دقيقا حتى القرش ونفس الاشارة وكل رجل داخل حد فرق التاريخ وعدد الارجل من 2 الى 6 والتركيبة وحيدة. التركيبة الغامضة ترفض وتظهر ولا تقترح. اقبل المجموعة بعد مراجعة ارجلها، وفكها يحرر كل الارجل، وتظهر في التصدير والطباعة بارجلها ومبالغها.</p></div>
+    <div><h3>10) فحص سلامة الكشف وتشخيص الفرق v4</h3><p class="note">ادخل رصيد افتتاحي الكشف اختياريا، فيثبت التطبيق ان الافتتاحي زائد دائن الكشف ناقص مدينه يساوي الختامي بفرق صفر. عند فرق غير صفر يعطي تلميحات فقط: فرق يساوي مبلغ بند يعني سطرا ناقصا او مكررا غالبا، وفرق يقبل القسمة على 9 يعني رقمين متبادلين غالبا، وفرق يساوي ضعف بند دفتر يعني جانبا خطا غالبا. لا تصحيح ولا قيد تلقائي.</p></div>
+    <div><h3>11) قرار البنود فوق 180 يوما v4</h3><p class="note">الشيك او الايداع غير المطابق فوق 180 يوما يحتاج قرارا موثقا: متابعة او اعادة اصدار او عكس او مراجعة شطب. سجل القرار في جدول v4 فيحفظ ويظهر في التصدير، ونفذ القيد الفعلي في دفاترك بموافقة الادارة، فالتطبيق لا يقيد تلقائيا.</p></div>
   </div>
   <p class="note">كل البيانات تحفظ في متصفحك فقط ولا ترسل إلى أي خادم. لا تدخل بيانات بنكية حقيقية في نسخة منشورة للعرض على جهاز مشترك، واحفظ نسخة احتياطية JSON بانتظام لأن مسح بيانات المتصفح يمسح المحفوظ في المتصفح.</p>
 </section>
 
 <footer>
-  <p><b>VaultRecon v3 — رقابة التسوية البنكية</b> · نسخة 28/12/2026. نظام صممه محاسب (Ahmed Ezzat Ahmed — Cairo &amp; Remote) وبني بمساعدة أدوات ذكاء اصطناعي في كتابة الكود. ليس نظاما بنكيا ولا يتصل بأي بنك، ولا يغني عن مراجعة المحاسب للبنود غير المطابقة واعتماد القيود.</p>
+  <p><b>VaultRecon v4 — رقابة التسوية البنكية</b> · نسخة 31/12/2026. نظام صممه محاسب (Ahmed Ezzat Ahmed — Cairo &amp; Remote) وبني بمساعدة أدوات ذكاء اصطناعي في كتابة الكود. ليس نظاما بنكيا ولا يتصل بأي بنك، ولا يغني عن مراجعة المحاسب للبنود غير المطابقة واعتماد القيود.</p>
   <p>رابط تجربة التطبيق: <a href="https://ahmedezzat72.github.io/bank-reconciliation-control/">ahmedezzat72.github.io/bank-reconciliation-control</a> ·
   GitHub: <a href="https://github.com/ahmedezzat72">github.com/ahmedezzat72</a> ·
   صفحة Ahmed Ezzat Ahmed: <a href="https://ahmedezzat72.github.io/">ahmedezzat72.github.io</a></p>
@@ -388,7 +424,16 @@ function fmtDate(v){
   return s;
 }
 function fmtMonth(v){const s=String(v==null?"":v).trim();const m=s.match(/^(\d{4})-(\d{2})/);return m?m[2]+"/"+m[1]:s;}
-const METHOD_LABELS={reference:"بالمرجع",window:"بالمبلغ وفرق التاريخ",manual:"يدويا",created:"قيد أنشئ من الكشف",suggestion:"اقتراح بالمبلغ"};
+const METHOD_LABELS={reference:"بالمرجع",window:"بالمبلغ وفرق التاريخ",manual:"يدويا",created:"قيد أنشئ من الكشف",suggestion:"اقتراح بالمبلغ",group:"مطابقة مجموعة"};
+const STALE_DECISIONS={follow_up:"متابعة",reissue:"إعادة إصدار",reverse:"عكس",writeoff_review:"مراجعة شطب"};
+function staleDecisionFromText(v){const s=normHeader(v);if(!s)return "";
+  if(STALE_DECISIONS[String(v||"").trim()])return String(v).trim();
+  for(const k of Object.keys(STALE_DECISIONS))if(normHeader(STALE_DECISIONS[k])===s)return k;
+  if(/اعاده اصدار|reissue/.test(s))return "reissue";
+  if(/شطب|write/.test(s))return "writeoff_review";
+  if(/عكس|reverse/.test(s))return "reverse";
+  if(/متابعه|follow/.test(s))return "follow_up";return "";}
+function cents(n){return Math.round(round2(n)*100);}
 function methodFromText(v){
   const s=normHeader(v);if(!s)return "";
   if(METHOD_LABELS[String(v||"").trim()])return String(v).trim();
@@ -397,6 +442,7 @@ function methodFromText(v){
   if(/يدوي|manual/.test(s))return "manual";
   if(/اقتراح|suggestion/.test(s))return "suggestion";
   if(/انشي|created/.test(s))return "created";
+  if(/مجموع|group/.test(s))return "group";
   if(/مبلغ|window/.test(s))return "window";
   return "";
 }
@@ -451,13 +497,13 @@ function seedData(today){
     [-4900,"CHQ-1988","شيك قديم معلق SAMPLE — قديم ويحتاج متابعة","payment",-96]
   ];
   bookOnly.forEach(p=>entries.push({id:"E"+(++n),side:"book",date:addDays(t,p[4]),ref:p[1],desc:p[2],type:p[3],amount:p[0],matchId:"",method:""}));
-  entries.forEach(e=>{e.review=e.matchId?"reviewed":"pending";e.exClass="";e.owner="";e.dueDate="";});
+  entries.forEach(e=>{e.review=e.matchId?"reviewed":"pending";e.exClass="";e.owner="";e.dueDate="";e.groupId="";e.staleDecision="";});
   const followSeed={"CHQ-1988":["مسؤول متابعة SAMPLE",-7],"CHQ-2074":["مسؤول متابعة SAMPLE",3],
     "DEP-402":["مسؤول متابعة SAMPLE",2],"NSF-01":["مسؤول متابعة SAMPLE",4]};
   entries.forEach(e=>{const f=followSeed[e.ref];if(f&&!e.matchId){e.owner=f[0];e.dueDate=addDays(t,f[1]);e.review="followup";}});
-  return {version:3,mode:"sample",lockedMonths:[],mappingTemplate:null,auditLog:[],
+  return {version:4,mode:"sample",lockedMonths:[],mappingTemplate:null,auditLog:[],
     proposals:[],signoffs:[],rules:defaultRules(),
-    settings:{asOf:t,windowDays:5,tolerance:500,openingBank:147375,openingBook:147375,statementBalance:187000,bookBalance:200475},
+    settings:{asOf:t,windowDays:5,tolerance:500,openingBank:147375,openingBook:147375,statementBalance:187000,bookBalance:200475,statementOpening:147375},
     entries
   };
 }
@@ -484,7 +530,7 @@ function compute(entries,settings){
     {label:"رصيد البنك الافتتاحي + صافي الكشف − رصيد الكشف",value:round2(settings.openingBank+sum(bank)-settings.statementBalance)},
     {label:"رصيد الدفتر الافتتاحي + صافي الدفتر − رصيد الدفتر",value:round2(settings.openingBook+sum(book)-settings.bookBalance)},
     {label:"صافي المطابق بالكشف − صافي المطابق بالدفتر",value:round2(sum(matched.filter(e=>e.side==="bank"))-sum(matched.filter(e=>e.side==="book")))},
-    {label:"عدد المطابق بالكشف − عدد المطابق بالدفتر",value:matched.filter(e=>e.side==="bank").length-matched.filter(e=>e.side==="book").length},
+    {label:"مجموعات مطابقة غير مكتملة او غير متساوية (عدد)",value:invalidMatchGroups(entries)},
     {label:"إجمالي البنود − مطابق − غير مطابق",value:entries.length-matched.length-unmatched.length},
     {label:"مجموع فئات العمر − قيمة غير المطابق",value:round2(aging.reduce((a,b)=>a+b.abs,0)-sum(unmatched,e=>Math.abs(e.amount)))},
     {label:"إيداعات بالطريق + شيكات غير مطابقة − صافي دفتر غير مطابق",value:round2(dit+outstanding-sum(bookU))}
@@ -565,12 +611,12 @@ function manualMatch(entries,bankId,bookId,lockedMonths){
   return {ok:true,entries:list,matchId:mid};
 }
 function unmatch(entries,matchId){
-  return entries.map(e=>e.matchId===matchId?Object.assign({},e,{matchId:"",method:""}):Object.assign({},e));
+  return entries.map(e=>e.matchId===matchId?Object.assign({},e,{matchId:"",method:"",groupId:""}):Object.assign({},e));
 }
 function csvEscape(v){const s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
 function toCsv(entries){
-  const head="الطرف,التاريخ,المرجع,البيان,النوع,المبلغ,رقم المطابقة,طريقة المطابقة,حالة المراجعة,تصنيف البند غير المطابق,مسؤول المتابعة,موعد المتابعة,رمز التحقق";
-  const rows=entries.map(e=>[e.side==="bank"?"كشف البنك":"دفتر النقدية",fmtDate(e.date),e.ref,e.desc,TYPES[e.type]||e.type,e.amount,e.matchId||"",METHOD_LABELS[e.method]||"",REVIEW[e.review||"pending"],e.matchId?"":EX_CLASSES[classifyException(e)],e.owner||"",fmtDate(e.dueDate||""),entryHash(e)].map(csvEscape).join(","));
+  const head="الطرف,التاريخ,المرجع,البيان,النوع,المبلغ,رقم المطابقة,طريقة المطابقة,حالة المراجعة,تصنيف البند غير المطابق,مسؤول المتابعة,موعد المتابعة,رقم المجموعة,قرار البند القديم,رمز التحقق";
+  const rows=entries.map(e=>[e.side==="bank"?"كشف البنك":"دفتر النقدية",fmtDate(e.date),e.ref,e.desc,TYPES[e.type]||e.type,e.amount,e.matchId||"",METHOD_LABELS[e.method]||"",REVIEW[e.review||"pending"],e.matchId?"":EX_CLASSES[classifyException(e)],e.owner||"",fmtDate(e.dueDate||""),e.groupId||"",STALE_DECISIONS[e.staleDecision]||"",entryHash(e)].map(csvEscape).join(","));
   return head+"\n"+rows.join("\n")+"\n";
 }
 function parseCsv(text){
@@ -592,7 +638,8 @@ function parseCsv(text){
     return {id:"E"+(i+1),side:side,date:date,ref:get("ref"),desc:get("desc"),
       type:type,amount:round2(amount),matchId:get("match_id"),method:methodFromText(get("method")),
       review:reviewFromText(get("review")),exClass:exClassFromText(get("exception_class")),
-      owner:get("owner"),dueDate:dueRaw?excelDateToISO(dueRaw):""};
+      owner:get("owner"),dueDate:dueRaw?excelDateToISO(dueRaw):"",
+      groupId:get("group_id"),staleDecision:staleDecisionFromText(get("stale_decision"))};
   });
 }
 
@@ -674,14 +721,14 @@ function validateEntryData(data,entries,selfId){
   return errors;
 }
 function emptyState(today){
-  return {version:3,mode:"empty",lockedMonths:[],mappingTemplate:null,auditLog:[],
+  return {version:4,mode:"empty",lockedMonths:[],mappingTemplate:null,auditLog:[],
     proposals:[],signoffs:[],rules:defaultRules(),
     settings:{asOf:today||iso(new Date()),windowDays:5,tolerance:500,openingBank:0,openingBook:0,
-      statementBalance:0,bookBalance:0},entries:[]};
+      statementBalance:0,bookBalance:0,statementOpening:null},entries:[]};
 }
 function migrateState(s){
   if(!s||!Array.isArray(s.entries)||!s.settings||typeof s.settings!=="object")return null;
-  s.version=3;
+  s.version=4;
   if(!Array.isArray(s.lockedMonths))s.lockedMonths=[];
   if(!Array.isArray(s.auditLog))s.auditLog=[];
   if(!Array.isArray(s.proposals))s.proposals=[];
@@ -689,11 +736,16 @@ function migrateState(s){
   if(!Array.isArray(s.rules))s.rules=defaultRules();
   if(s.mappingTemplate===undefined)s.mappingTemplate=null;
   if(!isFinite(Number(s.settings.tolerance)))s.settings.tolerance=500;
+  if(s.settings.statementOpening===undefined||s.settings.statementOpening===""
+    ||!isFinite(Number(s.settings.statementOpening)))s.settings.statementOpening=null;
+  else s.settings.statementOpening=round2(Number(s.settings.statementOpening));
   s.entries.forEach(e=>{
     if(!REVIEW[e.review])e.review=e.matchId?"reviewed":"pending";
     if(e.exClass===undefined)e.exClass="";
     if(e.owner===undefined)e.owner="";
     if(e.dueDate===undefined)e.dueDate="";
+    if(e.groupId===undefined)e.groupId=/^G\d+$/.test(e.matchId||"")?e.matchId:"";
+    if(!STALE_DECISIONS[e.staleDecision])e.staleDecision="";
   });
   if(!s.mode)s.mode=s.entries.length?"real":"empty";
   return s;
@@ -716,7 +768,7 @@ function createMissingBook(state,bankId){
   const mid=nextMatchId(s.entries);
   const entry={id:nid,side:"book",date:b.date,ref:b.ref,
     desc:b.desc+" (قيد منشأ من شاشة التسوية)",type:b.type,amount:round2(b.amount),
-    matchId:mid,method:"created",review:"reviewed",exClass:""};
+    matchId:mid,method:"created",review:"reviewed",exClass:"",owner:"",dueDate:"",groupId:"",staleDecision:""};
   b.matchId=mid;b.method="created";b.review="reviewed";b.exClass="";
   s.entries.push(entry);
   s.settings.bookBalance=round2(Number(s.settings.bookBalance||0)+entry.amount);
@@ -744,9 +796,11 @@ const HEADER_ALIASES={
   review:["review","review status","حالة المراجعة","المراجعة"],
   exception_class:["exception class","exception","تصنيف البند غير المطابق","تصنيف الاستثناء","تصنيف البند"],
   owner:["owner","follow up owner","responsible","مسؤول المتابعة","المسؤول","مسؤول"],
-  due_date:["due date","follow up date","موعد المتابعة","تاريخ المتابعة","الموعد"]
+  due_date:["due date","follow up date","موعد المتابعة","تاريخ المتابعة","الموعد"],
+  group_id:["group id","group","رقم المجموعة","مجموعة المطابقة"],
+  stale_decision:["stale decision","decision","قرار البند القديم","قرار البند فوق 180 يوما"]
 };
-const MAP_FIELDS=["date","ref","desc","amount","debit","credit","type","side","match_id","method","review","exception_class","owner","due_date"];
+const MAP_FIELDS=["date","ref","desc","amount","debit","credit","type","side","match_id","method","review","exception_class","owner","due_date","group_id","stale_decision"];
 function detectMapping(headers,template){
   const norm=headers.map(normHeader),mapping={},used=new Set();
   MAP_FIELDS.forEach(f=>{
@@ -888,7 +942,8 @@ function importPreview(entries,lockedMonths,rows,mapping){
       type:typeFromText(get("type"),desc,amount),amount:round2(amount),
       matchId:get("match_id"),method:methodFromText(get("method")),
       review:reviewFromText(get("review")),exClass:exClassFromText(get("exception_class")),
-      owner:get("owner"),dueDate:dueDate,sourceRow:rowNo});
+      owner:get("owner"),dueDate:dueDate,groupId:get("group_id")||(/^G\d+$/.test(get("match_id"))?get("match_id"):""),
+      staleDecision:staleDecisionFromText(get("stale_decision")),sourceRow:rowNo});
   });
   // validate match pairs inside file when both-sides import carries match ids
   const groups={};
@@ -896,16 +951,15 @@ function importPreview(entries,lockedMonths,rows,mapping){
   const badIds=new Set();
   Object.keys(groups).forEach(mid=>{
     const g=groups[mid];
-    const ok=g.length===2&&g[0].side!==g[1].side&&round2(g[0].amount)===round2(g[1].amount);
-    if(!ok)g.forEach(e=>{badIds.add(e.id);
-      rejected.push({row:e.sourceRow,errors:["رقم المطابقة "+mid+" غير مكتمل أو مبلغاه غير متساويين. المطابقة تحتاج بندا من الكشف وبندا من الدفتر بالمبلغ نفسه"]});});
+    if(!validMatchGroup(g))g.forEach(e=>{badIds.add(e.id);
+      rejected.push({row:e.sourceRow,errors:["رقم المطابقة "+mid+" غير مكتمل او غير متساو. المطابقة اما بند كشف وبند دفتر بالمبلغ نفسه، او مجموعة بند واحد مقابل 2 الى 6 بنود بمجموع دقيق ونفس الاشارة"]});});
   });
   const finalAccepted=accepted.filter(e=>!badIds.has(e.id));
   rejected.sort((a,b)=>a.row-b.row);
   return {accepted:finalAccepted,rejected:rejected,warnings:warnings,mode:both?"both":"bank"};
 }
 function makeBackup(state){
-  return {app:"bank-reconciliation-control",version:3,
+  return {app:"bank-reconciliation-control",version:4,
     exportedAt:new Date().toISOString(),state:state};
 }
 function restoreBackup(obj){
@@ -920,6 +974,9 @@ function restoreBackup(obj){
     st[k]=k==="windowDays"?Math.max(0,Math.min(31,Math.round(Number(st[k])))):round2(Number(st[k]));
   });
   if(!validDate(st.asOf))throw new Error("تاريخ تسوية غير صالح في النسخة");
+  if(st.statementOpening!==null&&st.statementOpening!==undefined
+    &&!isFinite(Number(st.statementOpening)))
+    throw new Error("رصيد افتتاحي الكشف غير رقمي في النسخة");
   s.lockedMonths.forEach(m=>{if(!/^\d{4}-\d{2}$/.test(m))throw new Error("شهر مقفل غير صالح: "+m);});
   const ids=new Set(),groups={};
   s.entries.forEach(e=>{
@@ -930,9 +987,14 @@ function restoreBackup(obj){
     if(e.matchId)(groups[e.matchId]=groups[e.matchId]||[]).push(e);
   });
   Object.keys(groups).forEach(mid=>{
-    const g=groups[mid];
-    if(g.length!==2||g[0].side===g[1].side||round2(g[0].amount)!==round2(g[1].amount))
+    if(!validMatchGroup(groups[mid]))
       throw new Error("مطابقة غير سليمة في النسخة: "+mid);
+  });
+  s.entries.forEach(e=>{
+    if(e.groupId&&e.groupId!==e.matchId)
+      throw new Error("رقم مجموعة لا يطابق رقم المطابقة في النسخة: "+(e.ref||e.id));
+    if(e.staleDecision&&!STALE_DECISIONS[e.staleDecision])
+      throw new Error("قرار بند قديم غير معروف في النسخة: "+(e.ref||e.id));
   });
   return s;
 }
@@ -941,10 +1003,10 @@ function exportSheets(state){
   const d=diagnosticReport(state.entries,s,state.lockedMonths);
   const line=e=>[e.date,e.ref,e.desc,TYPES[e.type]||e.type,e.amount,e.matchId||"",
     METHOD_LABELS[e.method]||"",REVIEW[e.review||"pending"],e.matchId?"":EX_CLASSES[classifyException(e)]];
-  const importHead=["الطرف","التاريخ","المرجع","البيان","النوع","المبلغ","رقم المطابقة","طريقة المطابقة","حالة المراجعة","تصنيف البند غير المطابق","مسؤول المتابعة","موعد المتابعة"];
+  const importHead=["الطرف","التاريخ","المرجع","البيان","النوع","المبلغ","رقم المطابقة","طريقة المطابقة","حالة المراجعة","تصنيف البند غير المطابق","مسؤول المتابعة","موعد المتابعة","رقم المجموعة","قرار البند القديم"];
   const importRows=state.entries.map(e=>[e.side==="bank"?"كشف البنك":"دفتر النقدية",e.date,e.ref,e.desc,
     TYPES[e.type]||e.type,e.amount,e.matchId||"",METHOD_LABELS[e.method]||"",REVIEW[e.review||"pending"],
-    e.matchId?"":EX_CLASSES[classifyException(e)],e.owner||"",e.dueDate||""]);
+    e.matchId?"":EX_CLASSES[classifyException(e)],e.owner||"",e.dueDate||"",e.groupId||"",STALE_DECISIONS[e.staleDecision]||""]);
   const head=["التاريخ","المرجع","البيان","النوع","المبلغ","رقم المطابقة","الطريقة","حالة المراجعة","تصنيف البند غير المطابق"];
   const ex=exceptionsList(state.entries,s.asOf);
   return [
@@ -963,9 +1025,10 @@ function exportSheets(state){
       ["الرصيد المعدل طرف الدفتر",c.adjBook],["الفرق (يجب أن يكون صفرا)",c.diff]]},
     {name:"كشف البنك",rows:[head].concat(state.entries.filter(e=>e.side==="bank").map(line))},
     {name:"دفتر النقدية",rows:[head].concat(state.entries.filter(e=>e.side==="book").map(line))},
-    {name:"البنود غير المطابقة",rows:[["التصنيف","الطرف","التاريخ","العمر","فئة العمر","المرجع","البيان","المبلغ","حالة المراجعة"]]
+    {name:"البنود غير المطابقة",rows:[["التصنيف","الطرف","التاريخ","العمر","فئة العمر","المرجع","البيان","المبلغ","حالة المراجعة","قرار البند فوق 180 يوما"]]
       .concat(ex.map(e=>[EX_CLASSES[e.exClass],e.side==="bank"?"كشف البنك":"دفتر النقدية",e.date,e.age,
-        bucketOf(e.age).label,e.ref,e.desc,e.amount,REVIEW[e.review||"pending"]]))},
+        bucketOf(e.age).label,e.ref,e.desc,e.amount,REVIEW[e.review||"pending"],
+        e.age>180?(STALE_DECISIONS[e.staleDecision]||"بلا قرار بعد"):""]))},
     {name:"عمر البنود غير المطابقة",rows:[["فئة العمر","العدد","القيمة من دون إشارة","الصافي"]]
       .concat(c.aging.map(a=>[a.label,a.count,a.abs,a.signed]))},
     {name:"فحوصات الفرق الصفري",rows:[["الفحص","الفرق (يجب أن يكون صفرا)"]]
@@ -977,7 +1040,9 @@ function exportSheets(state){
     {name:"اقتراحات وقواعد",rows:[["اقتراح","المرجع","المبلغ","من أعده","الموافق","الحالة","السبب"]]
       .concat((state.proposals||[]).map(x=>[x.id,x.ref,x.amount,x.preparer,x.approver||"",{pending:"في انتظار الموافقة",approved:"تمت الموافقة",rejected:"تم الرفض"}[x.status]||x.status,x.reason||""]))
       .concat([[""],["قواعد التصنيف"],["الكلمة","التصنيف"]])
-      .concat((state.rules||[]).map(r=>[r.keyword,TYPES[r.type]||r.type]))}
+      .concat((state.rules||[]).map(r=>[r.keyword,TYPES[r.type]||r.type]))},
+    groupExportSheet(state),
+    statementProofSheet(state)
   ];
 }
 function xmlEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -1001,7 +1066,7 @@ function buildSpreadsheetML(state){
       out+='<Column ss:Width="'+(w*7.5)+'"/>';
     }
     out+='<Row ss:Height="26"><Cell ss:MergeAcross="'+(cols-1)+'" ss:StyleID="title"><Data ss:Type="String">'
-      +xmlEsc("VaultRecon v3 — "+sh.name+" — Ahmed Ezzat Ahmed")+'</Data></Cell></Row>';
+      +xmlEsc("VaultRecon v4 — "+sh.name+" — Ahmed Ezzat Ahmed")+'</Data></Cell></Row>';
     sh.rows.forEach((r,ri)=>{
       out+='<Row>'+r.map(v=>{
         if(ri>0&&typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&validDate(v))
@@ -1252,6 +1317,223 @@ function pickImportRows(sheets){
   return best.rows;
 }
 function rowsFromSpreadsheetML(text){return pickImportRows(sheetsFromSpreadsheetML(text));}
+
+/* ===== v4: group matching, statement proof, stale decisions ===== */
+function validMatchGroup(g){
+  if(!Array.isArray(g)||g.length<2)return false;
+  const bank=g.filter(e=>e.side==="bank"),book=g.filter(e=>e.side==="book");
+  if(!bank.length||!book.length)return false;
+  if(cents(sum(bank))!==cents(sum(book)))return false;
+  if(g.length===2)return bank.length===1&&book.length===1;
+  const oneVsMany=(bank.length===1&&book.length>=2&&book.length<=6)
+    ||(book.length===1&&bank.length>=2&&bank.length<=6);
+  if(!oneVsMany)return false;
+  const sign=Math.sign(g[0].amount);
+  return sign!==0&&g.every(e=>Math.sign(e.amount)===sign);
+}
+function invalidMatchGroups(entries){
+  const groups={};
+  entries.forEach(e=>{if(e.matchId)(groups[e.matchId]=groups[e.matchId]||[]).push(e);});
+  return Object.keys(groups).filter(mid=>!validMatchGroup(groups[mid])).length;
+}
+function nextGroupId(entries){
+  let max=0;entries.forEach(e=>{
+    [e.matchId,e.groupId].forEach(v=>{const m=/^G(\d+)$/.exec(v||"");
+      if(m)max=Math.max(max,+m[1]);});});
+  return "G"+(max+1);
+}
+function listGroups(entries){
+  const groups={};
+  entries.forEach(e=>{const gid=e.groupId||(/^G\d+$/.test(e.matchId||"")?e.matchId:"");
+    if(gid)(groups[gid]=groups[gid]||[]).push(e);});
+  return Object.keys(groups).sort().map(gid=>{
+    const legs=groups[gid].slice().sort((a,b)=>a.side<b.side?-1:a.date<b.date?-1:1);
+    const bank=legs.filter(e=>e.side==="bank"),book=legs.filter(e=>e.side==="book");
+    const anchor=bank.length===1?bank[0]:(book.length===1?book[0]:null);
+    return {groupId:gid,legs:legs,anchor:anchor,
+      bankTotal:sum(bank),bookTotal:sum(book),
+      diff:round2(sum(bank)-sum(book)),valid:validMatchGroup(legs)};
+  });
+}
+function groupSuggestions(entries,lockedMonths,windowDays){
+  const win=Math.max(0,Math.round(Number(windowDays)||0));
+  const free=entries.filter(e=>!e.matchId&&!isLockedMonth(lockedMonths,e.date));
+  const suggestions=[],ambiguous=[],incomplete=[];
+  free.forEach(anchor=>{
+    const target=Math.abs(cents(anchor.amount));
+    if(!target)return;
+    const pool=free.filter(e=>e.side!==anchor.side
+      &&Math.sign(e.amount)===Math.sign(anchor.amount)
+      &&Math.abs(cents(e.amount))<target
+      &&Math.abs(ageDays(anchor.date,e.date))<=win)
+      .sort((a,b)=>Math.abs(cents(b.amount))-Math.abs(cents(a.amount)));
+    if(pool.length<2)return;
+    const vals=pool.map(e=>Math.abs(cents(e.amount)));
+    const suffix=[0];
+    for(let i=vals.length-1;i>=0;i--)suffix[i]=suffix[i+1]+vals[i];
+    const solutions=[];let nodes=0,exhausted=false;
+    const chosen=[];
+    (function dfs(i,total){
+      if(solutions.length>=2||exhausted)return;
+      if(++nodes>200000){exhausted=true;return;}
+      if(total===target){
+        if(chosen.length>=2&&chosen.length<=6)solutions.push(chosen.slice());
+        return;
+      }
+      if(i>=pool.length||chosen.length>=6||total>target)return;
+      if(total+suffix[i]<target)return;
+      if(chosen.length+(pool.length-i)<2)return;
+      chosen.push(pool[i]);dfs(i+1,total+vals[i]);chosen.pop();
+      dfs(i+1,total);
+    })(0,0);
+    const base={anchorId:anchor.id,anchorRef:anchor.ref,anchorSide:anchor.side,
+      anchorDate:anchor.date,amount:round2(anchor.amount)};
+    if(exhausted){incomplete.push(Object.assign({},base,
+      {note:"بنود مرشحة كثيرة جدا لفحص وحيد امن — ضيق نافذة التاريخ او طابق بعض البنود اولا"}));return;}
+    if(solutions.length>1){ambiguous.push(Object.assign({},base,{combinations:2,
+      note:"رفض الاقتراح: توجد تركيبتان على الاقل بمجموع دقيق لهذا البند، فلا تخمين — راجع يدويا"}));return;}
+    if(solutions.length===1){
+      const legs=solutions[0].slice().sort((a,b)=>a.date<b.date?-1:1);
+      suggestions.push(Object.assign({},base,{
+        legIds:legs.map(e=>e.id),legCount:legs.length,
+        legs:legs.map(e=>({id:e.id,ref:e.ref,date:e.date,side:e.side,amount:round2(e.amount)})),
+        total:sum(legs)}));
+    }
+  });
+  return {suggestions:suggestions,ambiguous:ambiguous,incomplete:incomplete};
+}
+function acceptGroup(state,anchorId,legIds){
+  const s=migrateState(JSON.parse(JSON.stringify(state)));
+  if(!s)return {ok:false,error:"حالة غير صالحة"};
+  const anchor=s.entries.find(e=>e.id===anchorId);
+  const legs=(legIds||[]).map(id=>s.entries.find(e=>e.id===id));
+  if(!anchor||legs.some(e=>!e))return {ok:false,error:"بند المجموعة غير موجود"};
+  if(legs.length<2||legs.length>6)
+    return {ok:false,error:"المجموعة تحتاج من بندين الى ستة بنود مقابل البند الواحد"};
+  const all=[anchor].concat(legs);
+  if(new Set(all.map(e=>e.id)).size!==all.length)
+    return {ok:false,error:"بند مكرر داخل المجموعة"};
+  if(all.some(e=>e.matchId))
+    return {ok:false,error:"احد بنود المجموعة مطابق بالفعل — المجموعات من غير المطابق فقط"};
+  if(legs.some(e=>e.side===anchor.side))
+    return {ok:false,error:"ارجل المجموعة يجب ان تكون في الطرف الاخر"};
+  if(all.some(e=>isLockedMonth(s.lockedMonths,e.date)))
+    return {ok:false,error:"الشهر مقفل: لا يمكن قبول مجموعة داخل شهر مقفل"};
+  const win=Math.max(0,Math.round(Number(s.settings.windowDays)||0));
+  if(legs.some(e=>Math.abs(ageDays(anchor.date,e.date))>win))
+    return {ok:false,error:"احد الارجل خارج حد فرق التاريخ "+win+" يوم"};
+  if(all.some(e=>Math.sign(e.amount)!==Math.sign(anchor.amount)))
+    return {ok:false,error:"كل بنود المجموعة يجب ان تكون بنفس الاتجاه والاشارة"};
+  if(cents(sum(legs))!==cents(anchor.amount))
+    return {ok:false,error:"مجموع الارجل لا يساوي البند بدقة حتى القرش — لا سماح في المبلغ"};
+  const gid=nextGroupId(s.entries);
+  all.forEach(e=>{e.matchId=gid;e.groupId=gid;e.method="group";e.exClass="";});
+  audit(s,"قبول مطابقة مجموعة",gid+" "+anchor.ref+" مقابل "+legs.map(e=>e.ref).join("، ")
+    +" بمبلغ "+anchor.amount);
+  return {ok:true,state:s,groupId:gid};
+}
+function unmatchGroup(state,groupId){
+  const s=migrateState(JSON.parse(JSON.stringify(state)));
+  if(!s)return {ok:false,error:"حالة غير صالحة"};
+  const legs=s.entries.filter(e=>(e.groupId||e.matchId)===groupId&&e.matchId);
+  if(!legs.length)return {ok:false,error:"المجموعة غير موجودة"};
+  if(legs.some(e=>isLockedMonth(s.lockedMonths,e.date)))
+    return {ok:false,error:"الشهر مقفل: لا يمكن فك مجموعة داخل شهر مقفل"};
+  s.entries=unmatch(s.entries,legs[0].matchId);
+  audit(s,"فك مطابقة مجموعة",groupId+" — تحرر "+legs.length+" بند");
+  return {ok:true,state:s,freed:legs.length};
+}
+function diagnoseDifference(diff,entries){
+  const d=round2(diff),hints=[];
+  if(Math.abs(d)<0.005)return hints;
+  const absC=Math.abs(cents(d));
+  const equal=(entries||[]).filter(e=>Math.abs(cents(e.amount))===absC);
+  if(equal.length)hints.push({code:"equals_line",
+    text:"الفرق يساوي مبلغ بند موجود ("+equal.map(e=>e.ref).join("، ")
+      +") — احتمال سطر ناقص او مكرر، راجع قبل اي قيد"});
+  if(absC%9===0)hints.push({code:"divisible_by_9",
+    text:"الفرق يقبل القسمة على 9 — احتمال رقمين متبادلين في مبلغ مدخل، راجع الارقام"});
+  const dbl=(entries||[]).filter(e=>e.side==="book"&&Math.abs(cents(e.amount))*2===absC);
+  if(dbl.length)hints.push({code:"double_book_line",
+    text:"الفرق يساوي ضعف بند دفتر ("+dbl.map(e=>e.ref).join("، ")
+      +") — احتمال تسجيل في الجانب الخطا، راجع الاشارة والطرف"});
+  if(!hints.length)hints.push({code:"no_pattern",
+    text:"لا نمط معروف لهذا الفرق — راجع البنود غير المطابقة والارصدة الافتتاحية والختامية بندا بندا"});
+  return hints;
+}
+function statementProof(state){
+  const s=state.settings;
+  const hasOwn=s.statementOpening!==null&&s.statementOpening!==undefined
+    &&isFinite(Number(s.statementOpening));
+  const opening=hasOwn?round2(Number(s.statementOpening)):round2(Number(s.openingBank)||0);
+  const bank=state.entries.filter(e=>e.side==="bank");
+  const credits=sum(bank.filter(e=>e.amount>0));
+  const debits=round2(Math.abs(sum(bank.filter(e=>e.amount<0))));
+  const closing=round2(Number(s.statementBalance)||0);
+  const diff=round2(opening+credits-debits-closing);
+  const reconDiff=compute(state.entries,s).diff;
+  return {opening:opening,openingSource:hasOwn?"statement":"openingBank",
+    credits:credits,debits:debits,closing:closing,diff:diff,
+    hints:diagnoseDifference(diff,state.entries),
+    reconDiff:reconDiff,reconHints:diagnoseDifference(reconDiff,state.entries)};
+}
+function staleOutstanding(entries,asOf){
+  return entries.filter(e=>!e.matchId&&ageDays(e.date,asOf)>180)
+    .map(e=>Object.assign({},e,{age:ageDays(e.date,asOf),
+      exClass:classifyException(e),
+      decisionLabel:STALE_DECISIONS[e.staleDecision]||""}))
+    .sort((a,b)=>b.age-a.age||Math.abs(b.amount)-Math.abs(a.amount));
+}
+function setStaleDecision(state,entryId,decision){
+  const s=migrateState(JSON.parse(JSON.stringify(state)));
+  if(!s)return {ok:false,error:"حالة غير صالحة"};
+  const e=s.entries.find(x=>x.id===entryId);
+  if(!e)return {ok:false,error:"البند غير موجود"};
+  if(decision&&!STALE_DECISIONS[decision])
+    return {ok:false,error:"قرار غير معروف — اختر متابعة او اعادة اصدار او عكس او مراجعة شطب"};
+  if(e.matchId||ageDays(e.date,s.settings.asOf)<=180)
+    return {ok:false,error:"القرار للبنود غير المطابقة فوق 180 يوما فقط"};
+  e.staleDecision=decision||"";
+  audit(s,"قرار بند قديم فوق 180 يوما",e.ref+" — "+(STALE_DECISIONS[decision]||"مسح القرار")
+    +" (توثيق فقط، لا قيد تلقائي)");
+  return {ok:true,state:s,entry:e};
+}
+function groupExportSheet(state){
+  const groups=listGroups(state.entries);
+  const rows=[["Group","Side","Role","Date","Ref","Description","Amount",
+    "Group bank total","Group book total","Difference (must be 0)"]];
+  if(!groups.length)rows.push(["No accepted groups yet","","","","","","","","",""]);
+  groups.forEach(g=>g.legs.forEach(e=>rows.push([g.groupId,
+    e.side==="bank"?"Bank statement":"Cash book",
+    g.anchor&&e.id===g.anchor.id?"Anchor":"Leg",
+    e.date,e.ref,e.desc,e.amount,g.bankTotal,g.bookTotal,g.diff])));
+  return {name:"Group Matching",rows:rows};
+}
+function statementProofSheet(state){
+  const p=statementProof(state);
+  const rows=[["Statement Proof","Amount"],
+    ["Statement opening balance used",p.opening],
+    ["Opening source",p.openingSource==="statement"
+      ?"Statement opening input":"Bank opening balance from settings"],
+    ["Statement credits (in)",p.credits],
+    ["Statement debits (out)",p.debits],
+    ["Statement closing balance",p.closing],
+    ["Proof difference: opening + credits - debits - closing (must be 0)",p.diff],
+    ["Reconciliation difference (must be 0)",p.reconDiff],
+    ["",""],["Diagnosis hints - proof difference (hints only, never auto-fix)"]];
+  (p.hints.length?p.hints:[{text:"No difference - proof is zero"}])
+    .forEach(x=>rows.push([x.text,""]));
+  rows.push(["",""],["Diagnosis hints - reconciliation difference (hints only)"]);
+  (p.reconHints.length?p.reconHints:[{text:"No difference - reconciliation is zero"}])
+    .forEach(x=>rows.push([x.text,""]));
+  rows.push(["",""],["Stale outstanding over 180 days - documented decision (no automatic journal)"],
+    ["Ref","Side","Date","Age days","Amount","Decision"]);
+  const stale=staleOutstanding(state.entries,state.settings.asOf);
+  if(!stale.length)rows.push(["No stale items over 180 days","","","","",""]);
+  stale.forEach(e=>rows.push([e.ref,e.side==="bank"?"Bank statement":"Cash book",
+    e.date,e.age,e.amount,e.decisionLabel||"No decision yet"]));
+  return {name:"Statement Proof",rows:rows};
+}
 /*PURE_END*/
 </script>
 <script>
@@ -1272,6 +1554,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt0=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:0});
+const fmtSigned=n=>{const v=Number(n||0);return (v>0?"+":"")+fmt(v);};
+const signedSpan=n=>{const v=Number(n||0);return '<span class="'+(v>0?"signed-plus":v<0?"signed-neg":"")+'">'+fmtSigned(v)+"</span>";};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function msg(t,err){const m=$("msg");m.textContent=t||"";m.className="msg"+(err?" err":"");}
 function filters(){return {search:$("fSearch").value,side:$("fSide").value,status:$("fStatus").value,
@@ -1316,20 +1600,20 @@ function render(){
     '</p><p class="value">'+value+'</p><p class="sub">'+sub+'</p></div>';
   $("kpis").innerHTML=
     kpi("الرصيد المعدل (الطرفان)",fmt(c.adjBank)+" ج",
-      "رصيد البنك المعدل "+fmt(c.adjBank)+" · رصيد الدفتر المعدل "+fmt(c.adjBook)+" · فرق "+fmt(c.diff),
+      "رصيد البنك المعدل "+fmt(c.adjBank)+" · رصيد الدفتر المعدل "+fmt(c.adjBook)+" · فرق "+signedSpan(c.diff),
       Math.abs(c.diff)<0.005?"good":"alert")+
     kpi("نسبة المطابقة (حسب الفلاتر)",k.rate+"%",
       k.matched+" مطابق من "+k.count+" بند معروضا · الكل: "+c.matched.length+"/"+state.entries.length)+
     kpi("بنود غير مطابقة (حسب الفلاتر)",fmt0(k.unmatched)+" بند",
       "قيمتها من دون إشارة "+fmt(k.unmatchedAbs)+" ج · منها مر عليه أكثر من 30 يوما: "+k.stale,
       k.stale>0?"alert":"")+
-    kpi("إيداعات بالطريق / شيكات غير مطابقة",fmt(c.dit)+" ج",
-      "شيكات غير مطابقة "+fmt(c.outstandingAbs)+" ج · تسويات دفتر "+fmt(c.bookAdj)+" ج");
+    kpi("إيداعات بالطريق / شيكات غير مطابقة",signedSpan(c.dit)+" ج",
+      "شيكات غير مطابقة "+signedSpan(c.outstanding)+" ج · تسويات دفتر "+signedSpan(c.bookAdj)+" ج");
   const maxM=Math.max(k.matchedAbs,k.unmatchedAbs,1);
   $("chartMatch").innerHTML=
     bar("مطابق ("+k.matched+")",k.matchedAbs,maxM,"")+
     bar("غير مطابق ("+k.unmatched+")",k.unmatchedAbs,maxM,"coral")+
-    '<p class="note">قيمة المطابق بالكشف (كل البيانات): '+fmt(c.matchedAbsBank)+' ج في '+(c.matched.length/2)+' زوج.</p>';
+    '<p class="note">قيمة المطابق بالكشف (كل البيانات): '+fmt(c.matchedAbsBank)+' ج في '+new Set(c.matched.map(e=>e.matchId)).size+' مطابقة (ازواج ومجموعات).</p>';
   const agingF=BUCKETS.map(b=>{
     const items=list.filter(e=>!e.matchId&&bucketOf(ageDays(e.date,s.asOf)).key===b.key);
     return {label:b.label+" ("+items.length+")",abs:items.reduce((a,e)=>a+Math.abs(e.amount),0),key:b.key};});
@@ -1367,10 +1651,11 @@ function render(){
   $("alerts").innerHTML=alerts.map(a=>'<li class="'+a[0]+'">'+a[1]+'</li>').join("");
   $("checks").innerHTML=c.checks.map(ch=>{
     const ok=Math.abs(ch.value)<0.005;
-    return '<div class="check"><span>'+(ok?"يساوي صفرا":"لا يساوي صفرا")+" — "+esc(ch.label)+'</span><b class="'+(ok?"plus":"neg")+'">'+fmt(ch.value)+'</b></div>';
+    return '<div class="check"><span>'+(ok?"يساوي صفرا":"لا يساوي صفرا")+" — "+esc(ch.label)+'</span><b class="'+(ok?"plus":"neg")+'">'+fmtSigned(ch.value)+'</b></div>';
   }).join("");
   renderExceptions(d);
   renderV3();
+  renderV4();
   renderTable($("tblBank"),list.filter(e=>e.side==="bank"),"bank");
   renderTable($("tblBook"),list.filter(e=>e.side==="book"),"book");
   $("lockedList").textContent=state.lockedMonths.length
@@ -1379,6 +1664,8 @@ function render(){
     $("sAsOf").value=s.asOf;$("sWindow").value=s.windowDays;$("sOpenBank").value=s.openingBank;
     $("sOpenBook").value=s.openingBook;$("sStmt").value=s.statementBalance;$("sBook").value=s.bookBalance;$("sTolerance").value=s.tolerance;
   }
+  if(document.activeElement!==$("stmtOpening"))
+    $("stmtOpening").value=(s.statementOpening===null||s.statementOpening===undefined)?"":s.statementOpening;
 }
 function renderExceptions(d){
   const s=state.settings;
@@ -1468,6 +1755,70 @@ function renderV3(){
     :'<p class="note">لا فترات معتمدة بعد.</p>';
   if(!$("soDate").value)$("soDate").value=s.asOf;
 }
+
+function renderV4(){
+  const s=state.settings;
+  const g=groupSuggestions(state.entries,state.lockedMonths,s.windowDays);
+  $("groupSuggestions").innerHTML=g.suggestions.length
+    ?'<div class="table-wrap"><table><thead><tr><th>البند الواحد</th><th>الارجل المقابلة</th><th>المجموع الدقيق</th><th>قبول</th></tr></thead><tbody>'
+      +g.suggestions.map(x=>'<tr><td><b>'+esc(x.anchorRef)+'</b> · '
+        +(x.anchorSide==="bank"?"كشف البنك":"دفتر النقدية")+' · '+esc(fmtDate(x.anchorDate))
+        +'<br><span class="num">'+fmtSigned(x.amount)+'</span></td>'
+        +'<td class="wrapcell">'+x.legs.map(l=>esc(l.ref)+' · '+esc(fmtDate(l.date))
+          +' · <span class="num">'+fmtSigned(l.amount)+'</span>').join("<br>")+'</td>'
+        +'<td class="num">'+fmtSigned(x.total)+'<br>'+x.legCount+' ارجل · تركيبة وحيدة</td>'
+        +'<td><button type="button" class="small" data-act="acceptgroup" data-anchor="'
+        +esc(x.anchorId)+'" data-legs="'+esc(x.legIds.join(","))+'">قبول المجموعة</button></td></tr>').join("")
+      +'</tbody></table></div>'
+    :'<p class="note">لا اقتراحات مجموعات وحيدة التركيبة حاليا من البنود غير المطابقة داخل نافذة التاريخ.</p>';
+  const refused=g.ambiguous.concat(g.incomplete);
+  $("groupAmbiguous").innerHTML=refused.length
+    ?'<ul class="alert-list" style="margin-top:12px">'+refused.map(x=>
+      '<li class="bad"><b>'+esc(x.anchorRef)+'</b> ('+fmtSigned(x.amount)+' ج): '+esc(x.note)+'.</li>').join("")+'</ul>'
+    :"";
+  const groups=listGroups(state.entries);
+  $("groupsList").innerHTML=groups.length
+    ?'<div class="table-wrap"><table><thead><tr><th>المجموعة</th><th>الارجل والمبالغ</th><th>مجموع الكشف</th><th>مجموع الدفتر</th><th>الفرق</th><th>فك</th></tr></thead><tbody>'
+      +groups.map(x=>'<tr class="matched"><td><b>'+esc(x.groupId)+'</b></td>'
+        +'<td class="wrapcell">'+x.legs.map(e=>(x.anchor&&e.id===x.anchor.id?"البند الواحد: ":"رجل: ")
+          +esc(e.ref)+' · '+(e.side==="bank"?"كشف":"دفتر")+' · '+esc(fmtDate(e.date))
+          +' · <span class="num">'+fmtSigned(e.amount)+'</span>').join("<br>")+'</td>'
+        +'<td class="num">'+fmtSigned(x.bankTotal)+'</td><td class="num">'+fmtSigned(x.bookTotal)+'</td>'
+        +'<td class="num '+(Math.abs(x.diff)<0.005?"plus":"neg")+'">'+fmtSigned(x.diff)+'</td>'
+        +'<td><button type="button" class="small ghost" data-act="unmatchgroup" data-id="'
+        +esc(x.groupId)+'">فك المجموعة</button></td></tr>').join("")
+      +'</tbody></table></div>'
+    :'<p class="note">لا مجموعات مقبولة بعد.</p>';
+  const p=statementProof(state);
+  const prow=(l,v,strong)=>'<tr'+(strong?' class="total"':"")+'><td>'+l+'</td><td>'+fmtSigned(v)+'</td></tr>';
+  $("statementProofPanel").innerHTML='<table class="stmt">'
+    +prow("رصيد افتتاحي الكشف المستخدم"+(p.openingSource==="statement"?" (مدخل)":" (من افتتاحي البنك في الاعدادات)"),p.opening)
+    +prow("+ دائن الكشف (وارد)",p.credits)
+    +prow("- مدين الكشف (صادر)",-p.debits)
+    +prow("الختامي المحسوب من الحركات",round2(p.opening+p.credits-p.debits))
+    +prow("رصيد كشف البنك الختامي المسجل",p.closing)
+    +prow("فرق الاثبات: افتتاحي + دائن - مدين - ختامي (يجب صفر)",p.diff,true)
+    +prow("فرق التسوية الحالي (يجب صفر)",p.reconDiff)
+    +'</table>'
+    +(p.hints.length?'<p class="note" style="margin-top:10px"><b>تلميحات تشخيص فرق الاثبات (تلميح فقط):</b></p><ul class="alert-list">'
+      +p.hints.map(x=>'<li>'+esc(x.text)+'.</li>').join("")+'</ul>'
+      :'<p class="note" style="margin-top:10px">اثبات الكشف صفر: الافتتاحي والحركات يصلان الى الختامي تماما.</p>')
+    +(p.reconHints.length?'<p class="note" style="margin-top:10px"><b>تلميحات تشخيص فرق التسوية (تلميح فقط):</b></p><ul class="alert-list">'
+      +p.reconHints.map(x=>'<li>'+esc(x.text)+'.</li>').join("")+'</ul>':"");
+  const stale=staleOutstanding(state.entries,s.asOf);
+  const shead="<thead><tr><th>المرجع</th><th>الطرف</th><th>التاريخ والعمر</th><th>المبلغ</th><th>القرار الموثق</th></tr></thead>";
+  $("tblStale").innerHTML=shead+"<tbody>"+(stale.length?stale.map(e=>
+    '<tr class="stale"><td><b>'+esc(e.ref)+'</b><br><span class="wrapcell">'+esc(e.desc)+'</span></td>'
+    +'<td>'+(e.side==="bank"?"كشف البنك":"دفتر النقدية")+'</td>'
+    +'<td>'+esc(fmtDate(e.date))+'<br>'+e.age+' يوم</td>'
+    +'<td class="num">'+fmtSigned(e.amount)+'</td>'
+    +'<td><select data-stale-decision="'+esc(e.id)+'" aria-label="قرار البند القديم '+esc(e.ref)+'">'
+    +'<option value="">بلا قرار بعد</option>'
+    +Object.keys(STALE_DECISIONS).map(k=>'<option value="'+k+'"'
+      +(e.staleDecision===k?" selected":"")+'>'+STALE_DECISIONS[k]+'</option>').join("")
+    +'</select></td></tr>').join("")
+    :'<tr><td colspan="5" class="wrapcell">لا بنود غير مطابقة فوق 180 يوما حاليا.</td></tr>')+"</tbody>";
+}
 function renderTable(tbl,list,side){
   const head="<thead><tr><th>اختيار</th><th>التاريخ</th><th>المرجع</th><th>الوصف</th><th>النوع</th>"+
     "<th>المبلغ</th><th>العمر</th><th>الحالة</th><th>المراجعة</th><th>إجراءات</th></tr></thead>";
@@ -1533,8 +1884,8 @@ document.addEventListener("click",ev=>{
     const e=state.entries.find(x=>x.id===id);if(!e)return;
     if(guardLocked(e.date))return;
     if(e.matchId){
-      const other=state.entries.find(x=>x.matchId===e.matchId&&x.id!==id);
-      if(other&&guardLocked(other.date))return;
+      const legs=state.entries.filter(x=>x.matchId===e.matchId&&x.id!==id);
+      if(legs.some(x=>isLockedMonth(state.lockedMonths,x.date))){msg(lockedMsg(legs[0].date),true);return;}
       state.entries=unmatch(state.entries,e.matchId);
     }
     state.entries=state.entries.filter(x=>x.id!==id);
@@ -1575,6 +1926,18 @@ document.addEventListener("click",ev=>{
     state.rules=state.rules.filter(r=>r.id!==id);
     audit(state,"حذف قاعدة تصنيف",id);save();render();msg("تم حذف القاعدة.");
   }
+  if(act==="acceptgroup"){
+    const r=acceptGroup(state,btn.dataset.anchor,(btn.dataset.legs||"").split(",").filter(Boolean));
+    if(!r.ok){msg(r.error,true);return;}
+    state=r.state;save();render();
+    msg("تم قبول مطابقة المجموعة "+r.groupId+" بمجموع دقيق، وكل ارجلها مطابقة برقم المجموعة.");
+  }
+  if(act==="unmatchgroup"){
+    const r=unmatchGroup(state,id);
+    if(!r.ok){msg(r.error,true);return;}
+    state=r.state;save();render();
+    msg("تم فك المجموعة "+id+" وتحرر "+r.freed+" بند.");
+  }
   if(act==="suggest"){
     const r=manualMatch(state.entries,btn.dataset.bank,btn.dataset.book,state.lockedMonths);
     if(!r.ok){msg(r.error,true);return;}
@@ -1584,6 +1947,14 @@ document.addEventListener("click",ev=>{
   }
 });
 document.addEventListener("change",ev=>{
+  const staleSel=ev.target.closest("select[data-stale-decision]");
+  if(staleSel){
+    const r=setStaleDecision(state,staleSel.dataset.staleDecision,staleSel.value);
+    if(!r.ok){msg(r.error,true);render();return;}
+    state=r.state;save();render();
+    msg("تم حفظ قرار البند القديم "+r.entry.ref+" توثيقا فقط، من غير اي قيد تلقائي.");
+    return;
+  }
   const own=ev.target.closest("input[data-owner]");
   const due=ev.target.closest("input[data-due]");
   if(own||due){
@@ -1620,15 +1991,15 @@ $("entryForm").addEventListener("submit",ev=>{
     const old=state.entries.find(x=>x.id===id);
     if(old&&guardLocked(old.date))return;
     if(old&&old.matchId&&(round2(old.amount)!==data.amount||old.side!==data.side)){
-      const other=state.entries.find(x=>x.matchId===old.matchId&&x.id!==id);
-      if(other&&guardLocked(other.date))return;
+      const legs=state.entries.filter(x=>x.matchId===old.matchId&&x.id!==id);
+      if(legs.some(x=>isLockedMonth(state.lockedMonths,x.date))){msg(lockedMsg(legs[0].date),true);return;}
       state.entries=unmatch(state.entries,old.matchId);
     }
     state.entries=state.entries.map(x=>x.id===id?Object.assign({},x,data):x);
     audit(state,"تعديل بند",data.ref);msg("تم حفظ التعديل.");
   }else{
     const nid="E"+(Math.max(0,...state.entries.map(x=>parseInt(String(x.id).slice(1))||0))+1);
-    state.entries.push(Object.assign({id:nid,matchId:"",method:"",review:"pending",exClass:""},data));
+    state.entries.push(Object.assign({id:nid,matchId:"",method:"",review:"pending",exClass:"",owner:"",dueDate:"",groupId:"",staleDecision:""},data));
     if(state.mode==="empty")state.mode="real";
     audit(state,"إضافة بند",data.ref);msg("تمت إضافة البند.");
   }
@@ -1637,14 +2008,14 @@ $("entryForm").addEventListener("submit",ev=>{
 });
 $("settingsForm").addEventListener("submit",ev=>{
   ev.preventDefault();
-  const next={asOf:$("sAsOf").value,
+  const old=state.settings;
+  const next={asOf:$("sAsOf").value,statementOpening:(old.statementOpening===undefined?null:old.statementOpening),
     windowDays:Math.max(0,Math.min(31,Math.round(Number($("sWindow").value)||0))),
     openingBank:round2(Number($("sOpenBank").value)),openingBook:round2(Number($("sOpenBook").value)),
     statementBalance:round2(Number($("sStmt").value)),bookBalance:round2(Number($("sBook").value)),tolerance:Math.max(0,round2(Number($("sTolerance").value)||0))};
   if(!validDate(next.asOf)){msg("تاريخ التسوية غير صالح.",true);return;}
   if(["openingBank","openingBook","statementBalance","bookBalance"].some(k=>!isFinite(next[k]))){
     msg("الأرصدة يجب أن تكون ارقاما.",true);return;}
-  const old=state.settings;
   const balancesChanged=["windowDays","tolerance","openingBank","openingBook","statementBalance","bookBalance"]
     .some(k=>round2(old[k])!==round2(next[k]));
   if(balancesChanged&&isLockedMonth(state.lockedMonths,old.asOf)){
@@ -1705,7 +2076,8 @@ const MAP_LABELS={date:"التاريخ (يوم/شهر/سنة)",ref:"المرجع
   debit:"مدين / سحب (صادر)",credit:"دائن / إيداع (وارد)",type:"النوع",
   side:"الطرف (إن وجد)",match_id:"رقم المطابقة (إن وجد)",method:"طريقة المطابقة (إن وجد)",
   review:"حالة المراجعة (إن وجدت)",exception_class:"تصنيف البند غير المطابق (إن وجد)",
-  owner:"مسؤول المتابعة (إن وجد)",due_date:"موعد المتابعة (إن وجد)"};
+  owner:"مسؤول المتابعة (إن وجد)",due_date:"موعد المتابعة (إن وجد)",
+  group_id:"رقم المجموعة (إن وجد)",stale_decision:"قرار البند القديم (إن وجد)"};
 function currentMapping(){
   const m={};
   MAP_FIELDS.forEach(f=>{m[f]=Number($("map_"+f).value);});
@@ -1861,6 +2233,15 @@ $("fileImport").addEventListener("change",ev=>{
     if(/<\?xml|<Workbook/i.test(text.slice(0,1000)))return rowsFromSpreadsheetML(text);
     return parseCsvRows(text);
   }).then(done).catch(fail);
+});
+$("btnStmtOpening").addEventListener("click",()=>{
+  const raw=$("stmtOpening").value.trim();
+  if(raw!==""&&!isFinite(Number(raw))){msg("رصيد افتتاحي الكشف يجب ان يكون رقما او فارغا.",true);return;}
+  state.settings.statementOpening=raw===""?null:round2(Number(raw));
+  audit(state,"حفظ رصيد افتتاحي الكشف",raw===""?"فارغ — يستخدم افتتاحي البنك":String(state.settings.statementOpening));
+  save();render();
+  msg(raw===""?"تم مسح افتتاحي الكشف المدخل، وسيستخدم رصيد البنك الافتتاحي في الاثبات."
+    :"تم حفظ رصيد افتتاحي الكشف وتحديث اثبات سلامة الكشف.");
 });
 $("btnBulk").addEventListener("click",()=>{
   const th=Number($("bulkThreshold").value)||80;

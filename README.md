@@ -1,5 +1,7 @@
-# VaultRecon v3 — رقابة التسوية البنكية
+# VaultRecon v4 — رقابة التسوية البنكية
 
+> نسخة v4 بتاريخ 31/12/2026: مطابقة مجموعات واحد لكثير وكثير لواحد من البنود غير المطابقة فقط بمجموع دقيق حتى القرش ومن غير سماح مبلغ ونفس الاتجاه وكل رجل داخل نافذة التاريخ وعدد الارجل من 2 الى 6، ولا تقترح الا التركيبة الوحيدة فاذا وجدت تركيبتان رفض الاقتراح وظهر سببه، وقبول المجموعة برقم مجموعة واحد وفكها يحرر كل الارجل وتظهر في التصدير والطباعة. فحص سلامة كشف برصيد افتتاحي اختياري: افتتاحي زائد دائن الكشف ناقص مدينه ناقص الختامي بفرق صفر، مع تلميحات تشخيص فقط عند الفرق (يساوي مبلغ بند، يقبل القسمة على 9، يساوي ضعف بند دفتر) من غير تصحيح او قيد تلقائي. قرار موثق لكل بند غير مطابق فوق 180 يوما (متابعة او اعادة اصدار او عكس او مراجعة شطب) يحفظ ويصدر من غير قيد تلقائي. علامات + و- مع اللون في المؤشرات ورؤوس جداول ثابتة وتركيز مرئي ووضع ليلي محفوظ. بيانات v3 وv2 وv1 المحفوظة ونسخ JSON القديمة تقبل وتنتقل، ونسخة JSON الجديدة اصدار 4، واجماليات SAMPLE ثابتة: معدل 186,600 من الطرفين وفرق 0.00.
+>
 > نسخة v3 بتاريخ 28/12/2026: اقتراحات مطابقة مع درجة وأسباب لكل اقتراح وقبول مجموعة الاقتراحات فوق حد، متابعة بنود غير مطابقة بمسؤول وموعد وتصعيد المتابعة، اعتماد بشخص أعد التسوية وشخص راجعها مختلفين وأرقام فترة محفوظة، طلبات تسوية بنود صغيرة ضمن حد مسموح به بموافقة شخص آخر، قواعد تصنيف كلمات مفتاحية، رمز تحقق من التكرار، إثبات رصيد فترة، ووضع ليلي. بيانات v2 المحفوظة ونسخ JSON القديمة تنتقل كما هي من دون فقد، وإجماليات SAMPLE ثابتة: معدل 186,600 من الطرفين وفرق 0.00.
 
 ![VaultRecon preview — illustration from SAMPLE values](preview.svg)
@@ -38,10 +40,13 @@
 | البنود غير المطابقة | كل بند غير مطابق مصنف: إيداع بالطريق، شيك معلق، مصاريف، فوائد، شيك مرتد، خصم مباشر، خطأ بنكي، غير مطابق بالكشف أو الدفتر، مع تقرير تشخيص فرق التسوية |
 | قيد غير مسجل ومراجعة | إنشاء قيد غير مسجل في الدفتر من بند غير مطابق الكشف ومطابقته مع تحديث رصيد الدفتر، وحالة مراجعة مستقلة عن المطابقة |
 | قفل الشهر | الشهر المقفل يمنع التعديل والاستيراد والمطابقة وفكها وإنشاء القيود داخله برسالة واضحة، وفك القفل موثق بتأكيد ومسجل في سجل النشاط |
-| تصدير ونسخ | Excel منسق محلي من دون مكتبات خارجية، CSV، نسخة احتياطية JSON واستعادتها بعد تحقق كامل (تقبل نسخ v2)، طباعة تقرير التسوية |
+| تصدير ونسخ | Excel منسق محلي من دون مكتبات خارجية، CSV، نسخة احتياطية JSON اصدار 4 واستعادتها بعد تحقق كامل (تقبل نسخ v3 وv2 وv1)، طباعة تقرير التسوية |
 | اقتراحات بدرجات v3 | درجة من 100 من المبلغ والمرجع وقرب التاريخ والنوع مع أسباب ظاهرة، وقبول مجموعة الاقتراحات لما عند حد المستخدم أو فوقه فقط |
 | متابعة وتصعيد المتابعة v3 | مسؤول وموعد لكل بند غير مطابق، يصعد الأمر إلى المسؤول عند فوات الموعد أو فوق 90 يوما، وتنبيه موعد قريب وفوق 30 يوم |
 | اعتماد وأرقام فترة محفوظة v3 | من أعد التسوية ومن راجعها مختلفان، منع الاعتماد عند فرق لا يساوي صفرا أو فحص فاشل، أرقام فترة محفوظة بأرقام ورمز تحقق وقفل شهر اختياري، وإثبات رصيد الفترة من الافتتاحي إلى الختامي لكل طرف |
+| مطابقة مجموعات v4 | واحد لكثير وكثير لواحد بمجموع دقيق ونفس اشارة وداخل نافذة التاريخ، 2 الى 6 ارجل، تركيبة وحيدة فقط والغامض يرفض ويظهر، قبول وفك مجموعة وتصدير ارجلها |
+| فحص سلامة كشف v4 | افتتاحي اختياري زائد دائن ناقص مدين ناقص ختامي بفرق صفر، وتلميحات تشخيص فرق الاثبات وفرق التسوية من غير تصحيح تلقائي |
+| قرار بنود قديمة v4 | بند غير مطابق فوق 180 يوما له قرار موثق متابعة او اعادة اصدار او عكس او مراجعة شطب، من غير قيد تلقائي |
 | اقتراحات وقواعد v3 | طلب تسوية بند صغير ضمن حد مسموح به قابل للضبط لا ينفذ إلا بموافقة شخص آخر غير المعد، وقواعد كلمات مفتاحية تصنف بنود الكشف المتكررة، ورمز تحقق من التكرار وتحذير شبه تكرار عند الاستيراد، ووضع ليلي |
 
 **فلاتر موحدة:** بحث، طرف، حالة مطابقة، نوع، فئة عمر البنود غير المطابقة، من/إلى تاريخ — تحدث المؤشرات والرسوم والجدولين معا. كشف التسوية والفحوصات يحسبان على كامل البيانات ولا يتأثران بالفلاتر حتى لا يختفي فرق حقيقي بسبب فلتر.
@@ -87,7 +92,7 @@ python3 tests/run_tests.py
 - تعديل مبلغ بند مطابق (أو نقله للطرف الآخر) يفك مطابقته تلقائيًا حفاظًا على سلامة التسوية.
 - حساب بنكي واحد وعملة واحدة (جنيه) في هذا النموذج التعليمي؛ لا تحويل عملات ولا فوائد مركبة.
 
-## أوراق ملف Excel — 10 أوراق عربية RTL
+## أوراق ملف Excel — 12 ورقة، الرئيسية اولا والدليل اخيرا
 
 | الورقة | المحتوى |
 |---|---|
@@ -100,6 +105,8 @@ python3 tests/run_tests.py
 | لوحة وفحوصات | مؤشرات + 8 فحوصات الفرق الصفري |
 | بنود غير مطابقة وتشخيص الفرق | كل تصنيف للبنود غير المطابقة بعدد وقيمة مطلقة وصافي بمعادلات حية، وعدد بنود كل حالة مراجعة، وفرق التسوية |
 | الاعتماد والمتابعة | من أعد التسوية ومن راجعها وفحص اعتماد حي، عدد بنود كل مستوى تصعيد، طلبات تسوية بنود صغيرة بفحص حد وموافق مختلف، وقواعد تصنيف |
+| Group Matching | فحص مجموعات G1 الى G10 بمعادلات حية: مجموع كشف ومجموع دفتر وفرق يجب صفر وحالة OK عند شكل 1 مقابل 2 الى 6، ومثال محسوب منفصل عن الدفاتر |
+| Statement Proof | اثبات سلامة الكشف بافتتاحي اختياري ودائن ومدين وختامي وفرق صفر، تلميحات تشخيص بمعادلات حية، وعدد البنود فوق 180 يوما وقراراتها من عمود القرار في الدفاتر |
 | الدليل | شرح الاستخدام وقواعد المطابقة وبداية فترة جديدة (آخر ورقة) |
 
 كل الأوراق بإعداد طباعة A4 (ملاءمة للعرض، عناوين متكررة في الجداول)، تجميد صفوف، وفلاتر.
@@ -110,7 +117,7 @@ python3 tests/run_tests.py
 
 ## English summary
 
-**VaultRecon v3 (28/12/2026)** is an Arabic RTL bank-reconciliation control suite (single-file web app + 10-sheet Excel workbook, Home first and guide last). New in v3: scored match suggestions with reasons and bulk accept above a user threshold, outstanding-item follow-up with owner, due date and escalation, preparer/reviewer sign-off with period snapshots (blocked on non-zero difference), small write-off proposals within a tolerance that only a different approver can execute, keyword categorisation rules, duplicate-hash detection, statement period proof, and dark mode. v2 local data and JSON backups migrate without loss. It starts empty for real use with optional labelled SAMPLE data, imports bank statements from Excel (.xlsx or text .xls) or CSV with Arabic/English header auto-detection, manual column mapping saved as a localStorage template, preview with numbered row errors, exception-based matching (reference, amount within a configurable date window, amount-only suggestions for review), classified exceptions, create-missing-book-entry, review status separate from matched status, month lock with documented unlock, local formatted Excel export with no external libraries, validated JSON backup/restore, and print report. It matches bank-statement lines against cashbook entries with three rules — reference match, exact amount within a configurable date window, and manual match/unmatch (amount differences are refused, never forced) — classifies deposits in transit, outstanding cheques, bank charges, interest, direct debits, NSF cheques and bank errors, ages every unmatched item (0–7 / 8–30 / 31–60 / 61–90 / 90+ days), and proves the adjusted bank balance equals the adjusted book balance (186,600 EGP, difference 0.00) with eight zero-difference checks. Filters drive KPIs, charts and both tables together; existing local data is migrated and preserved on upgrade. Accountant-designed, AI-assisted build; not a banking system and not connected to any bank.
+**VaultRecon v4 (31/12/2026)** is an Arabic RTL bank-reconciliation control suite (single-file web app + 12-sheet Excel workbook, Home first and guide last, new English sheets Group Matching and Statement Proof). New in v4: one-to-many and many-to-one group matching among unmatched lines only, exact sum to the cent with no amount tolerance, same sign, every leg inside the date window, 2-6 legs, suggested only when the combination is unique (ambiguous combinations are refused with a visible note), accept/unmatch as one group id with legs in export and print; statement integrity proof with an optional statement opening balance (opening + credits - debits - closing = 0) and diagnosis hints only (difference equals a line, divisible by 9, double a book line), never auto-fix or journal; documented decision per unmatched item over 180 days (follow up, reissue, reverse, write-off review) with no automatic journal; signed KPI values with colour, sticky table headers, visible focus, dark mode kept. Backup JSON is version 4 and accepts v3/v2/v1; SAMPLE totals unchanged at 186,600 both sides, difference 0.00. Previously in v3: scored match suggestions with reasons and bulk accept above a user threshold, outstanding-item follow-up with owner, due date and escalation, preparer/reviewer sign-off with period snapshots (blocked on non-zero difference), small write-off proposals within a tolerance that only a different approver can execute, keyword categorisation rules, duplicate-hash detection, statement period proof, and dark mode. v2 local data and JSON backups migrate without loss. It starts empty for real use with optional labelled SAMPLE data, imports bank statements from Excel (.xlsx or text .xls) or CSV with Arabic/English header auto-detection, manual column mapping saved as a localStorage template, preview with numbered row errors, exception-based matching (reference, amount within a configurable date window, amount-only suggestions for review), classified exceptions, create-missing-book-entry, review status separate from matched status, month lock with documented unlock, local formatted Excel export with no external libraries, validated JSON backup/restore, and print report. It matches bank-statement lines against cashbook entries with three rules — reference match, exact amount within a configurable date window, and manual match/unmatch (amount differences are refused, never forced) — classifies deposits in transit, outstanding cheques, bank charges, interest, direct debits, NSF cheques and bank errors, ages every unmatched item (0–7 / 8–30 / 31–60 / 61–90 / 90+ days), and proves the adjusted bank balance equals the adjusted book balance (186,600 EGP, difference 0.00) with eight zero-difference checks. Filters drive KPIs, charts and both tables together; existing local data is migrated and preserved on upgrade. Accountant-designed, AI-assisted build; not a banking system and not connected to any bank.
 
 ## المؤلف والروابط
 
